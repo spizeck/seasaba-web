@@ -257,7 +257,7 @@ describe("page-specific photography schema", () => {
       { href: "/about/katy-nuttall", label: "Katy Nuttall profile" },
     ]);
     expect(IMAGE_ATTRIBUTIONS["cottage-club.webp"].usage).toEqual([
-      { href: "/plan-your-trip", label: "Plan Your Trip" },
+      { href: "/plan-your-trip#where-to-stay", label: "Plan Your Trip accommodations" },
     ]);
   });
 

@@ -254,7 +254,7 @@ export const IMAGE_ATTRIBUTIONS = {
     propertyName: "Saba Arawak Hotel",
     description: "Saba Arawak Hotel exterior and pool in Windwardside",
     imageUrl: "/images/optimized/arawak-hotel.webp",
-    usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
+    usage: [{ href: "/plan-your-trip#where-to-stay", label: "Plan Your Trip accommodations" }],
   }),
   "chad-and-katy-nuttall.webp": confirmedContributor({
     photographer: "Melanie Marks",
@@ -291,7 +291,7 @@ export const IMAGE_ATTRIBUTIONS = {
     imageUrl: "/images/optimized/cottage-club.webp",
     dateTaken: "2008-11-12",
     evidence: "Owner confirmed that Cottage Club provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.",
-    usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
+    usage: [{ href: "/plan-your-trip#where-to-stay", label: "Plan Your Trip accommodations" }],
   }),
   "cove-bay-saba.webp": chrisCommissioned({
     description: "Cove Bay framed by volcanic hills on Saba",
@@ -341,7 +341,7 @@ export const IMAGE_ATTRIBUTIONS = {
     imageUrl: "/images/optimized/el-momo-cottages.webp",
     dateTaken: "2008-11-20",
     evidence: "Owner confirmed that El Momo Cottages provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.",
-    usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
+    usage: [{ href: "/plan-your-trip#where-to-stay", label: "Plan Your Trip accommodations" }],
   }),
   "fin-and-tonic-boat-diamond-rock.webp": candiceCommissioned({
     description: "Fin & Tonic at Diamond Rock",
@@ -441,7 +441,7 @@ export const IMAGE_ATTRIBUTIONS = {
     imageUrl: "/images/optimized/julianas-hotel.webp",
     dateTaken: "2019-12-01",
     evidence: "Owner confirmed that Juliana's Hotel provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records a 2019 aerial capture but no photographer or rights holder.",
-    usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
+    usage: [{ href: "/plan-your-trip#where-to-stay", label: "Plan Your Trip accommodations" }],
   }),
   "julijana.webp": staffSuppliedPortrait({
     staffName: "Julijana Masic",
@@ -623,7 +623,7 @@ export const IMAGE_ATTRIBUTIONS = {
     description: "Scenery Hotel restaurant and terrace with panoramic Caribbean views",
     imageUrl: "/images/optimized/scenery-hotel.webp",
     evidence: "Owner confirmed that Scenery Hotel provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records editing history but no photographer or rights holder.",
-    usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
+    usage: [{ href: "/plan-your-trip#where-to-stay", label: "Plan Your Trip accommodations" }],
   }),
   "students-instruction.webp": chadOriginal({
     description: "Scuba diving students receiving instruction from a Sea Saba instructor",
