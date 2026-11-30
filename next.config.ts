@@ -154,14 +154,6 @@ const cspDirectives: [string, string[]][] = [
 const csp = cspDirectives.map(([k, v]) => [k, ...v].join(" ")).join("; ");
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      // seasaba.app serves server-mediated public Journal image proxies. Other
-      // external editorial image URLs are rendered without optimization rather
-      // than allowing arbitrary remote image hosts here.
-      { protocol: "https", hostname: "seasaba.app", pathname: "/api/public/v1/article-images/**" },
-    ],
-  },
   // Required for app/global-not-found.tsx — the site uses multiple root
   // layouts (per-locale subtrees), so there is no single root layout to
   // compose a global 404 from (#150).
