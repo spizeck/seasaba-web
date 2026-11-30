@@ -8,8 +8,7 @@ Reply with reference numbers and corrections, for example: `37: photographed by 
 
 Important distinctions:
 
-Dive-area photographs also appear on the individual dive-site pages within their respective areas, in addition to the linked dive-area section.
-
+- Dive-area photographs also appear on the individual dive-site pages within their respective areas, in addition to the linked dive-area section.
 - Verified records should not be changed unless the evidence is wrong.
 - Tourism-commissioned photographs remain license-pending until Saba Tourism confirms the applicable terms.
 - Unknown photographs deliberately have no public photographer or ownership claim.
