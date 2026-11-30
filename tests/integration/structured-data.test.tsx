@@ -215,6 +215,30 @@ describe("page-specific photography schema", () => {
     expect(urls.some((url) => url.endsWith("/diver-volcanic-pinnacle-saba.webp"))).toBe(false);
   });
 
+  it("applies the original license to newly owner-confirmed Chad photographs only", () => {
+    const { container } = render(<CoursesPage />);
+    const images = emittedImages(container) as {
+      contentUrl?: string;
+      creator?: { name?: string };
+      license?: string;
+      copyrightHolder?: { name?: string };
+    }[];
+    const byUrl = (suffix: string) =>
+      images.find((image) => image.contentUrl?.endsWith(suffix));
+    const originalLicense =
+      "https://www.seasaba.com/photography-credits#original-photography-license";
+
+    expect(byUrl("/diver-in-trim.webp")?.creator?.name).toBe("Chad Nuttall");
+    expect(byUrl("/diver-in-trim.webp")?.license).toBe(originalLicense);
+    expect(byUrl("/students-instruction.webp")?.creator?.name).toBe("Chad Nuttall");
+    expect(byUrl("/students-instruction.webp")?.license).toBe(originalLicense);
+
+    const rentalEquipment = byUrl("/rental-bcd-equipment.webp");
+    expect(rentalEquipment?.creator?.name).toBe("Andre Knol");
+    expect(rentalEquipment?.copyrightHolder).toBeUndefined();
+    expect(rentalEquipment?.license).toBeUndefined();
+  });
+
   it("emits register ImageObjects for the deduplicated credits page inventory", () => {
     const { container } = render(<PhotographyCreditsPage />);
     const images = emittedImages(container);
@@ -223,6 +247,50 @@ describe("page-specific photography schema", () => {
     expect(images).toHaveLength(57);
     expect(new Set(urls).size).toBe(57);
     expect(urls.every((url) => url.startsWith("https://www.seasaba.com/images/optimized/"))).toBe(true);
+
+    const byUrl = (suffix: string) =>
+      images.find((image) => (image.contentUrl as string | undefined)?.endsWith(suffix)) as
+        | {
+            creditText?: string;
+            creator?: { name?: string };
+            copyrightHolder?: { name?: string };
+            copyrightNotice?: string;
+            license?: string;
+          }
+        | undefined;
+
+    const aaron = byUrl("/aaron.webp");
+    expect(aaron?.creditText).toBe("Courtesy of Aaron Smith");
+    expect(aaron?.creator).toBeUndefined();
+    expect(aaron?.copyrightHolder).toBeUndefined();
+    expect(aaron?.copyrightNotice).toBeUndefined();
+    expect(aaron?.license).toBeUndefined();
+
+    const arawak = byUrl("/arawak-hotel.webp");
+    expect(arawak?.creditText).toBe("Courtesy of Saba Arawak Hotel");
+    expect(arawak?.creator).toBeUndefined();
+    expect(arawak?.license).toBeUndefined();
+
+    const chadPortrait = byUrl("/chad-nuttall.webp");
+    expect(chadPortrait?.creator?.name).toBe("Chad Nuttall");
+    expect(chadPortrait?.license).toBe(
+      "https://www.seasaba.com/photography-credits#original-photography-license"
+    );
+
+    const rentalEquipment = byUrl("/rental-bcd-equipment.webp");
+    expect(rentalEquipment?.creator?.name).toBe("Andre Knol");
+    expect(rentalEquipment?.copyrightHolder).toBeUndefined();
+    expect(rentalEquipment?.license).toBeUndefined();
+
+    const aerial = byUrl("/saba-island-aerial-golden-hour.webp");
+    expect(aerial?.creator?.name).toBe("Kai Wulf");
+    expect(aerial?.copyrightHolder).toBeUndefined();
+    expect(aerial?.license).toBeUndefined();
+
+    const originalLicense =
+      "https://www.seasaba.com/photography-credits#original-photography-license";
+    expect(images.filter((image) => image.license === originalLicense)).toHaveLength(14);
+    expect(images.filter((image) => !image.creator)).toHaveLength(17);
   });
 });
 
@@ -283,7 +351,15 @@ describe("homepage image licensing metadata", () => {
     }
 
     expect(images.filter((image) => image.license === originalLicenseUrl)).toHaveLength(5);
-    expect(images.filter((image) => !image.creator)).toHaveLength(1);
+    expect(images.filter((image) => !image.creator)).toHaveLength(0);
+
+    const aerial = images.find((image) =>
+      image.contentUrl?.endsWith("/images/optimized/saba-island-aerial-golden-hour.webp")
+    );
+    expect(aerial?.creator?.name).toBe("Kai Wulf");
+    expect(aerial?.creditText).toBe("Kai Wulf");
+    expect(aerial?.copyrightHolder).toBeUndefined();
+    expect(aerial?.license).toBeUndefined();
   });
 
   it("does not assert unconfirmed copyright ownership for commissioned photography", async () => {
@@ -350,20 +426,38 @@ describe("photography credits page", () => {
   });
 
 
-  it("publishes a deduplicated sitewide register with verified photographers and unresolved items clearly separated", () => {
+  it("publishes a deduplicated sitewide register grouped by verified photographer or source", () => {
     const { container, getByRole } = render(<PhotographyCreditsPage />);
 
     expect(getByRole("heading", { level: 1, name: "Photography Credits" })).toBeTruthy();
     expect(container.querySelector("#chad-nuttall-photography")).toBeTruthy();
     expect(container.querySelector("#candice-landau-photography")).toBeTruthy();
     expect(container.querySelector("#chris-kurzatkowski-photography")).toBeTruthy();
-    expect(container.querySelector("#attribution-under-review")).toBeTruthy();
-    expect(container.textContent).toContain("Photographer not yet verified");
+    expect(container.querySelector("#andre-knol-photography")).toBeTruthy();
+    expect(container.querySelector("#staff-portraits")).toBeTruthy();
+    expect(container.querySelector("#property-supplied-photography")).toBeTruthy();
+    expect(container.querySelector("#contributor-and-guest-photography")).toBeTruthy();
+    expect(container.querySelector("#attribution-under-review")).toBeFalsy();
+    expect(container.textContent).toContain(
+      "Staff portraits are supplied by individual Sea Saba team members. Original photographers are credited where known. Copyright remains with the respective rights holders."
+    );
     expect(container.textContent).toContain("Public licensing terms are pending Saba Tourism confirmation");
+
+    const aaronImage = container.querySelector('img[alt="Portrait of Sea Saba instructor and captain Aaron Smith"]');
+    const aaronCard = aaronImage?.closest("figure");
+    expect(aaronCard?.textContent).toContain("Credit: Courtesy of Aaron Smith");
+    expect(aaronCard?.textContent).toContain("Source: Staff-supplied photography");
+    expect(aaronCard?.textContent).toContain("Copyright holder: Unconfirmed");
+    expect(aaronCard?.textContent).not.toContain("Photographer: Aaron");
+
+    const arawakImage = container.querySelector('img[alt="Saba Arawak Hotel exterior and pool in Windwardside"]');
+    const arawakCard = arawakImage?.closest("figure");
+    expect(arawakCard?.textContent).toContain("Credit: Courtesy of Saba Arawak Hotel");
+    expect(arawakCard?.textContent).toContain("Source: Property-supplied photography");
 
     const images = Array.from(container.querySelectorAll("figure img"));
     const sources = images.map((image) => image.getAttribute("src") ?? "");
-    expect(images.length).toBeGreaterThan(50);
+    expect(images).toHaveLength(57);
     expect(new Set(sources).size).toBe(sources.length);
   });
 });

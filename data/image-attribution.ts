@@ -14,6 +14,10 @@ export type PhotographyRightsStatus =
   | "licensed-original"
   | "tourism-confirmation-pending"
   | "unresolved";
+export type PhotographySourceType =
+  | "staff-supplied"
+  | "property-supplied"
+  | "guest-supplied";
 
 export interface ImageAttribution {
   description: string;
@@ -30,6 +34,14 @@ export interface ImageAttribution {
   acquireLicensePage?: string;
   /** Public page for a verified source photograph, when one exists. */
   sourceUrl?: string;
+  /** Exact public credit when it differs from the photographer, such as a courtesy credit. */
+  creditText?: string;
+  /** Verified source category for photographs supplied through a person or organization. */
+  sourceType?: PhotographySourceType;
+  /** Public source description, shown only when verified by the owner or source. */
+  sourceLabel?: string;
+  /** Concise public rights note for owner-confirmed usage or source-supplied photography. */
+  rightsNote?: string;
   /** Concise evidence record used for auditability and owner review. */
   evidence: string;
   /** Question the owner still needs to answer, when attribution is unresolved. */
@@ -62,6 +74,10 @@ interface AttributionInput {
   dateTaken?: string;
   location?: string;
   sourceUrl?: string;
+  creditText?: string;
+  sourceType?: PhotographySourceType;
+  sourceLabel?: string;
+  rightsNote?: string;
   evidence?: string;
   reviewQuestion?: string;
   usage: ImageUsageLink[];
@@ -75,6 +91,7 @@ const CHRIS_DIRECT_EVIDENCE =
   "Exact filename, pixel dimensions, and visual content match Chris Kurzatkowski's public Saba Tourism Bureau portfolio; original-file metadata is consistent with the April 2026 Saba shoot.";
 const CHRIS_RENAMED_EVIDENCE =
   "Pixel dimensions and visual content exactly match a photograph in Chris Kurzatkowski's public Saba Tourism Bureau portfolio; original-file metadata is consistent with the April 2026 Saba shoot.";
+const CHAD_OWNER_CONFIRMED_EVIDENCE = "Owner confirmed that Chad Nuttall took this photograph.";
 
 function chadOriginal(input: AttributionInput): ImageAttribution {
   return {
@@ -113,13 +130,100 @@ function chrisCommissioned(input: AttributionInput): ImageAttribution {
   };
 }
 
-function unknownAttribution(input: AttributionInput): ImageAttribution {
+
+function staffSuppliedPortrait({
+  staffName,
+  ...input
+}: AttributionInput & { staffName: string }): ImageAttribution {
   return {
     attributionStatus: "unknown",
     rightsStatus: "unresolved",
+    sourceType: "staff-supplied",
+    sourceLabel: "Staff-supplied photography",
+    creditText: `Courtesy of ${staffName}`,
+    rightsNote: "Supplied for use on the Sea Saba website.",
     ...ACQUIRE_LICENSE_METADATA,
     ...input,
-    evidence: input.evidence ?? "No photographer or rights-holder metadata is embedded in the available source file.",
+    evidence:
+      input.evidence ??
+      `Owner confirmed that ${staffName} supplied this portrait for use on the Sea Saba website; the original photographer is unknown.`,
+  };
+}
+
+function propertySupplied({
+  propertyName,
+  ...input
+}: AttributionInput & { propertyName: string }): ImageAttribution {
+  return {
+    attributionStatus: "unknown",
+    rightsStatus: "unresolved",
+    sourceType: "property-supplied",
+    sourceLabel: "Property-supplied photography",
+    creditText: `Courtesy of ${propertyName}`,
+    rightsNote: "Provided by the property for use on the Sea Saba website.",
+    ...ACQUIRE_LICENSE_METADATA,
+    ...input,
+    evidence:
+      input.evidence ??
+      `Owner confirmed that ${propertyName} provided this photograph for use on the Sea Saba website; the original photographer is unknown.`,
+  };
+}
+
+function guestSupplied(input: AttributionInput): ImageAttribution {
+  return {
+    attributionStatus: "unknown",
+    rightsStatus: "unresolved",
+    sourceType: "guest-supplied",
+    sourceLabel: "Guest-supplied photography",
+    creditText: "Courtesy of a Sea Saba guest",
+    rightsNote: "Used with the guest's permission.",
+    ...ACQUIRE_LICENSE_METADATA,
+    ...input,
+    evidence:
+      input.evidence ??
+      "Owner confirmed that a guest supplied this photograph, granted permission to use it, and preferred not to be named.",
+  };
+}
+
+function confirmedContributor({
+  photographer,
+  ...input
+}: AttributionInput & { photographer: string }): ImageAttribution {
+  return {
+    photographer,
+    attributionStatus: "confirmed",
+    rightsStatus: "unresolved",
+    ...ACQUIRE_LICENSE_METADATA,
+    ...input,
+    evidence:
+      input.evidence ??
+      `Owner confirmed that ${photographer} photographed this image; copyright and licensing details remain unconfirmed.`,
+  };
+}
+
+function chrisOwnerConfirmedCommissioned(input: AttributionInput): ImageAttribution {
+  return {
+    photographer: "Chris Kurzatkowski",
+    attributionStatus: "confirmed",
+    rightsStatus: "tourism-confirmation-pending",
+    ...ACQUIRE_LICENSE_METADATA,
+    ...input,
+    evidence:
+      input.evidence ??
+      "Owner confirmed that Chris Kurzatkowski photographed this image as part of the Saba Tourism commissioned photography.",
+  };
+}
+
+function andreTourismCommissioned(input: AttributionInput): ImageAttribution {
+  return {
+    photographer: "Andre Knol",
+    attributionStatus: "confirmed",
+    rightsStatus: "tourism-confirmation-pending",
+    ...ACQUIRE_LICENSE_METADATA,
+    ...input,
+    evidence:
+      input.evidence ??
+      "Owner confirmed that Andre Knol was hired to produce photography for Saba Tourism and that Sea Saba received usage rights through cosponsorship.",
   };
 }
 
@@ -133,39 +237,46 @@ const homeAndAreaUse = (anchor: string, label: string): ImageUsageLink[] => [
 ];
 
 export const IMAGE_ATTRIBUTIONS = {
-  "aaron.webp": unknownAttribution({
+  "aaron.webp": staffSuppliedPortrait({
+    staffName: "Aaron Smith",
     description: "Portrait of Sea Saba instructor and captain Aaron Smith",
     imageUrl: "/images/optimized/aaron.webp",
-    reviewQuestion: "Who photographed Aaron's staff portrait, and may Sea Saba publish that credit?",
+    evidence: "Owner confirmed that Aaron Smith supplied this portrait for use on the Sea Saba website. It was taken by an unidentified bystander using Aaron's phone.",
     usage: aboutUse("aaron-smith", "Aaron Smith"),
   }),
-  "anthony.webp": unknownAttribution({
+  "anthony.webp": staffSuppliedPortrait({
+    staffName: "Anthony",
     description: "Portrait of Sea Saba transportation team member Anthony",
     imageUrl: "/images/optimized/anthony.webp",
-    reviewQuestion: "Who photographed Anthony's staff portrait, and may Sea Saba publish that credit?",
     usage: aboutUse("anthony", "Anthony"),
   }),
-  "arawak-hotel.webp": unknownAttribution({
+  "arawak-hotel.webp": propertySupplied({
+    propertyName: "Saba Arawak Hotel",
     description: "Saba Arawak Hotel exterior and pool in Windwardside",
     imageUrl: "/images/optimized/arawak-hotel.webp",
-    reviewQuestion: "Was this hotel photograph supplied by Saba Arawak Hotel, and who is the photographer or rights holder?",
     usage: [{ href: "/partners", label: "Partners and accommodations" }],
   }),
-  "chad-and-katy-nuttall.webp": unknownAttribution({
+  "chad-and-katy-nuttall.webp": confirmedContributor({
+    photographer: "Melanie Marks",
     description: "Chad and Katy Nuttall with their children Caleb and Skylar",
     imageUrl: "/images/optimized/chad-and-katy-nuttall.webp",
     dateTaken: "2026-04-25",
-    evidence: "Original file metadata records the capture date and a OnePlus phone camera but no photographer.",
-    reviewQuestion: "Who photographed the Nuttall family portrait, and may Sea Saba publish that credit?",
+    rightsNote: "Photographer confirmed by the owner.",
+    evidence: "Owner confirmed that Melanie Marks took this photograph using the owner's phone. Original file metadata records the capture date and a OnePlus phone camera.",
     usage: [{ href: "/about", label: "About Sea Saba" }],
   }),
-  "chad-nuttall.webp": unknownAttribution({
-    description: "Underwater portrait of Sea Saba owner Chad Nuttall",
-    imageUrl: "/images/optimized/chad-nuttall.webp",
-    evidence: "The optimized staff portrait was added without a source file or embedded photographer metadata.",
-    reviewQuestion: "Who photographed Chad's underwater staff portrait, and may Sea Saba publish that credit?",
-    usage: aboutUse("chad-nuttall", "Chad Nuttall"),
-  }),
+  "chad-nuttall.webp": {
+    ...chadOriginal({
+      description: "Underwater portrait of Sea Saba owner Chad Nuttall",
+      imageUrl: "/images/optimized/chad-nuttall.webp",
+      evidence: "Owner confirmed that this is a self-portrait by Chad Nuttall.",
+      usage: aboutUse("chad-nuttall", "Chad Nuttall"),
+    }),
+    sourceType: "staff-supplied",
+    sourceLabel: "Staff-supplied photography",
+    creditText: "Courtesy of Chad Nuttall",
+    rightsNote: "Staff-supplied self-portrait. Copyright verified with the owner; the original photography license applies.",
+  },
   "colibri-cafe-saba.webp": chrisCommissioned({
     description: "Colibri Cafe entrance and terrace on Saba",
     imageUrl: "/images/optimized/colibri-cafe-saba.webp",
@@ -174,12 +285,12 @@ export const IMAGE_ATTRIBUTIONS = {
     evidence: `${CHRIS_RENAMED_EVIDENCE} Matching portfolio file: Saba-030.jpg.`,
     usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
   }),
-  "cottage-club.webp": unknownAttribution({
+  "cottage-club.webp": propertySupplied({
+    propertyName: "Cottage Club",
     description: "Cottage Club cottages and pool in Windwardside",
     imageUrl: "/images/optimized/cottage-club.webp",
     dateTaken: "2008-11-12",
-    evidence: "Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.",
-    reviewQuestion: "Was this photograph supplied by Cottage Club, and who is the photographer or rights holder?",
+    evidence: "Owner confirmed that Cottage Club provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.",
     usage: [{ href: "/partners", label: "Partners and accommodations" }],
   }),
   "cove-bay-saba.webp": chrisCommissioned({
@@ -190,10 +301,10 @@ export const IMAGE_ATTRIBUTIONS = {
     evidence: `${CHRIS_DIRECT_EVIDENCE} Matching portfolio file: Saba-146 copy.jpeg.`,
     usage: [{ href: "/", label: "Homepage" }],
   }),
-  "diver-in-trim.webp": unknownAttribution({
+  "diver-in-trim.webp": chadOriginal({
     description: "Scuba diver in trim hovering above the reef",
     imageUrl: "/images/optimized/diver-in-trim.webp",
-    reviewQuestion: "Who photographed the diver-in-trim training image, and may Sea Saba publish that credit?",
+    evidence: CHAD_OWNER_CONFIRMED_EVIDENCE,
     usage: [{ href: "/courses", label: "Dive courses" }],
   }),
   "diver-volcanic-pinnacle-saba.webp": chadOriginal({
@@ -217,20 +328,19 @@ export const IMAGE_ATTRIBUTIONS = {
     location: "Saba Marine Park",
     usage: [{ href: "/", label: "Homepage" }],
   }),
-  "diving-hero.webp": unknownAttribution({
+  "diving-hero.webp": chadOriginal({
     description: "Scuba divers and a Sea Saba dive boat at the surface",
     imageUrl: "/images/optimized/diving-hero.webp",
     dateTaken: "2026-03-28",
-    evidence: "Original file metadata records capture on a Pixel phone but no photographer.",
-    reviewQuestion: "Who photographed the diving hero image, and may Sea Saba publish that credit?",
+    evidence: `${CHAD_OWNER_CONFIRMED_EVIDENCE} Original file metadata records capture on a Pixel phone.`,
     usage: [{ href: "/diving", label: "Diving with Sea Saba" }],
   }),
-  "el-momo-cottages.webp": unknownAttribution({
+  "el-momo-cottages.webp": propertySupplied({
+    propertyName: "El Momo Cottages",
     description: "El Momo Cottages pool and tropical gardens on Booby Hill",
     imageUrl: "/images/optimized/el-momo-cottages.webp",
     dateTaken: "2008-11-20",
-    evidence: "Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.",
-    reviewQuestion: "Was this photograph supplied by El Momo Cottages, and who is the photographer or rights holder?",
+    evidence: "Owner confirmed that El Momo Cottages provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.",
     usage: [{ href: "/partners", label: "Partners and accommodations" }],
   }),
   "fin-and-tonic-boat-diamond-rock.webp": candiceCommissioned({
@@ -240,11 +350,9 @@ export const IMAGE_ATTRIBUTIONS = {
     location: "Diamond Rock, Saba",
     usage: [{ href: "/", label: "Homepage" }],
   }),
-  "fort-bay-harbor-office-saba.webp": unknownAttribution({
+  "fort-bay-harbor-office-saba.webp": chrisOwnerConfirmedCommissioned({
     description: "Fort Bay Harbor Office beneath the cliffs of Saba",
     imageUrl: "/images/optimized/fort-bay-harbor-office-saba.webp",
-    evidence: "The optimized photograph was added without a source file or embedded photographer metadata.",
-    reviewQuestion: "Who photographed the Fort Bay Harbor Office, and may Sea Saba publish that credit?",
     usage: [{ href: "/visiting-yachts", label: "Visiting yachts" }],
   }),
   "fort-bay-harbor-saba.webp": chrisCommissioned({
@@ -258,10 +366,10 @@ export const IMAGE_ATTRIBUTIONS = {
       { href: "/contact", label: "Contact Sea Saba" },
     ],
   }),
-  "fort-bay-two-boats.webp": unknownAttribution({
+  "fort-bay-two-boats.webp": chadOriginal({
     description: "Two Sea Saba dive boats moored at Fort Bay Harbor",
     imageUrl: "/images/optimized/fort-bay-two-boats.webp",
-    reviewQuestion: "Who photographed the two Sea Saba boats at Fort Bay, and may Sea Saba publish that credit?",
+    evidence: CHAD_OWNER_CONFIRMED_EVIDENCE,
     usage: [
       { href: "/about", label: "About Sea Saba" },
       { href: "/visiting-yachts", label: "Visiting yachts" },
@@ -292,17 +400,16 @@ export const IMAGE_ATTRIBUTIONS = {
       { href: "/dive-sites", label: "Saba dive sites" },
     ],
   }),
-  "guests-on-bow-saba.webp": unknownAttribution({
+  "guests-on-bow-saba.webp": chadOriginal({
     description: "Guests sitting on the bow of a Sea Saba boat looking toward Saba",
     imageUrl: "/images/optimized/guests-on-bow-saba.webp",
-    evidence: "The optimized photograph was added without a source file or embedded photographer metadata.",
-    reviewQuestion: "Who photographed the guests on the bow, and may Sea Saba publish that credit?",
+    evidence: CHAD_OWNER_CONFIRMED_EVIDENCE,
     usage: [{ href: "/diving", label: "Diving with Sea Saba" }],
   }),
-  "gunner-dive-dog.webp": unknownAttribution({
+  "gunner-dive-dog.webp": chadOriginal({
     description: "Gunner the Sea Saba dive dog",
     imageUrl: "/images/optimized/gunner-dive-dog.webp",
-    reviewQuestion: "Who photographed Gunner, and may Sea Saba publish that credit?",
+    evidence: CHAD_OWNER_CONFIRMED_EVIDENCE,
     usage: [{ href: "/about", label: "About Sea Saba" }],
   }),
   "island-paradise-cafe-saba.webp": chrisCommissioned({
@@ -313,11 +420,11 @@ export const IMAGE_ATTRIBUTIONS = {
     evidence: `${CHRIS_RENAMED_EVIDENCE} Matching portfolio file: Saba-144.jpg.`,
     usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
   }),
-  "jake-mulford.webp": unknownAttribution({
+  "jake-mulford.webp": staffSuppliedPortrait({
+    staffName: "Jake Mulford",
     description: "Portrait of Sea Saba dive professional Jake Mulford",
     imageUrl: "/images/optimized/jake-mulford.webp",
-    evidence: "The optimized staff portrait was added without a source file or embedded photographer metadata.",
-    reviewQuestion: "Who photographed Jake's staff portrait, and may Sea Saba publish that credit?",
+    evidence: "Owner confirmed that Jake Mulford supplied this portrait for use on the Sea Saba website; the original photographer is unknown.",
     usage: aboutUse("jake-mulford", "Jake Mulford"),
   }),
   "juancho-airport-approach-saba.webp": chrisCommissioned({
@@ -328,59 +435,58 @@ export const IMAGE_ATTRIBUTIONS = {
     evidence: `${CHRIS_DIRECT_EVIDENCE} Matching portfolio file: Saba-003.jpg.`,
     usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
   }),
-  "julianas-hotel.webp": unknownAttribution({
+  "julianas-hotel.webp": propertySupplied({
+    propertyName: "Juliana's Hotel",
     description: "Juliana's Hotel and surrounding village in Windwardside",
     imageUrl: "/images/optimized/julianas-hotel.webp",
     dateTaken: "2019-12-01",
-    evidence: "Original hotel photograph metadata records a 2019 aerial capture but no photographer or rights holder.",
-    reviewQuestion: "Was this photograph supplied by Juliana's Hotel, and who is the photographer or rights holder?",
+    evidence: "Owner confirmed that Juliana's Hotel provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records a 2019 aerial capture but no photographer or rights holder.",
     usage: [{ href: "/partners", label: "Partners and accommodations" }],
   }),
-  "julijana.webp": unknownAttribution({
+  "julijana.webp": staffSuppliedPortrait({
+    staffName: "Julijana Masic",
     description: "Portrait of Sea Saba dive professional Julijana Masic",
     imageUrl: "/images/optimized/julijana.webp",
-    reviewQuestion: "Who photographed Julijana's staff portrait, and may Sea Saba publish that credit?",
     usage: aboutUse("julijana", "Julijana Masic"),
   }),
-  "katy-nuttall.webp": unknownAttribution({
+  "katy-nuttall.webp": staffSuppliedPortrait({
+    staffName: "Katy Nuttall",
     description: "Portrait of Sea Saba co-owner Katy Nuttall on a dive boat",
     imageUrl: "/images/optimized/katy-nuttall.webp",
-    evidence: "The optimized staff portrait was added without a source file or embedded photographer metadata.",
-    reviewQuestion: "Who photographed Katy's staff portrait, and may Sea Saba publish that credit?",
+    evidence: "Owner confirmed that Katy Nuttall supplied this portrait for use on the Sea Saba website; the original photographer is unknown.",
     usage: aboutUse("katy-nuttall", "Katy Nuttall"),
   }),
-  "ladder-bay-yachts-saba.webp": unknownAttribution({
+  "ladder-bay-yachts-saba.webp": chadOriginal({
     description: "Yachts at anchor in Ladder Bay with Saba rising behind them",
     imageUrl: "/images/optimized/ladder-bay-yachts-saba.webp",
-    evidence: "The optimized photograph was added without a source file or embedded photographer metadata.",
-    reviewQuestion: "Who photographed the yachts in Ladder Bay, and may Sea Saba publish that credit?",
+    evidence: CHAD_OWNER_CONFIRMED_EVIDENCE,
     usage: [{ href: "/visiting-yachts", label: "Visiting yachts" }],
   }),
-  "lenny.webp": unknownAttribution({
+  "lenny.webp": staffSuppliedPortrait({
+    staffName: "Lenroy Sutherland",
     description: "Portrait of Sea Saba divemaster and captain Lenroy Sutherland",
     imageUrl: "/images/optimized/lenny.webp",
     dateTaken: "2023-01-27",
-    evidence: "Original staff portrait metadata records capture on a Pixel phone but no photographer.",
-    reviewQuestion: "Who photographed Lenny's staff portrait, and may Sea Saba publish that credit?",
+    evidence: "Original staff portrait metadata records capture on a Pixel phone but no photographer. Owner confirmed that Lenroy Sutherland supplied this portrait for use on the Sea Saba website.",
     usage: aboutUse("lenny", "Lenny"),
   }),
-  "lilian-caro.webp": unknownAttribution({
+  "lilian-caro.webp": staffSuppliedPortrait({
+    staffName: "Lilian Caro",
     description: "Portrait of Sea Saba dive professional Lilian Caro",
     imageUrl: "/images/optimized/lilian-caro.webp",
-    evidence: "The optimized staff portrait was added without a source file or embedded photographer metadata.",
-    reviewQuestion: "Who photographed Lilian's staff portrait, and may Sea Saba publish that credit?",
+    evidence: "Owner confirmed that Lilian Caro supplied this portrait for use on the Sea Saba website; the original photographer is unknown.",
     usage: aboutUse("lilian-caro", "Lilian Caro"),
   }),
-  "lionel.webp": unknownAttribution({
+  "lionel.webp": staffSuppliedPortrait({
+    staffName: "Lionel",
     description: "Portrait of Sea Saba team member Lionel",
     imageUrl: "/images/optimized/lionel.webp",
-    reviewQuestion: "Who photographed Lionel's staff portrait, and may Sea Saba publish that credit?",
     usage: aboutUse("lionel", "Lionel"),
   }),
-  "mel.webp": unknownAttribution({
+  "mel.webp": staffSuppliedPortrait({
+    staffName: "Melanie Marks",
     description: "Portrait of Sea Saba team member Mel",
     imageUrl: "/images/optimized/mel.webp",
-    reviewQuestion: "Who photographed Mel's staff portrait, and may Sea Saba publish that credit?",
     usage: aboutUse("mel", "Mel"),
   }),
   "nurse-shark-ladder-bay-saba.webp": candiceCommissioned({
@@ -390,28 +496,27 @@ export const IMAGE_ATTRIBUTIONS = {
     location: "Ladder Bay, Saba",
     usage: homeAndAreaUse("ladder-bay", "Ladder Bay dive area"),
   }),
-  "otto.webp": unknownAttribution({
+  "otto.webp": staffSuppliedPortrait({
+    staffName: "Otto de Vries",
     description: "Portrait of Sea Saba instructor Otto de Vries",
     imageUrl: "/images/optimized/otto.webp",
     dateTaken: "2022-05-25",
-    evidence: "Original staff portrait metadata records a capture date but no photographer.",
-    reviewQuestion: "Who photographed Otto's staff portrait, and may Sea Saba publish that credit?",
+    evidence: "Original staff portrait metadata records a capture date but no photographer. Owner confirmed that Otto de Vries supplied this portrait for use on the Sea Saba website.",
     usage: aboutUse("otto-de-vries", "Otto de Vries"),
   }),
-  "rental-bcd-equipment.webp": unknownAttribution({
+  "rental-bcd-equipment.webp": andreTourismCommissioned({
     description: "Sea Saba rental BCD scuba equipment prepared for divers",
     imageUrl: "/images/optimized/rental-bcd-equipment.webp",
     dateTaken: "2026-04-09",
-    evidence: "Original file metadata records a capture date and camera model but no photographer.",
-    reviewQuestion: "Who photographed the rental BCD equipment, and may Sea Saba publish that credit?",
+    evidence: "Owner confirmed that Andre Knol was hired to produce photography for Saba Tourism and that Sea Saba received usage rights through cosponsorship. Original file metadata records a capture date and camera model but no photographer.",
     usage: [{ href: "/courses", label: "Dive courses" }],
   }),
-  "robins.webp": unknownAttribution({
+  "robins.webp": staffSuppliedPortrait({
+    staffName: "Pierre \"Robins\" Antoine",
     description: "Portrait of Sea Saba divemaster and captain Robins",
     imageUrl: "/images/optimized/robins.webp",
     dateTaken: "2023-01-27",
-    evidence: "Original staff portrait metadata records capture on a Pixel phone but no photographer.",
-    reviewQuestion: "Who photographed Robins' staff portrait, and may Sea Saba publish that credit?",
+    evidence: "Original staff portrait metadata records capture on a Pixel phone but no photographer. Owner confirmed that Robins supplied this portrait for use on the Sea Saba website.",
     usage: aboutUse("robins", "Robins"),
   }),
   "saba-024.webp": chrisCommissioned({
@@ -430,10 +535,9 @@ export const IMAGE_ATTRIBUTIONS = {
     evidence: `${CHRIS_DIRECT_EVIDENCE} Matching portfolio file: Saba-212.jpg.`,
     usage: [{ href: "/", label: "Homepage" }],
   }),
-  "saba-beads-jewelry.webp": unknownAttribution({
+  "saba-beads-jewelry.webp": chrisOwnerConfirmedCommissioned({
     description: "Locally crafted beads and jewelry inspired by Saba",
     imageUrl: "/images/optimized/saba-beads-jewelry.webp",
-    reviewQuestion: "Who photographed the beads and jewelry, and do we have permission to publish that credit?",
     usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
   }),
   "saba-glass-art.webp": chrisCommissioned({
@@ -460,20 +564,20 @@ export const IMAGE_ATTRIBUTIONS = {
     evidence: `${CHRIS_RENAMED_EVIDENCE} Matching portfolio file: Saba-166 copy.jpeg.`,
     usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
   }),
-  "saba-island-aerial-golden-hour.webp": unknownAttribution({
+  "saba-island-aerial-golden-hour.webp": confirmedContributor({
+    photographer: "Kai Wulf",
     description: "Aerial panorama of Saba rising from the Caribbean Sea at golden hour",
     imageUrl: "/images/optimized/saba-island-aerial-golden-hour.webp",
     dateTaken: "2021-10-19",
     location: "Saba",
-    evidence: "Original aerial panorama metadata records a capture date but no photographer. The Open Graph image is a cropped derivative of this photograph.",
-    reviewQuestion: "Who photographed the aerial panorama of Saba, and may Sea Saba publish that credit?",
+    rightsNote: "Used with Kai Wulf's personal permission.",
+    evidence: "Owner confirmed that Kai Wulf photographed this aerial panorama and personally granted Sea Saba permission to use it. Original metadata records a capture date but no photographer. The Open Graph image is a cropped derivative of this photograph.",
     usage: [{ href: "/", label: "Homepage" }],
   }),
-  "saba-lace.webp": unknownAttribution({
+  "saba-lace.webp": chrisOwnerConfirmedCommissioned({
     description: "Traditional handcrafted Saba Lace",
     imageUrl: "/images/optimized/saba-lace.webp",
-    evidence: "Original photograph metadata records editing history but no photographer or rights holder.",
-    reviewQuestion: "Who photographed the Saba Lace, and do we have permission to publish that credit?",
+    evidence: "Owner confirmed that Chris Kurzatkowski photographed the Saba Lace as part of the Saba Tourism commissioned photography. Original photograph metadata records editing history but no photographer or rights holder.",
     usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
   }),
   "saba-ladder-bay.webp": chrisCommissioned({
@@ -491,12 +595,11 @@ export const IMAGE_ATTRIBUTIONS = {
     location: "Saba",
     usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
   }),
-  "saba-sunset-cruise.webp": unknownAttribution({
+  "saba-sunset-cruise.webp": guestSupplied({
     description: "Guests watching sunset from the deck of a Sea Saba boat",
     imageUrl: "/images/optimized/saba-sunset-cruise.webp",
     dateTaken: "2025-11-14",
-    evidence: "Original drone photograph metadata records a capture date and DJI camera but no photographer.",
-    reviewQuestion: "Who photographed the sunset cruise, and may Sea Saba publish that credit?",
+    evidence: "Owner confirmed that a guest supplied this drone photograph, granted permission to use it, and preferred not to be named. Original metadata records a capture date and DJI camera but no photographer.",
     usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
   }),
   "saba-the-road.webp": chrisCommissioned({
@@ -515,19 +618,18 @@ export const IMAGE_ATTRIBUTIONS = {
     evidence: `${CHRIS_DIRECT_EVIDENCE} Matching portfolio file: Saba-186.jpg.`,
     usage: [{ href: "/about", label: "About Sea Saba" }],
   }),
-  "scenery-hotel.webp": unknownAttribution({
+  "scenery-hotel.webp": propertySupplied({
+    propertyName: "Scenery Hotel",
     description: "Scenery Hotel restaurant and terrace with panoramic Caribbean views",
     imageUrl: "/images/optimized/scenery-hotel.webp",
-    evidence: "Original hotel photograph metadata records editing history but no photographer or rights holder.",
-    reviewQuestion: "Was this photograph supplied by Scenery Hotel, and who is the photographer or rights holder?",
+    evidence: "Owner confirmed that Scenery Hotel provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records editing history but no photographer or rights holder.",
     usage: [{ href: "/partners", label: "Partners and accommodations" }],
   }),
-  "students-instruction.webp": unknownAttribution({
+  "students-instruction.webp": chadOriginal({
     description: "Scuba diving students receiving instruction from a Sea Saba instructor",
     imageUrl: "/images/optimized/students-instruction.webp",
     dateTaken: "2026-04-07",
-    evidence: "Original file metadata records capture on a Pixel phone but no photographer.",
-    reviewQuestion: "Who photographed the students receiving instruction, and may Sea Saba publish that credit?",
+    evidence: `${CHAD_OWNER_CONFIRMED_EVIDENCE} Original file metadata records capture on a Pixel phone.`,
     usage: [{ href: "/courses", label: "Dive courses" }],
   }),
   "two-divers-above-reef-saba.webp": candiceCommissioned({
@@ -655,10 +757,13 @@ export const HOME_DIVE_AREA_IMAGES = {
   windwardside: IMAGE_ATTRIBUTIONS["windwardside-dive-site-saba.webp"],
 } as const;
 
+export function imageCreditText(image: ImageAttribution): string | undefined {
+  return image.creditText ?? image.photographer;
+}
+
 export function formatImageCaption(image: ImageAttribution): string {
-  return image.photographer
-    ? `${image.description} - ${image.photographer}`
-    : image.description;
+  const credit = imageCreditText(image);
+  return credit ? `${image.description} - ${credit}` : image.description;
 }
 
 export function imageAttributionByUrl(imageUrl: string): ImageAttribution | undefined {

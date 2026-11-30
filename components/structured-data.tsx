@@ -10,7 +10,7 @@ import {
   SOCIAL_LINKS,
 } from "@/lib/constants";
 import { OPERATIONS } from "@/data/operations";
-import { formatImageCaption, type ImageAttribution } from "@/data/image-attribution";
+import { formatImageCaption, imageCreditText, type ImageAttribution } from "@/data/image-attribution";
 import {
   teamMemberDisplayName,
   teamMemberEntityId,
@@ -47,7 +47,7 @@ export function imageObjectJsonLd(image: ImageAttribution): Record<string, unkno
     name: image.description,
     description: image.description,
     caption: formatImageCaption(image),
-    creditText: image.photographer,
+    creditText: imageCreditText(image),
     creator: image.photographer
       ? { "@type": "Person", name: image.photographer }
       : undefined,

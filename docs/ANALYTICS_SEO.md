@@ -133,7 +133,7 @@ ImageObject nodes only for photographs they actually render.
 `/photography-credits#photography-usage-and-permissions` destination. Verified
 original Chad Nuttall photographs use
 `/photography-credits#original-photography-license` for `license`, matching the
-visible all-rights-reserved terms on that page. The 20 photographs commissioned
+visible all-rights-reserved terms on that page. The 24 photographs commissioned
 by Saba Tourism intentionally omit `license` until Tourism confirms whether the
 Saba Pictures Photostore end-user license at
 `https://www.saba-pictures.com/purchase.agreement.php` applies to them; that URL
