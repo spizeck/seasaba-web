@@ -47,6 +47,7 @@ function JournalBlockView({ block }: { block: JournalBlock }) {
             return (
               <li key={i} className="flex gap-2">
                 <span aria-hidden="true">{row.checked === true ? "☑" : "☐"}</span>
+                <span className="sr-only">{row.checked === true ? "Checked" : "Unchecked"}</span>
                 <span><JournalInlineText text={text(row.text)} /></span>
               </li>
             );
@@ -58,7 +59,7 @@ function JournalBlockView({ block }: { block: JournalBlock }) {
       const header = Array.isArray(block.header) ? block.header.filter((v): v is string => typeof v === "string") : [];
       const rows = Array.isArray(block.rows) ? block.rows : [];
       return (
-        <div className="not-prose overflow-x-auto rounded-xl border border-border/50">
+        <div tabIndex={0} className="not-prose overflow-x-auto rounded-xl border border-border/50">
           <table className="w-full min-w-[36rem] border-collapse text-sm">
             {header.length > 0 && (
               <thead className="bg-muted/50">
@@ -127,7 +128,7 @@ function JournalBlockView({ block }: { block: JournalBlock }) {
     case "divider":
       return <hr className="border-border/60" />;
     case "code":
-      return <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm"><code>{text(block.code)}</code></pre>;
+      return <pre tabIndex={0} className="overflow-x-auto rounded-xl bg-muted p-4 text-sm"><code>{text(block.code)}</code></pre>;
     case "externalRef": {
       const url = text(block.url);
       if (!/^https:/.test(url)) return null;
