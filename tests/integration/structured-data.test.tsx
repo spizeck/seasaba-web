@@ -8,7 +8,6 @@ import DivingPage from "@/app/(en)/(content)/diving/page";
 import AboutPage from "@/app/(en)/(content)/about/page";
 import PhotographyCreditsPage from "@/app/(en)/(content)/photography-credits/page";
 import HomePage from "@/app/(en)/page";
-import { PHOTOGRAPHY_USAGE_PERMISSIONS_PATH } from "@/data/image-attribution";
 
 // The homepage's dive-team statistics read Firestore — substitute a fixture
 // so these tests exercise the markup, not the network.
@@ -231,7 +230,8 @@ describe("homepage image licensing metadata", () => {
     const images = await homepageImageObjects();
     expect(images).toHaveLength(8);
 
-    const licensingUrl = `https://www.seasaba.com${PHOTOGRAPHY_USAGE_PERMISSIONS_PATH}`;
+    const licensingUrl =
+      "https://www.seasaba.com/photography-credits#photography-usage-and-permissions";
     for (const image of images) {
       expect(image.contentUrl).toMatch(/^https:\/\/www\.seasaba\.com\/images\/optimized\//);
       expect(image.creator?.name).toBeTruthy();
@@ -269,6 +269,7 @@ describe("photography credits page", () => {
     expect(
       getByRole("heading", { name: "Photography Usage and Permissions" })
     ).toBeTruthy();
+    expect(container.querySelector("#photography-usage-and-permissions")).toBeTruthy();
     expect(container.textContent).toContain(
       "photography commissioned by Saba Tourism"
     );
