@@ -176,9 +176,9 @@ describe("FAQPage", () => {
 });
 
 describe("professional authority and training copy", () => {
-  it("represents /diving as a WebPage authored by the canonical Chad Person entity", () => {
+  it("represents /diving as a page authored by the canonical Chad Person entity", () => {
     const { container } = render(<DivingPage />);
-    const webPage = jsonLdBlocks(container).find((block) => block["@type"] === "WebPage");
+    const webPage = jsonLdBlocks(container).find((block) => block["@type"] === "FAQPage");
 
     expect(webPage).toMatchObject({
       "@id": "https://www.seasaba.com/diving#webpage",

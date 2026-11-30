@@ -1107,26 +1107,17 @@ export default function DivingPage() {
         </div>
       </section>
 
-      {/* Accurate authorship for this evergreen commercial guide; this is
-          deliberately WebPage schema, not Article schema. */}
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          "@id": `${SITE_URL}/diving#webpage`,
-          url: `${SITE_URL}/diving`,
-          name: "Diving with Sea Saba",
-          author: CHAD_NUTTALL ? { "@id": teamMemberEntityId(CHAD_NUTTALL) } : undefined,
-          publisher: { "@id": BUSINESS_ID },
-        }}
-      />
-
       {/* Diving FAQs */}
       <section id={divingAnchors.faq} className="mt-14 scroll-mt-40">
         <JsonLd
           data={{
             "@context": "https://schema.org",
             "@type": "FAQPage",
+            "@id": `${SITE_URL}/diving#webpage`,
+            url: `${SITE_URL}/diving`,
+            name: "Diving with Sea Saba",
+            author: CHAD_NUTTALL ? { "@id": teamMemberEntityId(CHAD_NUTTALL) } : undefined,
+            publisher: { "@id": BUSINESS_ID },
             mainEntity: DIVING_FAQS.map((faq) => ({
               "@type": "Question",
               name: faq.question,
