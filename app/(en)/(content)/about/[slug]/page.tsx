@@ -15,6 +15,7 @@ import { createMetadata } from "@/lib/metadata";
 import { Button } from "@/components/ui/button";
 import { ImageObjectsJsonLd, JsonLd, personJsonLd } from "@/components/structured-data";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
+import { StaffCredentials } from "@/components/staff-credentials";
 import { divingAnchors } from "@/lib/anchors";
 import {
   DIVE_SITES,
@@ -203,6 +204,10 @@ export default async function TeamMemberPage({
             </div>
           </section>
         )}
+
+        {member.credentials?.length ? (
+          <StaffCredentials credentials={member.credentials} />
+        ) : null}
 
         {(member.qualifications?.length ||
           member.experience?.length ||

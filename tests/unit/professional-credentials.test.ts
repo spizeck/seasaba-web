@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { TEAM_MEMBER_BY_SLUG } from "@/data/team";
+
+function sourceFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((entry) => {
+    const path = join(dir, entry);
+    if (statSync(path).isDirectory()) return sourceFiles(path);
+    return /\.(ts|tsx)$/.test(entry) ? [path] : [];
+  });
+}
+
+describe("professional credential source data", () => {
+  it("contains exactly sixteen unique verified credential URLs for Chad", () => {
+    const credentials = TEAM_MEMBER_BY_SLUG["chad-nuttall"]?.credentials ?? [];
+    expect(credentials).toHaveLength(16);
+    expect(new Set(credentials.map((credential) => credential.verificationUrl)).size).toBe(16);
+    expect(credentials.filter((credential) => credential.featured)).toHaveLength(8);
+    expect(credentials.map((credential) => credential.title)).toEqual(
+      expect.arrayContaining([
+        "Open Water Scuba Diver Instructor",
+        "Air Fill Station Technician Instructor",
+        "Advanced Nitrox Diver",
+        "Decompression Procedures Diver",
+        "Deep Diving Instructor",
+        "Drift Diving Instructor",
+        "Computer Nitrox Instructor",
+        "Search and Recovery Diving Instructor",
+        "SDI Sidemount Diver",
+        "Underwater Photography Instructor",
+        "Snorkeling Instructor",
+        "Lionfish Eradication Diver Instructor",
+        "Advanced Buoyancy Instructor",
+        "Boat Diving Instructor",
+        "Night-Limited Visibility Diving Instructor",
+        "Dive Experience Leader",
+      ])
+    );
+  });
+
+  it("does not introduce prohibited eLearning purchase referral links", () => {
+    const source = ["app", "components", "data", "lib"]
+      .flatMap((dir) => sourceFiles(dir))
+      .map((path) => readFileSync(path, "utf8"))
+      .join("\n");
+
+    expect(source).not.toContain("type=SDI");
+    expect(source).not.toContain("type=TDI");
+    expect(source).not.toContain("type=FRTI");
+    expect(source).not.toContain("type=ERDI");
+    expect(source).not.toContain("type=PFI");
+  });
+});

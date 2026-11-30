@@ -9,7 +9,7 @@ import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { TrackedOutboundLink } from "@/components/tracked-outbound-link";
 import { ImageObjectsJsonLd, JsonLd, personJsonLd } from "@/components/structured-data";
 import { divingAnchors } from "@/lib/anchors";
-import { OPERATIONS } from "@/data/operations";
+import { FACILITY_ACCREDITATIONS, FACILITY_DIRECTORY_URL, OPERATIONS } from "@/data/operations";
 import { PROFILE_MEMBERS, TEAM_MEMBERS, teamMemberProfilePath } from "@/data/team";
 import { ABOUT_PAGE_OPERATION_IMAGES, imageAttributionByUrl } from "@/data/image-attribution";
 
@@ -91,6 +91,36 @@ export default function AboutPage() {
           );
         })}
       </div>
+
+      {/* Training Facility Accreditation */}
+      <section className="mt-12 rounded-lg border border-border/60 bg-card p-6">
+        <h2 className="text-xl font-semibold text-foreground">Training facility accreditation</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Sea Saba holds professional training-facility designations across recreational,
+          technical, and first response diving education.
+        </p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          {FACILITY_ACCREDITATIONS.map((accreditation) => (
+            <li key={accreditation.shortName} className="rounded-lg border border-border/50 bg-muted/20 p-4">
+              <p className="text-sm font-semibold text-foreground">
+                {accreditation.shortName} {accreditation.designation}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">{accreditation.organization}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+          Sea Saba is listed in the{" "}
+          <TrackedOutboundLink
+            href={FACILITY_DIRECTORY_URL}
+            eventName="social_click"
+            buttonText="Official SDI/TDI facility directory"
+            className="rounded-md font-medium text-primary underline-offset-4 hover:underline focus-ring"
+          >
+            official SDI/TDI dive center directory
+          </TrackedOutboundLink>.
+        </p>
+      </section>
 
       {/* Our Approach */}
       <section className="mt-12">

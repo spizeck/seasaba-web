@@ -9,7 +9,7 @@ import {
   OG_IMAGE,
   SOCIAL_LINKS,
 } from "@/lib/constants";
-import { OPERATIONS } from "@/data/operations";
+import { FACILITY_ACCREDITATIONS, FACILITY_DIRECTORY_URL, OPERATIONS } from "@/data/operations";
 import { formatImageCaption, imageCreditText, type ImageAttribution } from "@/data/image-attribution";
 import {
   teamMemberDisplayName,
@@ -95,6 +95,24 @@ export function personJsonLd(member: ProfiledTeamMember): Record<string, unknown
       sameAs: member.externalLinks.map((link) => link.href),
     }),
     ...(member.languages && { knowsLanguage: member.languages }),
+    ...(member.credentials?.length && {
+      hasCredential: member.credentials.map((credential) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: credential.title,
+        credentialCategory:
+          credential.category === "professional" || credential.category === "specialty"
+            ? "Professional certification"
+            : "Diver certification",
+        recognizedBy: {
+          "@type": "Organization",
+          name:
+            credential.issuingOrganization === "SDI"
+              ? "Scuba Diving International"
+              : "Technical Diving International",
+        },
+        url: credential.verificationUrl,
+      })),
+    }),
   };
 }
 
@@ -123,7 +141,19 @@ export function LocalBusinessJsonLd() {
     },
     priceRange: "$$",
     image: `${SITE_URL}${OG_IMAGE.url}`,
-    sameAs: SOCIAL_LINKS.map((link) => link.href),
+    sameAs: [...SOCIAL_LINKS.map((link) => link.href), FACILITY_DIRECTORY_URL],
+    hasCredential: FACILITY_ACCREDITATIONS.map((accreditation) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: `${accreditation.shortName} ${accreditation.designation}`,
+      credentialCategory: "Facility accreditation",
+      recognizedBy: {
+        "@type": "Organization",
+        name: accreditation.organization,
+      },
+      ...(accreditation.shortName !== "First Response"
+        ? { url: FACILITY_DIRECTORY_URL }
+        : {}),
+    })),
   };
 
   return <JsonLd data={jsonLd} />;

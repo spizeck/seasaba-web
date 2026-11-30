@@ -8,6 +8,24 @@ import { SITE_URL } from "@/lib/constants";
  * assets without an approved source.
  */
 
+
+export type ProfessionalCredentialCategory =
+  | "professional"
+  | "technical"
+  | "specialty"
+  | "diver";
+
+export interface ProfessionalCredential {
+  /** Exact title shown on the issuing agency's public certification page. */
+  title: string;
+  issuingOrganization: "SDI" | "TDI";
+  category: ProfessionalCredentialCategory;
+  /** Public issuing-agency verification page. */
+  verificationUrl: string;
+  /** A small featured set can be shown before additional credentials are expanded. */
+  featured?: boolean;
+}
+
 export interface TeamMemberImage {
   src: string;
   alt: string;
@@ -49,6 +67,8 @@ export interface TeamMember {
     href: string;
     relationship: "authored" | "reviewed";
   }[];
+  /** Verified professional credentials with issuing-agency verification links. */
+  credentials?: ProfessionalCredential[];
   /** Approved external profile or portfolio links owned by the person. */
   externalLinks?: {
     title: string;
@@ -63,7 +83,7 @@ export const STAFF_MEMBERS: TeamMember[] = [
     name: "Chad",
     fullName: "Chad Nuttall",
     title: "Owner & Managing Director",
-    bio: "Chad is Sea Saba's Owner and Managing Director, bringing a diverse background in leadership, mechanics, construction, and problem-solving to the business.",
+    bio: "Chad is Sea Saba's Owner and Managing Director, an SDI Open Water Scuba Diver Instructor, and a technical diver. He brings a diverse background in leadership, diving, mechanics, construction, and problem-solving to the business.",
     image: "/images/optimized/chad-nuttall.webp",
     biography: [
       "Growing up in Arizona, Chad never imagined he'd end up owning a dive operation on a tiny Caribbean island. In fact, after being stung by a stingray as a child in Rocky Point, Mexico, he was terrified of the ocean! His childhood was spent skiing, riding horses, and enjoying the lakes of Arizona, with scuba diving nowhere on the radar.",
@@ -73,7 +93,36 @@ export const STAFF_MEMBERS: TeamMember[] = [
       "Today, as Owner and Managing Director of Sea Saba, Chad brings his diverse background in leadership, mechanics, construction, and problem-solving to the business. But what he values most is the opportunity to make a positive difference in people's lives.",
       "\"We're incredibly fortunate to be in a position where we can make a positive impact on people. Whether it's helping someone discover the underwater world for the first time or creating an unforgettable experience, that's what makes this so rewarding.\"",
     ],
-    qualifications: ["FAA Airframe and Powerplant certification"],
+    qualifications: [
+      "SDI Open Water Scuba Diver Instructor",
+      "Technical diver",
+      "FAA Airframe and Powerplant certification",
+    ],
+    credentials: [
+      { title: "Open Water Scuba Diver Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/aed75144-29a0-4701-b16d-1d629ffc03fc.html" },
+      { title: "Air Fill Station Technician Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/d273fc41-2b61-4843-88a8-efbc456a94a8.html" },
+      { title: "Advanced Nitrox Diver", issuingOrganization: "TDI", category: "technical", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/db4bc5bc-1169-45d5-9f00-9d4fc0ed7d9a.html" },
+      { title: "Decompression Procedures Diver", issuingOrganization: "TDI", category: "technical", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/129ac806-4060-4d62-bc7a-0a177d7e13b3.html" },
+      { title: "Deep Diving Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/4a1eed60-2d3d-4b53-b350-1a03d41f7a53.html" },
+      { title: "Drift Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/bc8003a5-9105-4ce6-bf19-15f76ae2831c.html" },
+      { title: "Computer Nitrox Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/a6b75e79-9d6a-4c24-940c-37540f95460f.html" },
+      { title: "Search and Recovery Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/5e11a03e-ddf4-47a6-adeb-095fb18fe865.html" },
+      { title: "SDI Sidemount Diver", issuingOrganization: "SDI", category: "diver", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/1bffa318-2ab2-4ed0-9df7-c921961bd0d9.html" },
+      { title: "Underwater Photography Instructor", issuingOrganization: "SDI", category: "specialty", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/d7d2c4a0-a0f2-43db-82ed-164014bc4067.html" },
+      { title: "Snorkeling Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/01d43498-ec47-4972-a71d-92df01107382.html" },
+      { title: "Lionfish Eradication Diver Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/f2c1b64c-0f53-42aa-a0b9-4b566ff33c01.html" },
+      { title: "Advanced Buoyancy Instructor", issuingOrganization: "SDI", category: "specialty", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/91414840-b8e1-479c-882f-7f9d2eded585.html" },
+      { title: "Boat Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/42673ff7-a47d-4ae6-bbad-ee4c99037f82.html" },
+      { title: "Night-Limited Visibility Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/437738d5-491d-47fd-b640-3b262a421844.html" },
+      { title: "Dive Experience Leader", issuingOrganization: "SDI", category: "professional", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/77165257-75e2-483c-93b9-804849292ff9.html" },
+    ],
+    relatedLinks: [
+      {
+        title: "Diving with Sea Saba",
+        href: "/diving",
+        relationship: "authored",
+      },
+    ],
     experience: [
       "Served with the 1st Infantry Division at Fort Riley, Kansas, including a 13-month deployment to Iraq in 2006–2007",
       "Career in construction and aviation maintenance",

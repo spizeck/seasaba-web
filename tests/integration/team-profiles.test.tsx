@@ -121,6 +121,53 @@ describe("team profile pages", () => {
     expect(screen.getByRole("link", { name: "Diamond Rock" })).toHaveAttribute("href", "/dive-sites/diamond-rock");
   });
 
+
+  it("renders Chad's verified credential links, expansion control, and credential schema", async () => {
+    const ui = await TeamMemberPage({
+      params: Promise.resolve({ slug: "chad-nuttall" }),
+    });
+    const { container } = render(ui);
+
+    expect(screen.getByRole("heading", { name: "Verified diving credentials" })).toBeInTheDocument();
+    expect(screen.getByText("Show 8 additional verified qualifications")).toBeInTheDocument();
+    expect(screen.getByText(/do not by themselves represent current teaching authorization/)).toBeInTheDocument();
+
+    const openWater = screen.getByRole("link", { name: /Open Water Scuba Diver Instructor/ });
+    expect(openWater).toHaveAttribute(
+      "href",
+      "https://portal.tdisdi.com/storage/social/certifications/aed75144-29a0-4701-b16d-1d629ffc03fc.html"
+    );
+    expect(openWater).toHaveAttribute("target", "_blank");
+    expect(openWater).toHaveAttribute("rel", expect.stringContaining("noopener"));
+    expect(screen.getByRole("link", { name: /Decompression Procedures Diver/ })).toHaveAttribute(
+      "href",
+      "https://portal.tdisdi.com/storage/social/certifications/129ac806-4060-4d62-bc7a-0a177d7e13b3.html"
+    );
+    expect(screen.getByRole("link", { name: /Dive Experience Leader/ })).toBeInTheDocument();
+    expect(container.querySelector("details")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Diving with Sea Saba" })).toHaveAttribute("href", "/diving");
+
+    const person = jsonLdBlocks(container).find((block) => block["@type"] === "Person")!;
+    const credentials = person.hasCredential as Record<string, unknown>[];
+    expect(credentials).toHaveLength(16);
+    expect(credentials.map((credential) => credential.name)).toContain("Open Water Scuba Diver Instructor");
+    expect(credentials.find((credential) => credential.name === "Advanced Nitrox Diver")).toMatchObject({
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "Diver certification",
+      recognizedBy: { "@type": "Organization", name: "Technical Diving International" },
+      url: "https://portal.tdisdi.com/storage/social/certifications/db4bc5bc-1169-45d5-9f00-9d4fc0ed7d9a.html",
+    });
+  });
+
+  it("omits the credentials section for staff without credential data", async () => {
+    const ui = await TeamMemberPage({
+      params: Promise.resolve({ slug: "jake-mulford" }),
+    });
+    render(ui);
+
+    expect(screen.queryByRole("heading", { name: "Verified diving credentials" })).not.toBeInTheDocument();
+  });
+
   it("uses verified full names and portrait photography for established crew", async () => {
     const ui = await TeamMemberPage({
       params: Promise.resolve({ slug: "otto-de-vries" }),

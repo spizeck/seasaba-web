@@ -3,15 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { trackBookingClick, trackLinkClick } from "@/lib/analytics";
-import { OPERATIONS } from "@/data/operations";
+import { FACILITY_DIRECTORY_URL, OPERATIONS } from "@/data/operations";
 
 // A/B test toggle: "A" = Sea Saba red CTA, "B" = white CTA with red text
 const HERO_CTA_VARIANT: "A" | "B" = "A";
 
-const TRUST_INDICATORS: { stat: string; statMobile?: string; label: string; href?: string }[] = [
+const TRUST_INDICATORS: { stat: string; statMobile?: string; label: string; labelMobile?: string; href?: string }[] = [
   { stat: `Since ${OPERATIONS.establishedYear}`, label: "Established" },
-  { stat: "30+ Dive Sites", label: "Protected Waters" },
-  { stat: "\u2605\u2605\u2605\u2605\u2605 4.8/5", statMobile: "\u2605 4.8/5", label: "Google & TripAdvisor", href: "https://www.google.com/maps/search/?api=1&query=Sea+Saba+Dive+Center+Fort+Bay+Saba&query_place_id=ChIJX0c19WkgDowRn2l3bKbFrRU" },
+  { stat: "SDI/TDI 5-Star", statMobile: "5-Star", label: "Dive Center", href: FACILITY_DIRECTORY_URL },
+  { stat: "\u2605\u2605\u2605\u2605\u2605 4.8/5", statMobile: "\u2605 4.8/5", label: "Google & TripAdvisor", labelMobile: "Reviews", href: "https://www.google.com/maps/search/?api=1&query=Sea+Saba+Dive+Center+Fort+Bay+Saba&query_place_id=ChIJX0c19WkgDowRn2l3bKbFrRU" },
 ];
 
 // focus-ring-light: every hero control sits on photography, where the blue
@@ -123,7 +123,7 @@ export function Hero() {
                   <div className="mt-0.5 text-xs text-white/75 uppercase tracking-wide">
                     {item.href ? (
                       <>
-                        <span className="sm:hidden">Reviews</span>
+                        <span className="sm:hidden">{item.labelMobile ?? item.label}</span>
                         <span className="hidden sm:inline">{item.label}</span>
                       </>
                     ) : (
@@ -138,7 +138,7 @@ export function Hero() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => item.href && trackLinkClick("social_click", item.href, "Google Reviews")}
+                  onClick={() => item.href && trackLinkClick("social_click", item.href, item.label)}
                   className="rounded-md text-center transition-opacity hover:opacity-80 focus-ring-light"
                 >
                   {inner}

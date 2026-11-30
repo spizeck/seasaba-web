@@ -71,7 +71,7 @@ export default function TermsPage() {
           <h2 className="text-xl font-semibold text-foreground">Dive Courses</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
             <li>A 25% deposit is required to confirm all course reservations. The remaining balance is due 14 days before the course start date.</li>
-            <li>Digital eLearning materials are issued upon registration and are non-transferable. Once eLearning access has been assigned, the deposit becomes non-refundable.</li>
+            <li>Required digital eLearning materials are included in the course price and issued by Sea Saba after booking. They are non-transferable. Once eLearning access has been assigned, the deposit becomes non-refundable.</li>
             <li>Cancellations made more than 30 days before the course start date are refundable, less the cost of any issued digital materials and a 5% administrative fee to cover payment processing and booking costs.</li>
             <li>Cancellations made within 30 days of the course start date will result in forfeiture of the deposit.</li>
             <li>Cancellations made within 7 days of the course start date are non-refundable.</li>
