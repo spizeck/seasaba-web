@@ -31,7 +31,7 @@ The current public API exposes `authorName` but intentionally does not expose re
 
 The contract-builder importer preserves article title, slug, category, excerpt/meta description, publishable body blocks, review notes, source path, proposed author, proposed reviewer, content hash, and source commit. It does not preserve the public website's review-index publication order, consolidated initiative report, research source notes, photography assignment details as structured public metadata, or the raw dive-log research snapshot.
 
-Before retiring PR #319, preserve the non-article supporting materials in one documentation-only location. Recommended: copy `docs/journal/review-index.md`, `docs/journal/evergreen-content-report.md`, and `docs/journal/research/source-and-audit-notes.md` into a permanent `docs/journal/` directory on master or into the contract-builder documentation, while leaving article bodies authoritative only in seasaba.app. Do not copy the 23 article Markdown bodies into a second authoritative store.
+Before retiring PR #319, preserve the non-article supporting materials in one documentation-only location. Recommended: copy the review index, consolidated report, and source/audit notes from PR #319 into one permanent documentation location on master or in contract-builder documentation, while leaving article bodies authoritative only in seasaba.app. Do not copy the 23 article Markdown bodies into a second authoritative store.
 
 ## PR #247 reuse assessment
 
