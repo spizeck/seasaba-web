@@ -223,22 +223,34 @@ describe("homepage image licensing metadata", () => {
     expect(pinnacle?.copyrightHolder?.name).toBe("Chad Nuttall");
     expect(pinnacle?.copyrightNotice).toBe("Chad Nuttall");
     expect(pinnacle?.sameAs).toBe("https://chadnuttall.smugmug.com/Saba/i-SqhNwDD");
+    expect(pinnacle?.license).toBe(
+      "https://www.seasaba.com/photography-credits#original-photography-license"
+    );
     expect(JSON.stringify(pinnacle)).not.toContain("Candice Landau");
   });
 
-  it("keeps acquire-license URLs canonical without inventing license terms", async () => {
+  it("keeps canonical licensing URLs aligned with confirmed license ownership", async () => {
     const images = await homepageImageObjects();
     expect(images).toHaveLength(8);
 
     const permissionsUrl =
       "https://www.seasaba.com/photography-credits#photography-usage-and-permissions";
+    const originalLicenseUrl =
+      "https://www.seasaba.com/photography-credits#original-photography-license";
     for (const image of images) {
       expect(image.contentUrl).toMatch(/^https:\/\/www\.seasaba\.com\/images\/optimized\//);
       expect(image.creator?.name).toBeTruthy();
       expect(image.creditText).toBe(image.creator?.name);
-      expect(image.license).toBeUndefined();
       expect(image.acquireLicensePage).toBe(permissionsUrl);
+
+      if (image.creator?.name === "Chad Nuttall") {
+        expect(image.license).toBe(originalLicenseUrl);
+      } else {
+        expect(image.license).toBeUndefined();
+      }
     }
+
+    expect(images.filter((image) => image.license === originalLicenseUrl)).toHaveLength(4);
   });
 
   it("does not assert unconfirmed copyright ownership for commissioned photography", async () => {
@@ -251,6 +263,7 @@ describe("homepage image licensing metadata", () => {
     for (const image of commissioned) {
       expect(image.copyrightHolder).toBeUndefined();
       expect(image.copyrightNotice).toBeUndefined();
+      expect(image.license).toBeUndefined();
     }
   });
 });
@@ -279,5 +292,27 @@ describe("photography credits page", () => {
 
     const contactLink = getByRole("link", { name: "contact Sea Saba" });
     expect(contactLink).toHaveAttribute("href", "/contact");
+  });
+
+  it("publishes the original photography license terms at a stable anchor", () => {
+    const { container, getByRole } = render(<PhotographyCreditsPage />);
+
+    expect(
+      getByRole("heading", { name: "Original Photography by Chad Nuttall" })
+    ).toBeTruthy();
+    expect(container.querySelector("#original-photography-license")).toBeTruthy();
+    expect(container.textContent).toContain("All rights reserved.");
+    expect(container.textContent).toContain(
+      "Photographs may be viewed on the Sea Saba website for personal and informational purposes."
+    );
+    expect(container.textContent).toContain(
+      "requires prior written permission from the copyright holder"
+    );
+    expect(container.textContent).toContain(
+      "Photography credits must be retained when permission to use an image is granted"
+    );
+
+    const licenseContactLink = getByRole("link", { name: "Sea Saba's contact page" });
+    expect(licenseContactLink).toHaveAttribute("href", "/contact");
   });
 });

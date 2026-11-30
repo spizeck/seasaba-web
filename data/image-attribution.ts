@@ -21,9 +21,15 @@ export interface ImageAttribution {
 
 export const PHOTOGRAPHY_USAGE_PERMISSIONS_ANCHOR = "photography-usage-and-permissions";
 export const PHOTOGRAPHY_USAGE_PERMISSIONS_PATH = `/photography-credits#${PHOTOGRAPHY_USAGE_PERMISSIONS_ANCHOR}`;
+export const ORIGINAL_PHOTOGRAPHY_LICENSE_ANCHOR = "original-photography-license";
+export const ORIGINAL_PHOTOGRAPHY_LICENSE_PATH = `/photography-credits#${ORIGINAL_PHOTOGRAPHY_LICENSE_ANCHOR}`;
 
 const ACQUIRE_LICENSE_METADATA = {
   acquireLicensePage: PHOTOGRAPHY_USAGE_PERMISSIONS_PATH,
+} as const;
+
+const ORIGINAL_LICENSE_METADATA = {
+  license: ORIGINAL_PHOTOGRAPHY_LICENSE_PATH,
 } as const;
 
 export function formatImageCaption(image: ImageAttribution): string {
@@ -61,6 +67,7 @@ export const IMAGE_ATTRIBUTIONS = {
     dateTaken: "2021-03-19",
     copyrightHolder: "Chad Nuttall",
     copyrightNotice: "Chad Nuttall",
+    ...ORIGINAL_LICENSE_METADATA,
     ...ACQUIRE_LICENSE_METADATA,
     sourceUrl: "https://chadnuttall.smugmug.com/Saba/i-SqhNwDD",
     imageUrl: "/images/optimized/diver-volcanic-pinnacle-saba.webp",
@@ -71,6 +78,7 @@ export const IMAGE_ATTRIBUTIONS = {
     dateTaken: "2021-03-16",
     copyrightHolder: "Chad Nuttall",
     copyrightNotice: "Chad Nuttall",
+    ...ORIGINAL_LICENSE_METADATA,
     ...ACQUIRE_LICENSE_METADATA,
     sourceUrl: "https://chadnuttall.smugmug.com/Saba/i-Dx8MvCP",
     imageUrl: "/images/optimized/green-turtle-tent-reef.webp",
@@ -87,6 +95,7 @@ export const IMAGE_ATTRIBUTIONS = {
     dateTaken: "2021-03-16",
     copyrightHolder: "Chad Nuttall",
     copyrightNotice: "Chad Nuttall",
+    ...ORIGINAL_LICENSE_METADATA,
     ...ACQUIRE_LICENSE_METADATA,
     sourceUrl: "https://chadnuttall.smugmug.com/Saba/i-2tcJcmZ",
     imageUrl: "/images/optimized/wells-bay-dive-site-saba.webp",
@@ -97,6 +106,7 @@ export const IMAGE_ATTRIBUTIONS = {
     dateTaken: "2021-11-26",
     copyrightHolder: "Chad Nuttall",
     copyrightNotice: "Chad Nuttall",
+    ...ORIGINAL_LICENSE_METADATA,
     ...ACQUIRE_LICENSE_METADATA,
     sourceUrl: "https://chadnuttall.smugmug.com/Saba/i-JxF9LBC",
     imageUrl: "/images/optimized/windwardside-dive-site-saba.webp",

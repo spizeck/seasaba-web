@@ -129,9 +129,16 @@ government/health sites, but the markup is accurate machine-readable content
 for AI retrieval). The homepage also emits a `WebPage` node and eight
 `ImageObject` nodes derived from `data/image-attribution.ts`;
 `acquireLicensePage` uses the anchored
-`/photography-credits#photography-usage-and-permissions` destination, `license`
-stays omitted until verified license terms are published, and copyright
-assertions are limited to photography whose ownership is confirmed.
+`/photography-credits#photography-usage-and-permissions` destination. The four
+original Chad Nuttall photographs use
+`/photography-credits#original-photography-license` for `license`, matching the
+visible all-rights-reserved terms on that page. The four photographs
+commissioned by Saba Tourism intentionally omit `license` until Tourism confirms
+whether the Saba Pictures Photostore end-user license at
+`https://www.saba-pictures.com/purchase.agreement.php` applies to them; that URL
+is only the working assumption documented in issue #332, not a confirmed rights
+statement for these images. Copyright assertions remain limited to photography
+whose ownership is confirmed.
 Deliberately not added: per-dive-site schema (content
 is section-level, not per-site pages), `AggregateRating`/`Review` (no on-site
 review corpus), and `WebSite` sitelinks searchbox (no site search).
