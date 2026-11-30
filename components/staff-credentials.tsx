@@ -11,7 +11,7 @@ function CredentialLink({ credential }: { credential: ProfessionalCredential }) 
     >
       <span>{credential.title}</span>
       <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      <span className="sr-only">(opens issuing agency verification page)</span>
+      <span className="sr-only">(opens issuing agency certification page)</span>
     </a>
   );
 }
@@ -50,7 +50,7 @@ export function StaffCredentials({
         Verified diving credentials
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        Certification titles link to their public issuing-agency verification
+        Certification titles link to their public issuing-agency certification
         pages. These credentials confirm awarded qualifications and do not by
         themselves represent current teaching authorization.
       </p>
