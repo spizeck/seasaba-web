@@ -254,10 +254,7 @@ export const IMAGE_ATTRIBUTIONS = {
     propertyName: "Saba Arawak Hotel",
     description: "Saba Arawak Hotel exterior and pool in Windwardside",
     imageUrl: "/images/optimized/arawak-hotel.webp",
-    usage: [
-      { href: "/partners", label: "Partners and accommodations" },
-      { href: "/plan-your-trip", label: "Plan Your Trip" },
-    ],
+    usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
   }),
   "chad-and-katy-nuttall.webp": confirmedContributor({
     photographer: "Melanie Marks",
@@ -273,7 +270,7 @@ export const IMAGE_ATTRIBUTIONS = {
       description: "Underwater portrait of Sea Saba owner Chad Nuttall",
       imageUrl: "/images/optimized/chad-nuttall.webp",
       evidence: "Owner confirmed that this is a self-portrait by Chad Nuttall.",
-      usage: aboutUse("chad-nuttall", "Chad Nuttall"),
+      usage: [{ href: "/about/chad-nuttall", label: "Chad Nuttall profile" }],
     }),
     sourceType: "staff-supplied",
     sourceLabel: "Staff-supplied photography",
@@ -294,10 +291,7 @@ export const IMAGE_ATTRIBUTIONS = {
     imageUrl: "/images/optimized/cottage-club.webp",
     dateTaken: "2008-11-12",
     evidence: "Owner confirmed that Cottage Club provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.",
-    usage: [
-      { href: "/partners", label: "Partners and accommodations" },
-      { href: "/plan-your-trip", label: "Plan Your Trip" },
-    ],
+    usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
   }),
   "cove-bay-saba.webp": chrisCommissioned({
     description: "Cove Bay framed by volcanic hills on Saba",
@@ -319,14 +313,14 @@ export const IMAGE_ATTRIBUTIONS = {
     dateTaken: "2021-03-19",
     sourceUrl: "https://chadnuttall.smugmug.com/Saba/i-SqhNwDD",
     evidence: `${CHAD_EXIF_EVIDENCE} The owner also verified the matching SmugMug source photograph.`,
-    usage: homeAndAreaUse("the-pinnacles", "The Pinnacles dive area"),
+    usage: [{ href: "/", label: "Homepage" }],
   }),
   "divers-above-pinnacle-saba.webp": candiceCommissioned({
     description: "The Needle",
     imageUrl: "/images/optimized/divers-above-pinnacle-saba.webp",
     dateTaken: "2025-03-15",
     location: "The Needle, Saba",
-    usage: homeAndAreaUse("the-pinnacles", "The Pinnacles dive area"),
+    usage: homeAndAreaUse("pinnacles", "The Pinnacles dive area"),
   }),
   "divers-above-reef-saba.webp": chadOriginal({
     description: "Divers descending along a coral reef edge in the Saba Marine Park",
@@ -347,10 +341,7 @@ export const IMAGE_ATTRIBUTIONS = {
     imageUrl: "/images/optimized/el-momo-cottages.webp",
     dateTaken: "2008-11-20",
     evidence: "Owner confirmed that El Momo Cottages provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.",
-    usage: [
-      { href: "/partners", label: "Partners and accommodations" },
-      { href: "/plan-your-trip", label: "Plan Your Trip" },
-    ],
+    usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
   }),
   "fin-and-tonic-boat-diamond-rock.webp": candiceCommissioned({
     description: "Fin & Tonic at Diamond Rock",
@@ -450,10 +441,7 @@ export const IMAGE_ATTRIBUTIONS = {
     imageUrl: "/images/optimized/julianas-hotel.webp",
     dateTaken: "2019-12-01",
     evidence: "Owner confirmed that Juliana's Hotel provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records a 2019 aerial capture but no photographer or rights holder.",
-    usage: [
-      { href: "/partners", label: "Partners and accommodations" },
-      { href: "/plan-your-trip", label: "Plan Your Trip" },
-    ],
+    usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
   }),
   "julijana.webp": staffSuppliedPortrait({
     staffName: "Julijana Masic",
@@ -466,7 +454,7 @@ export const IMAGE_ATTRIBUTIONS = {
     description: "Portrait of Sea Saba co-owner Katy Nuttall on a dive boat",
     imageUrl: "/images/optimized/katy-nuttall.webp",
     evidence: "Owner confirmed that Katy Nuttall supplied this portrait for use on the Sea Saba website; the original photographer is unknown.",
-    usage: aboutUse("katy-nuttall", "Katy Nuttall"),
+    usage: [{ href: "/about/katy-nuttall", label: "Katy Nuttall profile" }],
   }),
   "ladder-bay-yachts-saba.webp": chadOriginal({
     description: "Yachts at anchor in Ladder Bay with Saba rising behind them",
@@ -635,10 +623,7 @@ export const IMAGE_ATTRIBUTIONS = {
     description: "Scenery Hotel restaurant and terrace with panoramic Caribbean views",
     imageUrl: "/images/optimized/scenery-hotel.webp",
     evidence: "Owner confirmed that Scenery Hotel provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records editing history but no photographer or rights holder.",
-    usage: [
-      { href: "/partners", label: "Partners and accommodations" },
-      { href: "/plan-your-trip", label: "Plan Your Trip" },
-    ],
+    usage: [{ href: "/plan-your-trip", label: "Plan Your Trip" }],
   }),
   "students-instruction.webp": chadOriginal({
     description: "Scuba diving students receiving instruction from a Sea Saba instructor",
@@ -748,12 +733,7 @@ export const PLAN_YOUR_TRIP_PAGE_IMAGES = [
 ] as const;
 
 export const PARTNERS_PAGE_IMAGES = [
-  IMAGE_ATTRIBUTIONS["arawak-hotel.webp"],
-  IMAGE_ATTRIBUTIONS["cottage-club.webp"],
-  IMAGE_ATTRIBUTIONS["el-momo-cottages.webp"],
-  IMAGE_ATTRIBUTIONS["julianas-hotel.webp"],
   IMAGE_ATTRIBUTIONS["saba-goat-hero.webp"],
-  IMAGE_ATTRIBUTIONS["scenery-hotel.webp"],
 ] as const;
 
 export const VISITING_YACHTS_PAGE_IMAGES = [

@@ -24,7 +24,7 @@ Chad Nuttall ownership is confirmed by embedded metadata, owner-verified portfol
 ![Diver descending toward one of Saba's underwater pinnacles](../public/images/optimized/diver-volcanic-pinnacle-saba.webp)
 
 - Asset: `public/images/optimized/diver-volcanic-pinnacle-saba.webp`
-- Current public pages: /, /dive-sites#the-pinnacles
+- Current public pages: /
 - Evidence: Embedded Artist and Copyright metadata in the original file recovered from repository history identifies Chad Nuttall. A matching public portfolio source is linked.
 - Capture date: 2021-03-19
 - Verified source: https://chadnuttall.smugmug.com/Saba/i-SqhNwDD
@@ -109,7 +109,7 @@ Chad Nuttall ownership is confirmed by embedded metadata, owner-verified portfol
 ![Underwater portrait of Sea Saba owner Chad Nuttall](../public/images/optimized/chad-nuttall.webp)
 
 - Asset: `public/images/optimized/chad-nuttall.webp`
-- Current public pages: /about, /about/chad-nuttall
+- Current public pages: /about/chad-nuttall
 - Evidence: The optimized staff portrait was added without a source file or embedded photographer metadata.
 - Photographer: Chad Nuttall
 - Public credit: Courtesy of Chad Nuttall
@@ -247,7 +247,7 @@ These photographs have an identified photographer, but public license metadata r
 ![The Needle](../public/images/optimized/divers-above-pinnacle-saba.webp)
 
 - Asset: `public/images/optimized/divers-above-pinnacle-saba.webp`
-- Current public pages: /, /dive-sites#the-pinnacles
+- Current public pages: /, /dive-sites#pinnacles
 - Evidence: Embedded Artist and Copyright metadata in the original file recovered from repository history identifies Candice Landau.
 - Capture date: 2025-03-15
 - Location: The Needle, Saba
@@ -603,7 +603,7 @@ These photographs no longer require owner identification of their source. The so
 ![Saba Arawak Hotel exterior and pool in Windwardside](../public/images/optimized/arawak-hotel.webp)
 
 - Asset: `public/images/optimized/arawak-hotel.webp`
-- Current public pages: /partners, /plan-your-trip
+- Current public pages: /plan-your-trip
 - Evidence: No photographer or rights-holder metadata is embedded in the available source file.
 - Public credit: Courtesy of Saba Arawak Hotel
 - Source: Property-supplied photography
@@ -618,7 +618,7 @@ These photographs no longer require owner identification of their source. The so
 ![Cottage Club cottages and pool in Windwardside](../public/images/optimized/cottage-club.webp)
 
 - Asset: `public/images/optimized/cottage-club.webp`
-- Current public pages: /partners, /plan-your-trip
+- Current public pages: /plan-your-trip
 - Evidence: Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.
 - Capture date: 2008-11-12
 - Public credit: Courtesy of Cottage Club
@@ -634,7 +634,7 @@ These photographs no longer require owner identification of their source. The so
 ![El Momo Cottages pool and tropical gardens on Booby Hill](../public/images/optimized/el-momo-cottages.webp)
 
 - Asset: `public/images/optimized/el-momo-cottages.webp`
-- Current public pages: /partners, /plan-your-trip
+- Current public pages: /plan-your-trip
 - Evidence: Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.
 - Capture date: 2008-11-20
 - Public credit: Courtesy of El Momo Cottages
@@ -665,7 +665,7 @@ These photographs no longer require owner identification of their source. The so
 ![Juliana's Hotel and surrounding village in Windwardside](../public/images/optimized/julianas-hotel.webp)
 
 - Asset: `public/images/optimized/julianas-hotel.webp`
-- Current public pages: /partners, /plan-your-trip
+- Current public pages: /plan-your-trip
 - Evidence: Original hotel photograph metadata records a 2019 aerial capture but no photographer or rights holder.
 - Capture date: 2019-12-01
 - Public credit: Courtesy of Juliana's Hotel
@@ -696,7 +696,7 @@ These photographs no longer require owner identification of their source. The so
 ![Portrait of Sea Saba co-owner Katy Nuttall on a dive boat](../public/images/optimized/katy-nuttall.webp)
 
 - Asset: `public/images/optimized/katy-nuttall.webp`
-- Current public pages: /about, /about/katy-nuttall
+- Current public pages: /about/katy-nuttall
 - Evidence: The optimized staff portrait was added without a source file or embedded photographer metadata.
 - Public credit: Courtesy of Katy Nuttall
 - Source: Staff-supplied photography
@@ -820,7 +820,7 @@ These photographs no longer require owner identification of their source. The so
 ![Scenery Hotel restaurant and terrace with panoramic Caribbean views](../public/images/optimized/scenery-hotel.webp)
 
 - Asset: `public/images/optimized/scenery-hotel.webp`
-- Current public pages: /partners, /plan-your-trip
+- Current public pages: /plan-your-trip
 - Evidence: Original hotel photograph metadata records editing history but no photographer or rights holder.
 - Public credit: Courtesy of Scenery Hotel
 - Source: Property-supplied photography

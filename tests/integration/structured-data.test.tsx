@@ -7,7 +7,9 @@ import PlanYourTripPage from "@/app/(en)/(content)/plan-your-trip/page";
 import DivingPage from "@/app/(en)/(content)/diving/page";
 import AboutPage from "@/app/(en)/(content)/about/page";
 import PhotographyCreditsPage from "@/app/(en)/(content)/photography-credits/page";
+import PartnersPage from "@/app/(en)/(content)/partners/page";
 import HomePage from "@/app/(en)/page";
+import { IMAGE_ATTRIBUTIONS } from "@/data/image-attribution";
 
 // The homepage's dive-team statistics read Firestore — substitute a fixture
 // so these tests exercise the markup, not the network.
@@ -230,6 +232,33 @@ describe("page-specific photography schema", () => {
     ]) {
       expect(urls.some((url) => url.endsWith(suffix))).toBe(true);
     }
+  });
+
+  it("limits Partners image schema to photographs rendered on that page", () => {
+    const { container } = render(<PartnersPage />);
+    const urls = emittedImages(container).map((image) => image.contentUrl as string);
+
+    expect(urls).toHaveLength(1);
+    expect(urls[0].endsWith("/saba-goat-hero.webp")).toBe(true);
+  });
+
+  it("keeps credit usage links aligned with the pages where photographs appear", () => {
+    expect(IMAGE_ATTRIBUTIONS["diver-volcanic-pinnacle-saba.webp"].usage).toEqual([
+      { href: "/", label: "Homepage" },
+    ]);
+    expect(IMAGE_ATTRIBUTIONS["divers-above-pinnacle-saba.webp"].usage).toEqual([
+      { href: "/", label: "Homepage" },
+      { href: "/dive-sites#pinnacles", label: "The Pinnacles dive area and individual dive-site pages" },
+    ]);
+    expect(IMAGE_ATTRIBUTIONS["chad-nuttall.webp"].usage).toEqual([
+      { href: "/about/chad-nuttall", label: "Chad Nuttall profile" },
+    ]);
+    expect(IMAGE_ATTRIBUTIONS["katy-nuttall.webp"].usage).toEqual([
+      { href: "/about/katy-nuttall", label: "Katy Nuttall profile" },
+    ]);
+    expect(IMAGE_ATTRIBUTIONS["cottage-club.webp"].usage).toEqual([
+      { href: "/plan-your-trip", label: "Plan Your Trip" },
+    ]);
   });
 
   it("applies the original license to newly owner-confirmed Chad photographs only", () => {
