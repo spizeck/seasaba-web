@@ -24,6 +24,7 @@ const EXPLORE_LINKS = [
   { label: "Dive Sites",  href: "/dive-sites" },
   { label: "Diving",      href: "/diving" },
   { label: "Dive Log",    href: "/dive-log" },
+  { label: "Journal",     href: "/journal" },
   { label: "Courses",     href: "/courses" },
   { label: "Visiting Yachts", href: "/visiting-yachts" },
   { label: "About",       href: "/about" },
