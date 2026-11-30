@@ -71,7 +71,7 @@ describe("team profile pages", () => {
       "/about#meet-the-crew"
     );
 
-    const [person] = jsonLdBlocks(container);
+    const person = jsonLdBlocks(container).find((block) => block["@type"] === "Person")!;
     expect(person).toMatchObject({
       "@type": "Person",
       "@id": "https://www.seasaba.com/about/jake-mulford#person",

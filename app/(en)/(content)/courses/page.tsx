@@ -1,4 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
+import { COURSES_PAGE_IMAGES } from "@/data/image-attribution";
 import { PageHero } from "@/components/page-hero";
 import { FeatureImage } from "@/components/feature-image";
 import { BookingCTA } from "@/components/booking-cta";
@@ -6,7 +7,7 @@ import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { Award, Users, CheckCircle, Ship, MapPin, Wrench, Car, ShieldCheck, Compass } from "lucide-react";
 import { coursesAnchors } from "@/lib/anchors";
 import { OPERATIONS } from "@/data/operations";
-import { JsonLd, BUSINESS_ID } from "@/components/structured-data";
+import { BUSINESS_ID, ImageObjectsJsonLd, JsonLd } from "@/components/structured-data";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 
 export const metadata = createMetadata({
@@ -179,6 +180,8 @@ const COURSES: Course[] = [
 export default function CoursesPage() {
   return (
     <>
+      <ImageObjectsJsonLd images={[...COURSES_PAGE_IMAGES]} />
+
       <PageHero
         src="/images/optimized/diver-in-trim.webp"
         alt="Scuba diver in perfect trim hovering over the reef in the Saba Marine Park"

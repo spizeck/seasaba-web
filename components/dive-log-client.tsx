@@ -4,6 +4,8 @@ import { Suspense, useState, useMemo, useEffect, useEffectEvent, useId, useTrans
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { PageHero } from "@/components/page-hero";
+import { ImageObjectsJsonLd } from "@/components/structured-data";
+import { IMAGE_ATTRIBUTIONS } from "@/data/image-attribution";
 import { BubbleLoader } from "@/components/bubble-loader";
 import { StatePanel } from "@/components/state-panel";
 import { Button } from "@/components/ui/button";
@@ -543,6 +545,8 @@ export function DiveLogClient({
       <Suspense fallback={null}>
         <DiveLogSearchParam onSite={setSiteParam} />
       </Suspense>
+      <ImageObjectsJsonLd images={[IMAGE_ATTRIBUTIONS["two-divers-above-reef-saba.webp"]]} />
+
       <PageHero
         src="/images/optimized/two-divers-above-reef-saba.webp"
         alt="Two divers above the reef in the Saba Marine Park"

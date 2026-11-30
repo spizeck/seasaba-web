@@ -1,4 +1,7 @@
 import { createMetadata } from "@/lib/metadata";
+import { ImageObjectsJsonLd } from "@/components/structured-data";
+
+import { DIVE_SITES_PAGE_IMAGES } from "@/data/image-attribution";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/page-hero";
@@ -19,6 +22,8 @@ export const metadata = createMetadata({
 export default function DiveSitesPage() {
   return (
     <>
+      <ImageObjectsJsonLd images={[...DIVE_SITES_PAGE_IMAGES]} />
+
       <PageHero
         src="/images/optimized/green-turtle-with-diver-saba.webp"
         alt="Green sea turtle swimming with a diver in the Saba Marine Park"

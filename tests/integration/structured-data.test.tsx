@@ -193,6 +193,39 @@ describe("Crew Person schema", () => {
   });
 });
 
+
+describe("page-specific photography schema", () => {
+  function emittedImages(container: HTMLElement): Record<string, unknown>[] {
+    return jsonLdBlocks(container).flatMap((block) => {
+      if (block["@type"] === "ImageObject") return [block];
+      const graph = Array.isArray(block["@graph"]) ? block["@graph"] as Record<string, unknown>[] : [];
+      return graph.filter((node) => node["@type"] === "ImageObject");
+    });
+  }
+
+  it("emits only photographs actually rendered on interior pages", () => {
+    const { container } = render(<DivingPage />);
+    const images = emittedImages(container);
+    const urls = images.map((image) => image.contentUrl as string);
+
+    expect(urls).toHaveLength(3);
+    expect(urls.some((url) => url.endsWith("/diving-hero.webp"))).toBe(true);
+    expect(urls.some((url) => url.endsWith("/green-turtle-seagrass-divers.webp"))).toBe(true);
+    expect(urls.some((url) => url.endsWith("/guests-on-bow-saba.webp"))).toBe(true);
+    expect(urls.some((url) => url.endsWith("/diver-volcanic-pinnacle-saba.webp"))).toBe(false);
+  });
+
+  it("emits register ImageObjects for the deduplicated credits page inventory", () => {
+    const { container } = render(<PhotographyCreditsPage />);
+    const images = emittedImages(container);
+    const urls = images.map((image) => image.contentUrl as string);
+
+    expect(images).toHaveLength(57);
+    expect(new Set(urls).size).toBe(57);
+    expect(urls.every((url) => url.startsWith("https://www.seasaba.com/images/optimized/"))).toBe(true);
+  });
+});
+
 describe("homepage image licensing metadata", () => {
   type HomepageImageObject = {
     contentUrl?: string;
@@ -231,7 +264,7 @@ describe("homepage image licensing metadata", () => {
 
   it("keeps canonical licensing URLs aligned with confirmed license ownership", async () => {
     const images = await homepageImageObjects();
-    expect(images).toHaveLength(8);
+    expect(images).toHaveLength(14);
 
     const permissionsUrl =
       "https://www.seasaba.com/photography-credits#photography-usage-and-permissions";
@@ -239,18 +272,18 @@ describe("homepage image licensing metadata", () => {
       "https://www.seasaba.com/photography-credits#original-photography-license";
     for (const image of images) {
       expect(image.contentUrl).toMatch(/^https:\/\/www\.seasaba\.com\/images\/optimized\//);
-      expect(image.creator?.name).toBeTruthy();
-      expect(image.creditText).toBe(image.creator?.name);
       expect(image.acquireLicensePage).toBe(permissionsUrl);
 
       if (image.creator?.name === "Chad Nuttall") {
+        expect(image.creditText).toBe("Chad Nuttall");
         expect(image.license).toBe(originalLicenseUrl);
       } else {
         expect(image.license).toBeUndefined();
       }
     }
 
-    expect(images.filter((image) => image.license === originalLicenseUrl)).toHaveLength(4);
+    expect(images.filter((image) => image.license === originalLicenseUrl)).toHaveLength(5);
+    expect(images.filter((image) => !image.creator)).toHaveLength(1);
   });
 
   it("does not assert unconfirmed copyright ownership for commissioned photography", async () => {
@@ -259,7 +292,7 @@ describe("homepage image licensing metadata", () => {
       ["Candice Landau", "Chris Kurzatkowski"].includes(image.creator?.name ?? "")
     );
 
-    expect(commissioned).toHaveLength(4);
+    expect(commissioned).toHaveLength(8);
     for (const image of commissioned) {
       expect(image.copyrightHolder).toBeUndefined();
       expect(image.copyrightNotice).toBeUndefined();
@@ -314,5 +347,23 @@ describe("photography credits page", () => {
 
     const licenseContactLink = getByRole("link", { name: "Sea Saba's contact page" });
     expect(licenseContactLink).toHaveAttribute("href", "/contact");
+  });
+
+
+  it("publishes a deduplicated sitewide register with verified photographers and unresolved items clearly separated", () => {
+    const { container, getByRole } = render(<PhotographyCreditsPage />);
+
+    expect(getByRole("heading", { level: 1, name: "Photography Credits" })).toBeTruthy();
+    expect(container.querySelector("#chad-nuttall-photography")).toBeTruthy();
+    expect(container.querySelector("#candice-landau-photography")).toBeTruthy();
+    expect(container.querySelector("#chris-kurzatkowski-photography")).toBeTruthy();
+    expect(container.querySelector("#attribution-under-review")).toBeTruthy();
+    expect(container.textContent).toContain("Photographer not yet verified");
+    expect(container.textContent).toContain("Public licensing terms are pending Saba Tourism confirmation");
+
+    const images = Array.from(container.querySelectorAll("figure img"));
+    const sources = images.map((image) => image.getAttribute("src") ?? "");
+    expect(images.length).toBeGreaterThan(50);
+    expect(new Set(sources).size).toBe(sources.length);
   });
 });

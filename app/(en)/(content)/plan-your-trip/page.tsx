@@ -1,4 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
+import { PLAN_YOUR_TRIP_PAGE_IMAGES } from "@/data/image-attribution";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { FeatureImage } from "@/components/feature-image";
@@ -10,7 +11,7 @@ import { TrackedOutboundButton } from "@/components/tracked-outbound-button";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { TrackedContactLink } from "@/components/tracked-contact-link";
 import { PageSectionNav } from "@/components/navigation/PageSectionNav";
-import { JsonLd } from "@/components/structured-data";
+import { ImageObjectsJsonLd, JsonLd } from "@/components/structured-data";
 import { planYourTripAnchors, termsAnchors } from "@/lib/anchors";
 import { CONTACT } from "@/lib/constants";
 import { OPERATIONS, bookingHref } from "@/data/operations";
@@ -95,6 +96,8 @@ const FAQS = [
 export default function PlanYourTripPage() {
   return (
     <>
+      <ImageObjectsJsonLd images={[...PLAN_YOUR_TRIP_PAGE_IMAGES]} />
+
       <PageHero
         src="/images/optimized/juancho-airport-approach-saba.webp"
         alt="Aerial view of Saba showing the dramatic approach to Juancho Airport"
