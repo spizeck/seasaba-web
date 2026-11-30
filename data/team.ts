@@ -16,12 +16,16 @@ export type ProfessionalCredentialCategory =
   | "diver";
 
 export interface ProfessionalCredential {
-  /** Exact title shown on the issuing agency's public certification page. */
+  /** Exact title shown on the issuing agency's official verification document. */
   title: string;
   issuingOrganization: "SDI" | "TDI";
   category: ProfessionalCredentialCategory;
-  /** Public issuing-agency verification page. */
+  /** Public verification letter PDF or issuing-agency certification page. */
   verificationUrl: string;
+  /** Distinguishes holder-specific verification letters from generic certification-sharing pages. */
+  verificationType: "verification-letter" | "certification-page";
+  /** Qualification completion date printed on the official verification letter, when available. */
+  completionDate?: string;
   /** A small featured set can be shown before additional credentials are expanded. */
   featured?: boolean;
 }
@@ -97,22 +101,22 @@ export const STAFF_MEMBERS: TeamMember[] = [
       "FAA Airframe and Powerplant certification",
     ],
     credentials: [
-      { title: "Open Water Scuba Diver Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/aed75144-29a0-4701-b16d-1d629ffc03fc.html" },
-      { title: "Air Fill Station Technician Instructor", issuingOrganization: "SDI", category: "professional", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/d273fc41-2b61-4843-88a8-efbc456a94a8.html" },
-      { title: "Advanced Nitrox Diver", issuingOrganization: "TDI", category: "technical", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/db4bc5bc-1169-45d5-9f00-9d4fc0ed7d9a.html" },
-      { title: "Decompression Procedures Diver", issuingOrganization: "TDI", category: "technical", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/129ac806-4060-4d62-bc7a-0a177d7e13b3.html" },
-      { title: "Deep Diving Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/4a1eed60-2d3d-4b53-b350-1a03d41f7a53.html" },
-      { title: "Drift Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/bc8003a5-9105-4ce6-bf19-15f76ae2831c.html" },
-      { title: "Computer Nitrox Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/a6b75e79-9d6a-4c24-940c-37540f95460f.html" },
-      { title: "Search and Recovery Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/5e11a03e-ddf4-47a6-adeb-095fb18fe865.html" },
-      { title: "SDI Sidemount Diver", issuingOrganization: "SDI", category: "diver", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/1bffa318-2ab2-4ed0-9df7-c921961bd0d9.html" },
-      { title: "Underwater Photography Instructor", issuingOrganization: "SDI", category: "specialty", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/d7d2c4a0-a0f2-43db-82ed-164014bc4067.html" },
-      { title: "Snorkeling Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/01d43498-ec47-4972-a71d-92df01107382.html" },
-      { title: "Lionfish Eradication Diver Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/f2c1b64c-0f53-42aa-a0b9-4b566ff33c01.html" },
-      { title: "Advanced Buoyancy Instructor", issuingOrganization: "SDI", category: "specialty", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/91414840-b8e1-479c-882f-7f9d2eded585.html" },
-      { title: "Boat Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/42673ff7-a47d-4ae6-bbad-ee4c99037f82.html" },
-      { title: "Night-Limited Visibility Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/437738d5-491d-47fd-b640-3b262a421844.html" },
-      { title: "Dive Experience Leader", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/77165257-75e2-483c-93b9-804849292ff9.html" },
+      { title: "Open Water Scuba Diver Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/open-water-scuba-diver-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-09-12" },
+      { title: "Air Fill Station Technician Instructor", issuingOrganization: "SDI", category: "professional", verificationUrl: "/documents/credentials/chad-nuttall/air-fill-station-technician-instructor.pdf", verificationType: "verification-letter", completionDate: "2026-02-27" },
+      { title: "Advanced Nitrox Diver", issuingOrganization: "TDI", category: "technical", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/advanced-nitrox-diver.pdf", verificationType: "verification-letter", completionDate: "2023-06-28" },
+      { title: "Decompression Procedures Diver", issuingOrganization: "TDI", category: "technical", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/decompression-procedures-diver.pdf", verificationType: "verification-letter", completionDate: "2023-06-28" },
+      { title: "Deep Diving Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/deep-diving-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Drift Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/drift-diving-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Computer Nitrox Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/computer-nitrox-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Search and Recovery Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/search-and-recovery-diving-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "SDI Sidemount Diver", issuingOrganization: "SDI", category: "diver", verificationUrl: "/documents/credentials/chad-nuttall/sdi-sidemount-diver.pdf", verificationType: "verification-letter", completionDate: "2022-12-14" },
+      { title: "Underwater Photography Instructor", issuingOrganization: "SDI", category: "specialty", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/underwater-photography-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Snorkeling Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/snorkeling-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-12" },
+      { title: "Lionfish Eradication Diver Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/lionfish-eradication-diver-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Advanced Buoyancy Instructor", issuingOrganization: "SDI", category: "specialty", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/advanced-buoyancy-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Boat Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/boat-diving-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Night-Limited Visibility Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/night-limited-visibility-diving-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Dive Experience Leader", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/77165257-75e2-483c-93b9-804849292ff9.html", verificationType: "certification-page" },
     ],
     relatedLinks: [
       {

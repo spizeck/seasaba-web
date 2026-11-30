@@ -1,4 +1,4 @@
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { ChevronDown, ExternalLink, FileText } from "lucide-react";
 import type { ProfessionalCredential } from "@/data/team";
 
 type CredentialGroup = "instructor" | "diver";
@@ -16,16 +16,20 @@ function groupCredentials(credentials: ProfessionalCredential[]) {
 }
 
 function CredentialLink({ credential }: { credential: ProfessionalCredential }) {
+  const isVerificationLetter = credential.verificationType === "verification-letter";
+  const label = isVerificationLetter ? "View Verification Letter (PDF)" : "View certification page";
+  const Icon = isVerificationLetter ? FileText : ExternalLink;
+
   return (
     <a
       href={credential.verificationUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex items-start gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-ring"
+      aria-label={`${label} for ${credential.title}`}
+      className="group inline-flex items-center gap-1 rounded-md text-xs font-semibold text-primary underline-offset-4 hover:underline focus-ring"
     >
-      <span>{credential.title}</span>
-      <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      <span className="sr-only">(opens issuing agency certification page)</span>
+      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <span>{label}</span>
     </a>
   );
 }
@@ -34,10 +38,16 @@ function CredentialItem({ credential }: { credential: ProfessionalCredential }) 
   return (
     <li className="rounded-md border border-border/50 bg-background px-3 py-2">
       <div className="flex items-start justify-between gap-3">
-        <CredentialLink credential={credential} />
+        <p className="text-sm font-medium text-foreground">{credential.title}</p>
         <span className="mt-0.5 shrink-0 rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] font-semibold text-muted-foreground">
           {credential.issuingOrganization}
         </span>
+      </div>
+      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+        {credential.completionDate && (
+          <span className="text-xs text-muted-foreground">Completed {credential.completionDate}</span>
+        )}
+        <CredentialLink credential={credential} />
       </div>
     </li>
   );
@@ -91,7 +101,7 @@ export function StaffCredentials({
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
         Chad holds professional instructor and technical diving qualifications through SDI and TDI.
-        Select a qualification to view its issuing-agency certification page.
+        Select a qualification to view its official verification document.
       </p>
 
       <div className="mt-5 grid gap-5 md:grid-cols-2">

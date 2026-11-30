@@ -56,6 +56,24 @@ describe("professional credential source data", () => {
     ).toHaveLength(0);
   });
 
+  it("references fifteen exact local verification-letter copies with completion dates", () => {
+    const credentials = TEAM_MEMBER_BY_SLUG["chad-nuttall"]?.credentials ?? [];
+    const letters = credentials.filter((credential) => credential.verificationType === "verification-letter");
+
+    expect(letters).toHaveLength(15);
+    expect(credentials.filter((credential) => credential.verificationType === "certification-page")).toHaveLength(1);
+    for (const credential of letters) {
+      expect(credential.verificationUrl).toMatch(/^\/documents\/credentials\/chad-nuttall\/[a-z0-9-]+\.pdf$/);
+      expect(credential.completionDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const path = join("public", credential.verificationUrl);
+      expect(existsSync(path)).toBe(true);
+      expect(readFileSync(path).subarray(0, 5).toString("latin1")).toBe("%PDF-");
+    }
+    expect(credentials.find((credential) => credential.title === "Dive Experience Leader")).toMatchObject({
+      verificationType: "certification-page",
+    });
+  });
+
   it("uses current official accreditation logo assets present in the repository", () => {
     expect(FACILITY_ACCREDITATIONS).toHaveLength(3);
     for (const accreditation of FACILITY_ACCREDITATIONS) {

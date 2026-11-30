@@ -110,7 +110,9 @@ export function personJsonLd(member: ProfiledTeamMember): Record<string, unknown
               ? "Scuba Diving International"
               : "Technical Diving International",
         },
-        url: credential.verificationUrl,
+        url: credential.verificationUrl.startsWith("/")
+          ? `${SITE_URL}${credential.verificationUrl}`
+          : credential.verificationUrl,
       })),
     }),
   };

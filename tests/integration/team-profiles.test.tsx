@@ -130,23 +130,25 @@ describe("team profile pages", () => {
 
     expect(screen.getByRole("heading", { name: "Professional Diving Credentials" })).toBeInTheDocument();
     expect(screen.getByText(
-      "Chad holds professional instructor and technical diving qualifications through SDI and TDI. Select a qualification to view its issuing-agency certification page."
+      "Chad holds professional instructor and technical diving qualifications through SDI and TDI. Select a qualification to view its official verification document."
     )).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { name: "Instructor qualifications" }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("heading", { name: "Diver qualifications" }).length).toBeGreaterThan(0);
     expect(screen.getByText("Show 8 additional qualifications")).toBeInTheDocument();
     expect(screen.queryByText(/independently verify/i)).not.toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /View Verification Letter \(PDF\)/ })).toHaveLength(15);
+    expect(screen.getAllByText(/^Completed /)).toHaveLength(15);
 
     const openWater = screen.getByRole("link", { name: /Open Water Scuba Diver Instructor/ });
     expect(openWater).toHaveAttribute(
       "href",
-      "https://portal.tdisdi.com/storage/social/certifications/aed75144-29a0-4701-b16d-1d629ffc03fc.html"
+      "/documents/credentials/chad-nuttall/open-water-scuba-diver-instructor.pdf"
     );
     expect(openWater).toHaveAttribute("target", "_blank");
     expect(openWater).toHaveAttribute("rel", expect.stringContaining("noopener"));
     expect(screen.getByRole("link", { name: /Decompression Procedures Diver/ })).toHaveAttribute(
       "href",
-      "https://portal.tdisdi.com/storage/social/certifications/129ac806-4060-4d62-bc7a-0a177d7e13b3.html"
+      "/documents/credentials/chad-nuttall/decompression-procedures-diver.pdf"
     );
     expect(screen.getByRole("link", { name: /Dive Experience Leader/ })).toBeInTheDocument();
     expect(container.querySelector("details")).toBeTruthy();
@@ -164,7 +166,7 @@ describe("team profile pages", () => {
       "@type": "EducationalOccupationalCredential",
       credentialCategory: "Diver certification",
       recognizedBy: { "@type": "Organization", name: "Technical Diving International" },
-      url: "https://portal.tdisdi.com/storage/social/certifications/db4bc5bc-1169-45d5-9f00-9d4fc0ed7d9a.html",
+      url: "https://www.seasaba.com/documents/credentials/chad-nuttall/advanced-nitrox-diver.pdf",
     });
   });
 
