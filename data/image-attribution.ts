@@ -254,7 +254,10 @@ export const IMAGE_ATTRIBUTIONS = {
     propertyName: "Saba Arawak Hotel",
     description: "Saba Arawak Hotel exterior and pool in Windwardside",
     imageUrl: "/images/optimized/arawak-hotel.webp",
-    usage: [{ href: "/partners", label: "Partners and accommodations" }],
+    usage: [
+      { href: "/partners", label: "Partners and accommodations" },
+      { href: "/plan-your-trip", label: "Plan Your Trip" },
+    ],
   }),
   "chad-and-katy-nuttall.webp": confirmedContributor({
     photographer: "Melanie Marks",
@@ -291,7 +294,10 @@ export const IMAGE_ATTRIBUTIONS = {
     imageUrl: "/images/optimized/cottage-club.webp",
     dateTaken: "2008-11-12",
     evidence: "Owner confirmed that Cottage Club provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.",
-    usage: [{ href: "/partners", label: "Partners and accommodations" }],
+    usage: [
+      { href: "/partners", label: "Partners and accommodations" },
+      { href: "/plan-your-trip", label: "Plan Your Trip" },
+    ],
   }),
   "cove-bay-saba.webp": chrisCommissioned({
     description: "Cove Bay framed by volcanic hills on Saba",
@@ -341,7 +347,10 @@ export const IMAGE_ATTRIBUTIONS = {
     imageUrl: "/images/optimized/el-momo-cottages.webp",
     dateTaken: "2008-11-20",
     evidence: "Owner confirmed that El Momo Cottages provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.",
-    usage: [{ href: "/partners", label: "Partners and accommodations" }],
+    usage: [
+      { href: "/partners", label: "Partners and accommodations" },
+      { href: "/plan-your-trip", label: "Plan Your Trip" },
+    ],
   }),
   "fin-and-tonic-boat-diamond-rock.webp": candiceCommissioned({
     description: "Fin & Tonic at Diamond Rock",
@@ -441,7 +450,10 @@ export const IMAGE_ATTRIBUTIONS = {
     imageUrl: "/images/optimized/julianas-hotel.webp",
     dateTaken: "2019-12-01",
     evidence: "Owner confirmed that Juliana's Hotel provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records a 2019 aerial capture but no photographer or rights holder.",
-    usage: [{ href: "/partners", label: "Partners and accommodations" }],
+    usage: [
+      { href: "/partners", label: "Partners and accommodations" },
+      { href: "/plan-your-trip", label: "Plan Your Trip" },
+    ],
   }),
   "julijana.webp": staffSuppliedPortrait({
     staffName: "Julijana Masic",
@@ -623,7 +635,10 @@ export const IMAGE_ATTRIBUTIONS = {
     description: "Scenery Hotel restaurant and terrace with panoramic Caribbean views",
     imageUrl: "/images/optimized/scenery-hotel.webp",
     evidence: "Owner confirmed that Scenery Hotel provided this photograph for use on the Sea Saba website. Original hotel photograph metadata records editing history but no photographer or rights holder.",
-    usage: [{ href: "/partners", label: "Partners and accommodations" }],
+    usage: [
+      { href: "/partners", label: "Partners and accommodations" },
+      { href: "/plan-your-trip", label: "Plan Your Trip" },
+    ],
   }),
   "students-instruction.webp": chadOriginal({
     description: "Scuba diving students receiving instruction from a Sea Saba instructor",
@@ -713,9 +728,13 @@ export const COURSES_PAGE_IMAGES = [
 ] as const;
 
 export const PLAN_YOUR_TRIP_PAGE_IMAGES = [
+  IMAGE_ATTRIBUTIONS["arawak-hotel.webp"],
   IMAGE_ATTRIBUTIONS["colibri-cafe-saba.webp"],
+  IMAGE_ATTRIBUTIONS["cottage-club.webp"],
+  IMAGE_ATTRIBUTIONS["el-momo-cottages.webp"],
   IMAGE_ATTRIBUTIONS["island-paradise-cafe-saba.webp"],
   IMAGE_ATTRIBUTIONS["juancho-airport-approach-saba.webp"],
+  IMAGE_ATTRIBUTIONS["julianas-hotel.webp"],
   IMAGE_ATTRIBUTIONS["saba-beads-jewelry.webp"],
   IMAGE_ATTRIBUTIONS["saba-glass-art.webp"],
   IMAGE_ATTRIBUTIONS["saba-hiking-signs.webp"],
@@ -724,6 +743,7 @@ export const PLAN_YOUR_TRIP_PAGE_IMAGES = [
   IMAGE_ATTRIBUTIONS["saba-snorkeling.webp"],
   IMAGE_ATTRIBUTIONS["saba-sunset-cruise.webp"],
   IMAGE_ATTRIBUTIONS["saba-the-road.webp"],
+  IMAGE_ATTRIBUTIONS["scenery-hotel.webp"],
   IMAGE_ATTRIBUTIONS["windwardside-village-saba.webp"],
 ] as const;
 

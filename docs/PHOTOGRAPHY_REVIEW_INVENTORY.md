@@ -603,7 +603,7 @@ These photographs no longer require owner identification of their source. The so
 ![Saba Arawak Hotel exterior and pool in Windwardside](../public/images/optimized/arawak-hotel.webp)
 
 - Asset: `public/images/optimized/arawak-hotel.webp`
-- Current public pages: /partners
+- Current public pages: /partners, /plan-your-trip
 - Evidence: No photographer or rights-holder metadata is embedded in the available source file.
 - Public credit: Courtesy of Saba Arawak Hotel
 - Source: Property-supplied photography
@@ -618,7 +618,7 @@ These photographs no longer require owner identification of their source. The so
 ![Cottage Club cottages and pool in Windwardside](../public/images/optimized/cottage-club.webp)
 
 - Asset: `public/images/optimized/cottage-club.webp`
-- Current public pages: /partners
+- Current public pages: /partners, /plan-your-trip
 - Evidence: Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.
 - Capture date: 2008-11-12
 - Public credit: Courtesy of Cottage Club
@@ -634,7 +634,7 @@ These photographs no longer require owner identification of their source. The so
 ![El Momo Cottages pool and tropical gardens on Booby Hill](../public/images/optimized/el-momo-cottages.webp)
 
 - Asset: `public/images/optimized/el-momo-cottages.webp`
-- Current public pages: /partners
+- Current public pages: /partners, /plan-your-trip
 - Evidence: Original hotel photograph metadata records a 2008 capture date but no photographer or rights holder.
 - Capture date: 2008-11-20
 - Public credit: Courtesy of El Momo Cottages
@@ -665,7 +665,7 @@ These photographs no longer require owner identification of their source. The so
 ![Juliana's Hotel and surrounding village in Windwardside](../public/images/optimized/julianas-hotel.webp)
 
 - Asset: `public/images/optimized/julianas-hotel.webp`
-- Current public pages: /partners
+- Current public pages: /partners, /plan-your-trip
 - Evidence: Original hotel photograph metadata records a 2019 aerial capture but no photographer or rights holder.
 - Capture date: 2019-12-01
 - Public credit: Courtesy of Juliana's Hotel
@@ -820,7 +820,7 @@ These photographs no longer require owner identification of their source. The so
 ![Scenery Hotel restaurant and terrace with panoramic Caribbean views](../public/images/optimized/scenery-hotel.webp)
 
 - Asset: `public/images/optimized/scenery-hotel.webp`
-- Current public pages: /partners
+- Current public pages: /partners, /plan-your-trip
 - Evidence: Original hotel photograph metadata records editing history but no photographer or rights holder.
 - Public credit: Courtesy of Scenery Hotel
 - Source: Property-supplied photography

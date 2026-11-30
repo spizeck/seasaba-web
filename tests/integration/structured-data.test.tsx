@@ -215,6 +215,23 @@ describe("page-specific photography schema", () => {
     expect(urls.some((url) => url.endsWith("/diver-volcanic-pinnacle-saba.webp"))).toBe(false);
   });
 
+  it("includes accommodation photographs available through the Plan Your Trip hotel modal", () => {
+    const { container } = render(<PlanYourTripPage />);
+    const images = emittedImages(container);
+    const urls = images.map((image) => image.contentUrl as string);
+
+    expect(images).toHaveLength(17);
+    for (const suffix of [
+      "/arawak-hotel.webp",
+      "/cottage-club.webp",
+      "/el-momo-cottages.webp",
+      "/julianas-hotel.webp",
+      "/scenery-hotel.webp",
+    ]) {
+      expect(urls.some((url) => url.endsWith(suffix))).toBe(true);
+    }
+  });
+
   it("applies the original license to newly owner-confirmed Chad photographs only", () => {
     const { container } = render(<CoursesPage />);
     const images = emittedImages(container) as {

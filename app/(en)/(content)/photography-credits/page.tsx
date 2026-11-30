@@ -218,7 +218,7 @@ export default function PhotographyCreditsPage() {
       <PhotographyGroup
         id="contributor-and-guest-photography"
         title="Contributor and guest photography"
-        description="Photographs contributed by named photographers or guests with permission for Sea Saba to use them. Copyright and licensing details are shown only where verified."
+        description="Photographs contributed by named photographers or guests. Permission, copyright, and licensing details are shown only where verified."
         images={contributorImages}
       />
       <PhotographyGroup
@@ -236,7 +236,7 @@ export default function PhotographyCreditsPage() {
           Photography Usage and Permissions
         </h2>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-          The photographs featured on this website include original photography by Chad Nuttall, photography commissioned by Saba Tourism, staff- and property-supplied photography, and contributor photography used with permission.
+          The photographs featured on this website include original photography by Chad Nuttall, photography commissioned by Saba Tourism, staff- and property-supplied photography, and contributor or guest photography.
         </p>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
           Sea Saba has written authorization to use photography by Candice Landau and Chris Kurzatkowski as an authorized tourism partner on Saba. Sea Saba also uses photography produced for Saba Tourism by Andre Knol under its tourism-partner arrangement.
