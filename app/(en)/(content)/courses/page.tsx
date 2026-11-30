@@ -152,8 +152,8 @@ const COURSES: Course[] = [
     level: "Professional",
     duration: "4-8 weeks",
     description:
-      "Gain real-world experience assisting instructors, supporting students, and participating in daily operations aboard Sea Saba's dive boats. Divemaster training at Sea Saba is hands-on from day one, set against some of the Caribbean's most dramatic underwater terrain.",
-    includes: ["Leadership development", "Practical experience with daily operations", "Theory and watermanship evaluations", "Guided dive experience"],
+      "Gain real-world experience assisting instructors, supporting students, and participating in daily operations aboard Sea Saba's dive boats. Divemaster training at Sea Saba is hands-on from day one, set against some of the Caribbean's most dramatic underwater terrain. Sea Saba arranges the required eLearning after booking.",
+    includes: ["Required eLearning included", "Leadership development", "Practical experience with daily operations", "Theory and watermanship evaluations", "Guided dive experience"],
     cta: "Request Divemaster Info",
     path: "/contact?interest=sdi-divemaster",
     note: "Internship opportunities may be available for candidates who can spend an extended period on Saba. Contact us to discuss a custom internship plan.",

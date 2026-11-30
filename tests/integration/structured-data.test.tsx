@@ -196,6 +196,7 @@ describe("professional authority and training copy", () => {
 
     expect(container.textContent).toContain("Required eLearning materials are included in your course price");
     expect(container.textContent).toContain("There is no need to purchase eLearning separately");
+    expect(container.textContent?.match(/Required eLearning included/g)).toHaveLength(6);
     expect(container.textContent).toContain("Sea Saba is an SDI 5 Star Dive Center, TDI 5 Star Dive Center, and First Response Provider Training Center");
     expect(container.innerHTML).not.toContain("type=SDI");
     expect(container.innerHTML).not.toContain("type=TDI");

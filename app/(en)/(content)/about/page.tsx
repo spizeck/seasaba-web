@@ -1,4 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
+import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { InlineImage } from "@/components/inline-image";
@@ -40,6 +41,12 @@ const TRUST_FACTS: { number: string; label: string; href?: string }[] = [
   { number: "30+", label: "Dive sites" },
   { number: "4.8★", label: "Google & TripAdvisor", href: "https://www.google.com/maps/search/?api=1&query=Sea+Saba+Dive+Center+Fort+Bay+Saba&query_place_id=ChIJX0c19WkgDowRn2l3bKbFrRU" },
 ];
+
+const ACCREDITATION_LOGO_CLASSES: Record<string, string> = {
+  SDI: "max-h-10",
+  TDI: "max-h-16",
+  "First Response": "max-h-14",
+};
 
 
 export default function AboutPage() {
@@ -94,15 +101,27 @@ export default function AboutPage() {
 
       {/* Training Facility Accreditation */}
       <section className="mt-12 rounded-lg border border-border/60 bg-card p-6">
-        <h2 className="text-xl font-semibold text-foreground">Training facility accreditation</h2>
+        <h2 className="text-xl font-semibold text-foreground">Professional Training Accreditations</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Sea Saba holds professional training-facility designations across recreational,
           technical, and first response diving education.
         </p>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+        <ul className="mt-5 grid list-none gap-4 pl-0 sm:grid-cols-3">
           {FACILITY_ACCREDITATIONS.map((accreditation) => (
-            <li key={accreditation.shortName} className="rounded-lg border border-border/50 bg-muted/20 p-4">
-              <p className="text-sm font-semibold text-foreground">
+            <li
+              key={accreditation.shortName}
+              className="flex h-full flex-col rounded-lg border border-border/50 bg-muted/20 p-4"
+            >
+              <div className="flex h-20 items-center justify-center rounded-md bg-white px-4 py-2">
+                <Image
+                  src={accreditation.logo.src}
+                  alt=""
+                  width={accreditation.logo.width}
+                  height={accreditation.logo.height}
+                  className={`${ACCREDITATION_LOGO_CLASSES[accreditation.shortName] ?? "max-h-12"} w-auto max-w-full object-contain`}
+                />
+              </div>
+              <p className="mt-4 text-sm font-semibold text-foreground">
                 {accreditation.shortName} {accreditation.designation}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">{accreditation.organization}</p>

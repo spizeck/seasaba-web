@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { FACILITY_ACCREDITATIONS } from "@/data/operations";
 import { TEAM_MEMBER_BY_SLUG } from "@/data/team";
 
 function sourceFiles(dir: string): string[] {
@@ -37,6 +38,32 @@ describe("professional credential source data", () => {
         "Dive Experience Leader",
       ])
     );
+  });
+
+  it("separates instructor and non-instructor qualifications by actual title", () => {
+    const credentials = TEAM_MEMBER_BY_SLUG["chad-nuttall"]?.credentials ?? [];
+
+    expect(credentials.filter((credential) => credential.title.includes("Instructor"))).toHaveLength(12);
+    expect(credentials.filter((credential) => credential.title.endsWith("Diver"))).toHaveLength(3);
+    expect(credentials.filter((credential) => credential.title === "Dive Experience Leader")).toHaveLength(1);
+    expect(
+      credentials.filter(
+        (credential) =>
+          !credential.title.includes("Instructor") &&
+          !credential.title.endsWith("Diver") &&
+          credential.title !== "Dive Experience Leader"
+      )
+    ).toHaveLength(0);
+  });
+
+  it("uses current official accreditation logo assets present in the repository", () => {
+    expect(FACILITY_ACCREDITATIONS).toHaveLength(3);
+    for (const accreditation of FACILITY_ACCREDITATIONS) {
+      expect(accreditation.logo.src).toMatch(/^\/images\/brand\//);
+      expect(existsSync(join("public", accreditation.logo.src))).toBe(true);
+      expect(accreditation.logo.width).toBeGreaterThan(0);
+      expect(accreditation.logo.height).toBeGreaterThan(0);
+    }
   });
 
   it("does not introduce prohibited eLearning purchase referral links", () => {

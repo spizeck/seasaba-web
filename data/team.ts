@@ -94,13 +94,11 @@ export const STAFF_MEMBERS: TeamMember[] = [
       "\"We're incredibly fortunate to be in a position where we can make a positive impact on people. Whether it's helping someone discover the underwater world for the first time or creating an unforgettable experience, that's what makes this so rewarding.\"",
     ],
     qualifications: [
-      "SDI Open Water Scuba Diver Instructor",
-      "Technical diver",
       "FAA Airframe and Powerplant certification",
     ],
     credentials: [
       { title: "Open Water Scuba Diver Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/aed75144-29a0-4701-b16d-1d629ffc03fc.html" },
-      { title: "Air Fill Station Technician Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/d273fc41-2b61-4843-88a8-efbc456a94a8.html" },
+      { title: "Air Fill Station Technician Instructor", issuingOrganization: "SDI", category: "professional", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/d273fc41-2b61-4843-88a8-efbc456a94a8.html" },
       { title: "Advanced Nitrox Diver", issuingOrganization: "TDI", category: "technical", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/db4bc5bc-1169-45d5-9f00-9d4fc0ed7d9a.html" },
       { title: "Decompression Procedures Diver", issuingOrganization: "TDI", category: "technical", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/129ac806-4060-4d62-bc7a-0a177d7e13b3.html" },
       { title: "Deep Diving Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/4a1eed60-2d3d-4b53-b350-1a03d41f7a53.html" },
@@ -114,7 +112,7 @@ export const STAFF_MEMBERS: TeamMember[] = [
       { title: "Advanced Buoyancy Instructor", issuingOrganization: "SDI", category: "specialty", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/91414840-b8e1-479c-882f-7f9d2eded585.html" },
       { title: "Boat Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/42673ff7-a47d-4ae6-bbad-ee4c99037f82.html" },
       { title: "Night-Limited Visibility Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/437738d5-491d-47fd-b640-3b262a421844.html" },
-      { title: "Dive Experience Leader", issuingOrganization: "SDI", category: "professional", verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/77165257-75e2-483c-93b9-804849292ff9.html" },
+      { title: "Dive Experience Leader", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/77165257-75e2-483c-93b9-804849292ff9.html" },
     ],
     relatedLinks: [
       {
