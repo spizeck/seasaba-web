@@ -152,7 +152,8 @@ function image(value: unknown, base: string): JournalImage | undefined {
   if (!isObject(value)) return undefined;
   const rawUrl = str(value.url, "image url");
   const url = rawUrl.startsWith("/") ? `${base}${rawUrl}` : rawUrl;
-  if (!/^https:\/\//.test(url)) malformed("image url");
+  const loopbackHttp = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(base);
+  if (!/^https:\/\//.test(url) && !(loopbackHttp && url.startsWith(base))) malformed("image url");
   return {
     url,
     alt: typeof value.alt === "string" ? value.alt : "",
