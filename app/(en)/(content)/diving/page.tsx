@@ -1,11 +1,12 @@
 import { createMetadata } from "@/lib/metadata";
+import { DIVING_PAGE_IMAGES } from "@/data/image-attribution";
 import { PageHero } from "@/components/page-hero";
 import { FeatureImage } from "@/components/feature-image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Users, Award, Bus, Droplets, ShieldCheck, Wind, HelpCircle, Mountain, Gauge, Waves, Wrench, Anchor, Heart } from "lucide-react";
 import { InsuranceCTAs } from "@/components/insurance-ctas";
-import { JsonLd, jsxToText } from "@/components/structured-data";
+import { ImageObjectsJsonLd, JsonLd, jsxToText } from "@/components/structured-data";
 import { ExperienceSelector } from "@/components/experience-selector";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { TrackedContactLink } from "@/components/tracked-contact-link";
@@ -213,6 +214,8 @@ const DIVING_FAQS = [
 export default function DivingPage() {
   return (
     <>
+      <ImageObjectsJsonLd images={[...DIVING_PAGE_IMAGES]} />
+
       <PageHero
         src="/images/optimized/diving-hero.webp"
         alt="Scuba divers exploring the reef in the Saba Marine Park"

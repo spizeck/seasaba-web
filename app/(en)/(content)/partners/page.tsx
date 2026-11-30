@@ -1,5 +1,8 @@
 import { Suspense } from "react";
 import { createMetadata } from "@/lib/metadata";
+import { ImageObjectsJsonLd } from "@/components/structured-data";
+
+import { PARTNERS_PAGE_IMAGES } from "@/data/image-attribution";
 import { PageHero } from "@/components/page-hero";
 import { OnThisPageNav } from "@/components/partners/on-this-page-nav";
 import { AccommodationsSection } from "@/components/partners/accommodations-section";
@@ -32,6 +35,8 @@ export default function PartnersPage() {
 
   return (
     <>
+      <ImageObjectsJsonLd images={[...PARTNERS_PAGE_IMAGES]} />
+
       <PageHero
         src="/images/optimized/saba-goat-hero.webp"
         alt="A Saba goat on the island's scenic hillside"

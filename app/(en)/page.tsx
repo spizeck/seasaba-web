@@ -5,14 +5,14 @@ import { Button } from "@/components/ui/button";
 import { ImageCard } from "@/components/image-card";
 import { FeatureImage } from "@/components/feature-image";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
-import { BUSINESS_ID, JsonLd, jsxToText } from "@/components/structured-data";
+import { BUSINESS_ID, JsonLd, imageObjectJsonLd, jsxToText } from "@/components/structured-data";
 import { DiveStatsSection } from "@/components/dive-stats-section";
 import { createMetadata } from "@/lib/metadata";
 import { diveSiteAnchors, divingAnchors, planYourTripAnchors } from "@/lib/anchors";
 import { diveSitePath } from "@/data/dive-site-videos";
 import { loadWeeklyDiveStats, type WeeklyDiveStats } from "@/lib/dive-stats";
 import { OPERATIONS } from "@/data/operations";
-import { IMAGE_ATTRIBUTIONS, formatImageCaption, type ImageAttribution } from "@/data/image-attribution";
+import { HOMEPAGE_IMAGES, IMAGE_ATTRIBUTIONS } from "@/data/image-attribution";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 
 // Hourly ISR — the dive-team statistics regenerate from Firestore on this
@@ -494,29 +494,7 @@ export default async function Home() {
                 publisher: { "@id": BUSINESS_ID },
                 about: { "@id": BUSINESS_ID },
               },
-              ...(Object.values(IMAGE_ATTRIBUTIONS) as ImageAttribution[])
-                .filter((image) => image.photographer)
-                .map((image) => ({
-                  "@type": "ImageObject",
-                  contentUrl: `${SITE_URL}${image.imageUrl}`,
-                  name: image.description,
-                  caption: formatImageCaption(image),
-                  creditText: image.photographer,
-                  creator: { "@type": "Person", name: image.photographer },
-                  copyrightHolder: image.copyrightHolder
-                    ? { "@type": "Person", name: image.copyrightHolder }
-                    : undefined,
-                  copyrightNotice: image.copyrightNotice,
-                  license: image.license ? `${SITE_URL}${image.license}` : undefined,
-                  acquireLicensePage: image.acquireLicensePage
-                    ? `${SITE_URL}${image.acquireLicensePage}`
-                    : undefined,
-                  dateCreated: image.dateTaken,
-                  sameAs: image.sourceUrl,
-                  contentLocation: image.location
-                    ? { "@type": "Place", name: image.location }
-                    : undefined,
-                })),
+              ...HOMEPAGE_IMAGES.map(imageObjectJsonLd),
             ],
           }}
         />

@@ -5,11 +5,12 @@ import { MapPin, ShieldCheck, Gauge, Waves } from "lucide-react";
 import { createMetadata } from "@/lib/metadata";
 import { Button } from "@/components/ui/button";
 import { FeatureImage } from "@/components/feature-image";
-import { JsonLd } from "@/components/structured-data";
+import { ImageObjectsJsonLd, JsonLd } from "@/components/structured-data";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { TrackedOutboundLink } from "@/components/tracked-outbound-link";
 import { YouTubeEmbed } from "@/components/youtube-embed";
 import { diveAreaByTitle } from "@/data/dive-areas";
+import { imageAttributionByUrl } from "@/data/image-attribution";
 import {
   DIVE_SITES,
   diveSitePath,
@@ -62,6 +63,7 @@ export default async function DiveSitePage({
   if (!site) notFound();
 
   const area = diveAreaByTitle(site.area);
+  const areaImageAttribution = area ? imageAttributionByUrl(area.image) : undefined;
   // Area titles like "The Pinnacles" already carry their article.
   const areaRef = /^the\b/i.test(site.area) ? site.area : `the ${site.area}`;
   const siblings =
@@ -72,6 +74,7 @@ export default async function DiveSitePage({
 
   return (
     <>
+      {areaImageAttribution && <ImageObjectsJsonLd images={[areaImageAttribution]} />}
       <JsonLd
         data={{
           "@context": "https://schema.org",

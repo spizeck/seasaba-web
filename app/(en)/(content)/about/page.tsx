@@ -7,10 +7,11 @@ import { Anchor, Users, Shield, Ship, Bus, MapPin } from "lucide-react";
 import { TeamCarousel, OwnerFeature, type TeamCardMember } from "@/components/about-page-client";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { TrackedOutboundLink } from "@/components/tracked-outbound-link";
-import { JsonLd, personJsonLd } from "@/components/structured-data";
+import { ImageObjectsJsonLd, JsonLd, personJsonLd } from "@/components/structured-data";
 import { divingAnchors } from "@/lib/anchors";
 import { OPERATIONS } from "@/data/operations";
 import { PROFILE_MEMBERS, TEAM_MEMBERS, teamMemberProfilePath } from "@/data/team";
+import { ABOUT_PAGE_OPERATION_IMAGES, imageAttributionByUrl } from "@/data/image-attribution";
 
 export const metadata = createMetadata({
   title: "About Us",
@@ -42,8 +43,15 @@ const TRUST_FACTS: { number: string; label: string; href?: string }[] = [
 
 
 export default function AboutPage() {
+  const teamImages = TEAM_MEMBERS.flatMap((member) => {
+    const attribution = member.image ? imageAttributionByUrl(member.image) : undefined;
+    return attribution ? [attribution] : [];
+  });
+
   return (
     <>
+      <ImageObjectsJsonLd images={[...ABOUT_PAGE_OPERATION_IMAGES, ...teamImages]} />
+
       <PageHero
         src="/images/optimized/fort-bay-harbor-saba.webp"
         alt="Sea Saba diving operation at Fort Bay Harbor, Saba"

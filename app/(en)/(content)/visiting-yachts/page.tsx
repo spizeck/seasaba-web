@@ -1,4 +1,7 @@
 import { createMetadata } from "@/lib/metadata";
+import { ImageObjectsJsonLd } from "@/components/structured-data";
+
+import { VISITING_YACHTS_PAGE_IMAGES } from "@/data/image-attribution";
 import { PageHero } from "@/components/page-hero";
 import { FeatureImage } from "@/components/feature-image";
 import Link from "next/link";
@@ -52,6 +55,8 @@ const SCHEDULED_TRIPS = [
 export default function VisitingYachtsPage() {
   return (
     <>
+      <ImageObjectsJsonLd images={[...VISITING_YACHTS_PAGE_IMAGES]} />
+
       <PageHero
         src="/images/optimized/ladder-bay-yachts-saba.webp"
         alt="Yachts at anchor in Ladder Bay with the island of Saba rising behind them"

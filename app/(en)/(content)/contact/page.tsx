@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
+import { ImageObjectsJsonLd } from "@/components/structured-data";
+import { IMAGE_ATTRIBUTIONS } from "@/data/image-attribution";
 import { ContactForm } from "@/components/contact-form";
 import { FindSeaSaba } from "@/components/find-sea-saba";
 import { Button } from "@/components/ui/button";
@@ -37,6 +39,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
   return (
     <>
+      <ImageObjectsJsonLd images={[IMAGE_ATTRIBUTIONS["fort-bay-harbor-saba.webp"]]} />
+
       <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
         {headline}
       </h1>

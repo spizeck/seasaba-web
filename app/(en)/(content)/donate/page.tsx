@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
+import { ImageObjectsJsonLd } from "@/components/structured-data";
+import { IMAGE_ATTRIBUTIONS } from "@/data/image-attribution";
 import { PageHero } from "@/components/page-hero";
 import { DonationsSection } from "@/components/donations/donations-section";
 import { CommunitySupportSection } from "@/components/donations/community-support-section";
@@ -17,6 +19,8 @@ export const metadata = createMetadata({
 export default function DonatePage() {
   return (
     <>
+      <ImageObjectsJsonLd images={[IMAGE_ATTRIBUTIONS["windwardside-village-saba.webp"]]} />
+
       <PageHero
         src="/images/optimized/windwardside-village-saba.webp"
         alt="Colorful red-roofed cottages of Windwardside village on the green hillside of Saba"

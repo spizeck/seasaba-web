@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { createMetadata } from "@/lib/metadata";
 import { Button } from "@/components/ui/button";
-import { JsonLd, personJsonLd } from "@/components/structured-data";
+import { ImageObjectsJsonLd, JsonLd, personJsonLd } from "@/components/structured-data";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { divingAnchors } from "@/lib/anchors";
 import {
@@ -29,6 +29,7 @@ import {
   teamMemberProfileUrl,
   type TeamMember,
 } from "@/data/team";
+import { imageAttributionByUrl } from "@/data/image-attribution";
 
 export function generateStaticParams() {
   return PROFILE_MEMBERS.map((member) => ({ slug: member.slug }));
@@ -107,12 +108,14 @@ export default async function TeamMemberPage({
   const biography = teamMemberBiography(member).filter(
     (paragraph) => paragraph !== member.bio
   );
+  const portraitAttribution = member.image ? imageAttributionByUrl(member.image) : undefined;
   const favoriteSites = (member.favoriteDiveSites ?? [])
     .map((siteName) => DIVE_SITES.find((site) => site.name === siteName))
     .filter((site) => site !== undefined);
 
   return (
     <>
+      {portraitAttribution && <ImageObjectsJsonLd images={[portraitAttribution]} />}
       <JsonLd
         data={{
           "@context": "https://schema.org",

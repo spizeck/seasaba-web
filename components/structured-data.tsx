@@ -10,6 +10,7 @@ import {
   SOCIAL_LINKS,
 } from "@/lib/constants";
 import { OPERATIONS } from "@/data/operations";
+import { formatImageCaption, imageCreditText, type ImageAttribution } from "@/data/image-attribution";
 import {
   teamMemberDisplayName,
   teamMemberEntityId,
@@ -34,6 +35,49 @@ export function jsxToText(node: ReactNode): string {
     return jsxToText(node.props.children);
   }
   return "";
+}
+
+
+/** schema.org ImageObject derived from the canonical photography register. */
+export function imageObjectJsonLd(image: ImageAttribution): Record<string, unknown> {
+  return {
+    "@type": "ImageObject",
+    "@id": `${SITE_URL}${image.imageUrl}#image`,
+    contentUrl: `${SITE_URL}${image.imageUrl}`,
+    name: image.description,
+    description: image.description,
+    caption: formatImageCaption(image),
+    creditText: imageCreditText(image),
+    creator: image.photographer
+      ? { "@type": "Person", name: image.photographer }
+      : undefined,
+    copyrightHolder: image.copyrightHolder
+      ? { "@type": "Person", name: image.copyrightHolder }
+      : undefined,
+    copyrightNotice: image.copyrightNotice,
+    license: image.license ? `${SITE_URL}${image.license}` : undefined,
+    acquireLicensePage: image.acquireLicensePage
+      ? `${SITE_URL}${image.acquireLicensePage}`
+      : undefined,
+    dateCreated: image.dateTaken,
+    sameAs: image.sourceUrl,
+    contentLocation: image.location
+      ? { "@type": "Place", name: image.location }
+      : undefined,
+  };
+}
+
+/** Emit ImageObject nodes only for photographs actually rendered by the page. */
+export function ImageObjectsJsonLd({ images }: { images: ImageAttribution[] }) {
+  if (images.length === 0) return null;
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@graph": images.map(imageObjectJsonLd),
+      }}
+    />
+  );
 }
 
 /** schema.org Person derived from the canonical staff record. */
