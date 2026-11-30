@@ -506,6 +506,11 @@ export default async function Home() {
                   copyrightHolder: image.copyrightHolder
                     ? { "@type": "Person", name: image.copyrightHolder }
                     : undefined,
+                  copyrightNotice: image.copyrightNotice,
+                  license: image.license ? `${SITE_URL}${image.license}` : undefined,
+                  acquireLicensePage: image.acquireLicensePage
+                    ? `${SITE_URL}${image.acquireLicensePage}`
+                    : undefined,
                   dateCreated: image.dateTaken,
                   sameAs: image.sourceUrl,
                   contentLocation: image.location

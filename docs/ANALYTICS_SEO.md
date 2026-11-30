@@ -126,8 +126,12 @@ Saba entity declaration. Content pages add: `BreadcrumbList` (emitted inside
 (derived from `DIVING_FAQS` via `jsxToText`, so the JSON-LD answers are the
 same copy the visitor reads — Google's FAQ rich result is now limited to
 government/health sites, but the markup is accurate machine-readable content
-for AI retrieval). Deliberately not added: per-dive-site schema (content is
-section-level, not per-site pages), `AggregateRating`/`Review` (no on-site
+for AI retrieval). The homepage also emits a `WebPage` node and eight
+`ImageObject` nodes derived from `data/image-attribution.ts`; licensing fields
+use the anchored `/photography-credits#photography-usage-and-permissions`
+destination, and copyright assertions are limited to photography whose
+ownership is confirmed. Deliberately not added: per-dive-site schema (content
+is section-level, not per-site pages), `AggregateRating`/`Review` (no on-site
 review corpus), and `WebSite` sitelinks searchbox (no site search).
 
 **Crawlability.** All canonical pages are server-rendered; factual content

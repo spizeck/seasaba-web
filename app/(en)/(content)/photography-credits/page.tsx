@@ -1,10 +1,15 @@
 import Image from "next/image";
+import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
-import { IMAGE_ATTRIBUTIONS, type ImageAttribution } from "@/data/image-attribution";
+import {
+  IMAGE_ATTRIBUTIONS,
+  PHOTOGRAPHY_USAGE_PERMISSIONS_ANCHOR,
+  type ImageAttribution,
+} from "@/data/image-attribution";
 
 export const metadata = createMetadata({
   title: "Homepage Photography Credits",
-  description: "Verified attribution records for selected photography used on the Sea Saba homepage.",
+  description: "Verified attribution records and usage permissions for selected photography used on the Sea Saba homepage.",
   path: "/photography-credits",
 });
 
@@ -59,6 +64,34 @@ export default function PhotographyCreditsPage() {
           </figure>
         ))}
       </div>
+
+      <section
+        id={PHOTOGRAPHY_USAGE_PERMISSIONS_ANCHOR}
+        className="mt-12 max-w-3xl scroll-mt-32"
+      >
+        <h2 className="text-xl font-semibold tracking-tight text-foreground">
+          Photography Usage and Permissions
+        </h2>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+          The photographs featured on this website include original photography by Chad Nuttall and photography commissioned by Saba Tourism.
+        </p>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+          Sea Saba has written authorization to use photography by Candice Landau and Chris Kurzatkowski as an authorized tourism partner on Saba.
+        </p>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+          All photographs remain subject to their respective copyright and licensing arrangements. Permission granted to Sea Saba does not extend to third parties.
+        </p>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+          For image usage or reproduction requests, please{" "}
+          <Link
+            href="/contact"
+            className="font-medium text-primary hover:underline underline-offset-4"
+          >
+            contact Sea Saba
+          </Link>
+          . Where necessary, we will direct inquiries to the appropriate rights holder.
+        </p>
+      </section>
     </>
   );
 }

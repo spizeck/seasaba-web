@@ -10,11 +10,22 @@ export interface ImageAttribution {
   location?: string;
   copyrightHolder?: string;
   copyrightNotice?: string;
+  /** Site-relative URL describing the usage rights for the photograph. */
   license?: string;
+  /** Site-relative URL explaining how to request image usage permission. */
+  acquireLicensePage?: string;
   /** Public page for a verified source photograph, when one exists. */
   sourceUrl?: string;
   imageUrl: string;
 }
+
+export const PHOTOGRAPHY_USAGE_PERMISSIONS_ANCHOR = "photography-usage-and-permissions";
+export const PHOTOGRAPHY_USAGE_PERMISSIONS_PATH = `/photography-credits#${PHOTOGRAPHY_USAGE_PERMISSIONS_ANCHOR}`;
+
+const USAGE_PERMISSIONS_METADATA = {
+  license: PHOTOGRAPHY_USAGE_PERMISSIONS_PATH,
+  acquireLicensePage: PHOTOGRAPHY_USAGE_PERMISSIONS_PATH,
+} as const;
 
 export function formatImageCaption(image: ImageAttribution): string {
   return image.photographer
@@ -28,41 +39,56 @@ export const IMAGE_ATTRIBUTIONS = {
     photographer: "Candice Landau",
     dateTaken: "2025-03",
     location: "The Needle, Saba",
+    ...USAGE_PERMISSIONS_METADATA,
     imageUrl: "/images/optimized/divers-above-pinnacle-saba.webp",
   },
   "fin-and-tonic-boat-diamond-rock.webp": {
     description: "Fin & Tonic at Diamond Rock",
     photographer: "Candice Landau",
     location: "Diamond Rock, Saba",
+    ...USAGE_PERMISSIONS_METADATA,
     imageUrl: "/images/optimized/fin-and-tonic-boat-diamond-rock.webp",
   },
   "windwardside-village-saba.webp": {
     description: "Windwardside from the Mas Cahones lookout",
     photographer: "Chris Kurzatkowski",
     location: "Windwardside, Saba",
+    ...USAGE_PERMISSIONS_METADATA,
     imageUrl: "/images/optimized/windwardside-village-saba.webp",
   },
   "diver-volcanic-pinnacle-saba.webp": {
     description: "Diver descending toward one of Saba's underwater pinnacles",
-    photographer: "Candice Landau",
+    photographer: "Chad Nuttall",
+    dateTaken: "2021-03-19",
+    copyrightHolder: "Chad Nuttall",
+    copyrightNotice: "Chad Nuttall",
+    ...USAGE_PERMISSIONS_METADATA,
+    sourceUrl: "https://chadnuttall.smugmug.com/Saba/i-SqhNwDD",
     imageUrl: "/images/optimized/diver-volcanic-pinnacle-saba.webp",
   },
   "green-turtle-tent-reef.webp": {
     description: "Green turtle gliding over coral reef",
     photographer: "Chad Nuttall",
     dateTaken: "2021-03-16",
+    copyrightHolder: "Chad Nuttall",
+    copyrightNotice: "Chad Nuttall",
+    ...USAGE_PERMISSIONS_METADATA,
     sourceUrl: "https://chadnuttall.smugmug.com/Saba/i-Dx8MvCP",
     imageUrl: "/images/optimized/green-turtle-tent-reef.webp",
   },
   "nurse-shark-ladder-bay-saba.webp": {
     description: "Nurse shark resting beneath a rocky reef ledge",
     photographer: "Candice Landau",
+    ...USAGE_PERMISSIONS_METADATA,
     imageUrl: "/images/optimized/nurse-shark-ladder-bay-saba.webp",
   },
   "wells-bay-dive-site-saba.webp": {
     description: "Coral- and sponge-covered reef underwater",
     photographer: "Chad Nuttall",
     dateTaken: "2021-03-16",
+    copyrightHolder: "Chad Nuttall",
+    copyrightNotice: "Chad Nuttall",
+    ...USAGE_PERMISSIONS_METADATA,
     sourceUrl: "https://chadnuttall.smugmug.com/Saba/i-2tcJcmZ",
     imageUrl: "/images/optimized/wells-bay-dive-site-saba.webp",
   },
@@ -70,6 +96,9 @@ export const IMAGE_ATTRIBUTIONS = {
     description: "Elkhorn coral growing on a shallow coral reef",
     photographer: "Chad Nuttall",
     dateTaken: "2021-11-26",
+    copyrightHolder: "Chad Nuttall",
+    copyrightNotice: "Chad Nuttall",
+    ...USAGE_PERMISSIONS_METADATA,
     sourceUrl: "https://chadnuttall.smugmug.com/Saba/i-JxF9LBC",
     imageUrl: "/images/optimized/windwardside-dive-site-saba.webp",
   },
