@@ -129,7 +129,7 @@ const aboutUse = (slug: string, label: string): ImageUsageLink[] => [
 ];
 const homeAndAreaUse = (anchor: string, label: string): ImageUsageLink[] => [
   { href: "/", label: "Homepage" },
-  { href: `/dive-sites#${anchor}`, label },
+  { href: `/dive-sites#${anchor}`, label: `${label} and individual dive-site pages` },
 ];
 
 export const IMAGE_ATTRIBUTIONS = {

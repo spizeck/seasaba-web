@@ -9,6 +9,11 @@ async function renderDiveSite(slug: string) {
   return render(ui);
 }
 
+function jsonLdBlocks(container: HTMLElement): Record<string, unknown>[] {
+  return Array.from(container.querySelectorAll('script[type="application/ld+json"]'))
+    .map((script) => JSON.parse(script.textContent ?? "null"));
+}
+
 function expectBefore(earlier: HTMLElement, later: HTMLElement) {
   expect(
     earlier.compareDocumentPosition(later) & Node.DOCUMENT_POSITION_FOLLOWING
@@ -33,6 +38,18 @@ describe("individual dive site pages", () => {
     expectBefore(areaPhotography, videoButton);
     expectBefore(videoButton, relatedSites);
     expectBefore(relatedSites, bookingCta);
+  });
+
+  it("emits ImageObject metadata for the dive-area photograph rendered on the page", async () => {
+    const { container } = await renderDiveSite("twilight-zone");
+    const blocks = jsonLdBlocks(container);
+    const graph = blocks.find((block) => Array.isArray(block["@graph"]))?.["@graph"] as Record<string, unknown>[];
+    const image = graph.find((node) => node["@type"] === "ImageObject");
+
+    expect(image?.contentUrl).toBe("https://www.seasaba.com/images/optimized/divers-above-pinnacle-saba.webp");
+    expect(image?.creator).toEqual({ "@type": "Person", name: "Candice Landau" });
+    expect(image?.license).toBeUndefined();
+    expect(image?.copyrightHolder).toBeUndefined();
   });
 
   it("omits the video section entirely for sites without a video", async () => {
@@ -101,10 +118,8 @@ describe("dive site pages with commissioned published content (issue #325)", () 
     expect(screen.getByRole("link", { name: "Third Encounter" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Ready to dive Saba?" })).toBeInTheDocument();
 
-    const jsonLd = JSON.parse(
-      container.querySelector('script[type="application/ld+json"]')!.textContent!
-    );
-    expect(jsonLd.description).toBe("Reviewed Twilight Zone copy.");
+    const jsonLd = jsonLdBlocks(container).find((block) => block["@type"] === "TouristAttraction");
+    expect(jsonLd?.description).toBe("Reviewed Twilight Zone copy.");
 
     expect(container.querySelector("iframe")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /Watch the Twilight Zone dive site video/ }));
@@ -136,8 +151,9 @@ describe("dive site pages with commissioned published content (issue #325)", () 
     ]);
     const { container } = await renderDiveSite("twilight-zone");
     const scripts = container.querySelectorAll("script");
-    expect(scripts).toHaveLength(1);
-    expect(scripts[0].innerHTML).not.toContain("</script");
-    expect(JSON.parse(scripts[0].textContent!).description).toBe(payload);
+    expect(scripts).toHaveLength(2);
+    for (const script of scripts) expect(script.innerHTML).not.toContain("</script");
+    const attraction = jsonLdBlocks(container).find((block) => block["@type"] === "TouristAttraction");
+    expect(attraction?.description).toBe(payload);
   });
 });
