@@ -6,6 +6,7 @@ import CoursesPage from "@/app/(en)/(content)/courses/page";
 import PlanYourTripPage from "@/app/(en)/(content)/plan-your-trip/page";
 import DivingPage from "@/app/(en)/(content)/diving/page";
 import AboutPage from "@/app/(en)/(content)/about/page";
+import PhotographyCreditsPage from "@/app/(en)/(content)/photography-credits/page";
 import HomePage from "@/app/(en)/page";
 
 // The homepage's dive-team statistics read Firestore — substitute a fixture
@@ -189,5 +190,129 @@ describe("Crew Person schema", () => {
     // isPerson:false in data/team.ts is what keeps them out.
     expect(names).not.toContain("Gunner");
     expect(names).not.toContain("Jeanine & Marc");
+  });
+});
+
+describe("homepage image licensing metadata", () => {
+  type HomepageImageObject = {
+    contentUrl?: string;
+    creditText?: string;
+    creator?: { name?: string };
+    copyrightHolder?: { name?: string };
+    copyrightNotice?: string;
+    license?: string;
+    acquireLicensePage?: string;
+    sameAs?: string;
+  };
+
+  async function homepageImageObjects(): Promise<HomepageImageObject[]> {
+    const { container } = render(await HomePage());
+    const graphBlock = jsonLdBlocks(container).find((block) => Array.isArray(block["@graph"]));
+    const graph = (graphBlock?.["@graph"] ?? []) as Record<string, unknown>[];
+    return graph.filter((node) => node["@type"] === "ImageObject") as HomepageImageObject[];
+  }
+
+  it("corrects the pinnacle photograph to Chad Nuttall with the verified portfolio source", async () => {
+    const pinnacle = (await homepageImageObjects()).find((image) =>
+      image.contentUrl?.endsWith("/images/optimized/diver-volcanic-pinnacle-saba.webp")
+    );
+
+    expect(pinnacle).toBeTruthy();
+    expect(pinnacle?.creator?.name).toBe("Chad Nuttall");
+    expect(pinnacle?.creditText).toBe("Chad Nuttall");
+    expect(pinnacle?.copyrightHolder?.name).toBe("Chad Nuttall");
+    expect(pinnacle?.copyrightNotice).toBe("Chad Nuttall");
+    expect(pinnacle?.sameAs).toBe("https://chadnuttall.smugmug.com/Saba/i-SqhNwDD");
+    expect(pinnacle?.license).toBe(
+      "https://www.seasaba.com/photography-credits#original-photography-license"
+    );
+    expect(JSON.stringify(pinnacle)).not.toContain("Candice Landau");
+  });
+
+  it("keeps canonical licensing URLs aligned with confirmed license ownership", async () => {
+    const images = await homepageImageObjects();
+    expect(images).toHaveLength(8);
+
+    const permissionsUrl =
+      "https://www.seasaba.com/photography-credits#photography-usage-and-permissions";
+    const originalLicenseUrl =
+      "https://www.seasaba.com/photography-credits#original-photography-license";
+    for (const image of images) {
+      expect(image.contentUrl).toMatch(/^https:\/\/www\.seasaba\.com\/images\/optimized\//);
+      expect(image.creator?.name).toBeTruthy();
+      expect(image.creditText).toBe(image.creator?.name);
+      expect(image.acquireLicensePage).toBe(permissionsUrl);
+
+      if (image.creator?.name === "Chad Nuttall") {
+        expect(image.license).toBe(originalLicenseUrl);
+      } else {
+        expect(image.license).toBeUndefined();
+      }
+    }
+
+    expect(images.filter((image) => image.license === originalLicenseUrl)).toHaveLength(4);
+  });
+
+  it("does not assert unconfirmed copyright ownership for commissioned photography", async () => {
+    const images = await homepageImageObjects();
+    const commissioned = images.filter((image) =>
+      ["Candice Landau", "Chris Kurzatkowski"].includes(image.creator?.name ?? "")
+    );
+
+    expect(commissioned).toHaveLength(4);
+    for (const image of commissioned) {
+      expect(image.copyrightHolder).toBeUndefined();
+      expect(image.copyrightNotice).toBeUndefined();
+      expect(image.license).toBeUndefined();
+    }
+  });
+});
+
+describe("photography credits page", () => {
+  it("shows the corrected attribution and the owner-confirmed usage permissions", () => {
+    const { container, getByRole } = render(<PhotographyCreditsPage />);
+
+    const pinnacleImage = container.querySelector(
+      'img[alt="Diver descending toward one of Saba\'s underwater pinnacles"]'
+    );
+    const pinnacleCard = pinnacleImage?.closest("figure");
+    expect(pinnacleCard?.textContent).toContain("Photographer: Chad Nuttall");
+    expect(pinnacleCard?.textContent).not.toContain("Candice Landau");
+
+    expect(
+      getByRole("heading", { name: "Photography Usage and Permissions" })
+    ).toBeTruthy();
+    expect(container.querySelector("#photography-usage-and-permissions")).toBeTruthy();
+    expect(container.textContent).toContain(
+      "photography commissioned by Saba Tourism"
+    );
+    expect(container.textContent).toContain(
+      "Permission granted to Sea Saba does not extend to third parties."
+    );
+
+    const contactLink = getByRole("link", { name: "contact Sea Saba" });
+    expect(contactLink).toHaveAttribute("href", "/contact");
+  });
+
+  it("publishes the original photography license terms at a stable anchor", () => {
+    const { container, getByRole } = render(<PhotographyCreditsPage />);
+
+    expect(
+      getByRole("heading", { name: "Original Photography by Chad Nuttall" })
+    ).toBeTruthy();
+    expect(container.querySelector("#original-photography-license")).toBeTruthy();
+    expect(container.textContent).toContain("All rights reserved.");
+    expect(container.textContent).toContain(
+      "Photographs may be viewed on the Sea Saba website for personal and informational purposes."
+    );
+    expect(container.textContent).toContain(
+      "requires prior written permission from the copyright holder"
+    );
+    expect(container.textContent).toContain(
+      "Photography credits must be retained when permission to use an image is granted"
+    );
+
+    const licenseContactLink = getByRole("link", { name: "Sea Saba's contact page" });
+    expect(licenseContactLink).toHaveAttribute("href", "/contact");
   });
 });
