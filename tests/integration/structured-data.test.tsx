@@ -226,18 +226,18 @@ describe("homepage image licensing metadata", () => {
     expect(JSON.stringify(pinnacle)).not.toContain("Candice Landau");
   });
 
-  it("keeps all eight homepage ImageObject entries on canonical absolute licensing URLs", async () => {
+  it("keeps acquire-license URLs canonical without inventing license terms", async () => {
     const images = await homepageImageObjects();
     expect(images).toHaveLength(8);
 
-    const licensingUrl =
+    const permissionsUrl =
       "https://www.seasaba.com/photography-credits#photography-usage-and-permissions";
     for (const image of images) {
       expect(image.contentUrl).toMatch(/^https:\/\/www\.seasaba\.com\/images\/optimized\//);
       expect(image.creator?.name).toBeTruthy();
       expect(image.creditText).toBe(image.creator?.name);
-      expect(image.license).toBe(licensingUrl);
-      expect(image.acquireLicensePage).toBe(licensingUrl);
+      expect(image.license).toBeUndefined();
+      expect(image.acquireLicensePage).toBe(permissionsUrl);
     }
   });
 
