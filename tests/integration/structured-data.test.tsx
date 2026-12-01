@@ -73,6 +73,16 @@ describe("business entity", () => {
     expect(biz.url).toBe("https://www.seasaba.com");
     expect(biz.telephone).toBe("+5994162246");
     expect((biz.address as Record<string, string>).addressCountry).toBe("BQ");
+    expect(biz.sameAs).toContain("https://www.tdisdi.com/dive-shops/sea-saba_saba/");
+    const facilityCredentials = biz.hasCredential as Record<string, unknown>[];
+    expect(facilityCredentials).toHaveLength(3);
+    expect(facilityCredentials.map((credential) => credential.name)).toEqual([
+      "SDI 5 Star Dive Center",
+      "TDI 5 Star Dive Center",
+      "First Response Provider Training Center",
+    ]);
+    expect(facilityCredentials.every((credential) => credential["@type"] === "EducationalOccupationalCredential")).toBe(true);
+    expect(facilityCredentials.find((credential) => credential.name === "First Response Provider Training Center")?.url).toBeUndefined();
   });
 });
 
@@ -162,6 +172,36 @@ describe("FAQPage", () => {
       expect(questions[i].acceptedAnswer.text).toBe(norm(answer));
       expect(questions[i].acceptedAnswer.text).not.toMatch(/<[^>]+>/);
     });
+  });
+});
+
+describe("professional authority and training copy", () => {
+  it("represents /diving as a page authored by the canonical Chad Person entity", () => {
+    const { container } = render(<DivingPage />);
+    const webPage = jsonLdBlocks(container).find((block) => block["@type"] === "FAQPage");
+
+    expect(webPage).toMatchObject({
+      "@id": "https://www.seasaba.com/diving#webpage",
+      url: "https://www.seasaba.com/diving",
+      author: { "@id": "https://www.seasaba.com/about/chad-nuttall#person" },
+      publisher: { "@id": BUSINESS_ID },
+    });
+    expect(webPage?.["@type"]).not.toBe("Article");
+    expect(container.textContent).toContain("Written by");
+    expect(container.textContent).toContain("SDI Open Water Scuba Diver Instructor and technical diver");
+  });
+
+  it("communicates inclusive eLearning without purchase referral calls to action", () => {
+    const { container } = render(<CoursesPage />);
+
+    expect(container.textContent).toContain("Required eLearning materials are included in your course price");
+    expect(container.textContent).toContain("There is no need to purchase eLearning separately");
+    expect(container.textContent?.match(/Required eLearning included/g)).toHaveLength(6);
+    expect(container.textContent).toContain("Sea Saba is an SDI 5 Star Dive Center, TDI 5 Star Dive Center, and First Response Provider Training Center");
+    expect(container.innerHTML).not.toContain("type=SDI");
+    expect(container.innerHTML).not.toContain("type=TDI");
+    expect(container.innerHTML).not.toContain("type=FRTI");
+    expect(container.innerHTML).not.toContain("type=new_user");
   });
 });
 

@@ -18,7 +18,7 @@ const PUBLIC_PAGES = [
 
 // Static assets and framework URLs that legitimately appear as href/src values.
 const ASSET_PATTERN = /^\/(?:_next|images|icons|fonts)\//;
-const STATIC_FILE = /\.(?:ico|png|svg|webp|jpg|jpeg|xml|txt|webmanifest)$/i;
+const STATIC_FILE = /\.(?:ico|png|svg|webp|jpg|jpeg|xml|txt|webmanifest|pdf)$/i;
 
 test.beforeEach(async ({ browserName }) => {
   test.skip(browserName !== "chromium", "link integrity is browser-independent");

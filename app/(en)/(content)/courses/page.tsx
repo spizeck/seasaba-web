@@ -6,7 +6,7 @@ import { BookingCTA } from "@/components/booking-cta";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { Award, Users, CheckCircle, Ship, MapPin, Wrench, Car, ShieldCheck, Compass } from "lucide-react";
 import { coursesAnchors } from "@/lib/anchors";
-import { OPERATIONS } from "@/data/operations";
+import { FACILITY_DIRECTORY_URL, OPERATIONS } from "@/data/operations";
 import { BUSINESS_ID, ImageObjectsJsonLd, JsonLd } from "@/components/structured-data";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 
@@ -21,7 +21,7 @@ const WHY_TRAIN_SABA = [
     icon: Award,
     title: "Professional SDI & TDI Training",
     description:
-      "Internationally recognized training agency with professional, experienced instructors.",
+      "Sea Saba is an SDI 5 Star Dive Center, TDI 5 Star Dive Center, and First Response Provider Training Center.",
   },
   {
     icon: Users,
@@ -107,8 +107,8 @@ const COURSES: Course[] = [
     level: "Beginner",
     duration: "3 days",
     description:
-      "Complete your academics through SDI eLearning before you arrive, so your vacation is spent diving and not in a classroom. Confined water sessions take place in the calm waters of Fort Bay Harbor, and your four certification dives are completed from Sea Saba's boats on actual sites within the Saba Marine Park.",
-    includes: ["Complete eLearning before arrival", "Confined water sessions in Fort Bay Harbor", "Four boat dives in the Saba Marine Park", "All equipment included", "3:1 instructor-to-student ratio max"],
+      "Required SDI eLearning is included in your course price. Sea Saba arranges access after booking, so you can complete your academics before arrival and spend your vacation diving rather than sitting in a classroom. Confined water sessions take place in the calm waters of Fort Bay Harbor, and your four certification dives are completed from Sea Saba's boats on actual sites within the Saba Marine Park.",
+    includes: ["Required eLearning included", "Confined water sessions in Fort Bay Harbor", "Four boat dives in the Saba Marine Park", "All equipment included", "3:1 instructor-to-student ratio max"],
     cta: "Request Open Water Info",
     path: "/contact?interest=sdi-open-water",
   },
@@ -118,8 +118,8 @@ const COURSES: Course[] = [
     level: "Intermediate",
     duration: "2 days",
     description:
-      "Build confidence, sharpen your skills, and explore new areas of diving through adventure and specialty training conducted on Saba's diverse reef systems. Complete eLearning in advance and spend your time in the water.",
-    includes: ["Five boat dives", "Complete eLearning before arrival", "Deep Diver and Navigation mandatory", "Flexible course options", "3:1 instructor-to-student ratio max", "Equipment included"],
+      "Build confidence, sharpen your skills, and explore new areas of diving through adventure and specialty training conducted on Saba's diverse reef systems. Required eLearning is included, so you can complete the academics in advance and spend your time in the water.",
+    includes: ["Five boat dives", "Required eLearning included", "Deep Diver and Navigation mandatory", "Flexible course options", "3:1 instructor-to-student ratio max", "Equipment included"],
     cta: "Request Advanced Training Info",
     path: "/contact?interest=sdi-advanced-specialty",
     options: ["Navigation*", "Deep Diver*", "Drift Diving", "Boat Diving", "Computer Diving", "Marine Ecosystems Awareness", "Underwater Photography", "Advanced Buoyancy"],
@@ -130,8 +130,8 @@ const COURSES: Course[] = [
     level: "Specialty",
     duration: "1 day",
     description:
-      `Enriched air (Nitrox) is the most popular scuba specialty, and it fits Saba perfectly. Because Sea Saba includes complimentary ${OPERATIONS.nitroxBlend} Nitrox for certified divers, getting Nitrox certified is an easy way to get more from Saba's deeper pinnacles and multi-day dive schedules. Complete the eLearning before you arrive and finish the certification during your trip.`,
-    includes: ["Complete eLearning before arrival", "Enriched air planning and analysis", "Can be combined with your dive days", `Free ${OPERATIONS.nitroxBlend} Nitrox afterward for certified divers`],
+      `Enriched air (Nitrox) is the most popular scuba specialty, and it fits Saba perfectly. Because Sea Saba includes complimentary ${OPERATIONS.nitroxBlend} Nitrox for certified divers, getting Nitrox certified is an easy way to get more from Saba's deeper pinnacles and multi-day dive schedules. Sea Saba arranges the required eLearning after booking, so you can complete the academics before you arrive and finish the certification during your trip.`,
+    includes: ["Required eLearning included", "Enriched air planning and analysis", "Can be combined with your dive days", `Free ${OPERATIONS.nitroxBlend} Nitrox afterward for certified divers`],
     cta: "Request Nitrox Course Info",
     path: "/contact?interest=sdi-nitrox",
   },
@@ -141,8 +141,8 @@ const COURSES: Course[] = [
     level: "Advanced",
     duration: "2-3 days",
     description:
-      "Become a more capable and confident diver by learning to recognize, prevent, and manage problems underwater. Rescue training makes you a stronger dive buddy and a more situationally aware diver in any environment. Requires current First Aid/CPR certification.",
-    includes: ["Complete eLearning before arrival", "Rescue scenarios and practical exercises", "Emergency management skills", "Current First Aid/CPR certification required"],
+      "Become a more capable and confident diver by learning to recognize, prevent, and manage problems underwater. Rescue training makes you a stronger dive buddy and a more situationally aware diver in any environment. Sea Saba arranges the required eLearning after booking. Current First Aid/CPR certification is required.",
+    includes: ["Required eLearning included", "Rescue scenarios and practical exercises", "Emergency management skills", "Current First Aid/CPR certification required"],
     cta: "Request Rescue Diver Info",
     path: "/contact?interest=sdi-rescue",
   },
@@ -152,8 +152,8 @@ const COURSES: Course[] = [
     level: "Professional",
     duration: "4-8 weeks",
     description:
-      "Gain real-world experience assisting instructors, supporting students, and participating in daily operations aboard Sea Saba's dive boats. Divemaster training at Sea Saba is hands-on from day one, set against some of the Caribbean's most dramatic underwater terrain.",
-    includes: ["Leadership development", "Practical experience with daily operations", "Theory and watermanship evaluations", "Guided dive experience"],
+      "Gain real-world experience assisting instructors, supporting students, and participating in daily operations aboard Sea Saba's dive boats. Divemaster training at Sea Saba is hands-on from day one, set against some of the Caribbean's most dramatic underwater terrain. Sea Saba arranges the required eLearning after booking.",
+    includes: ["Required eLearning included", "Leadership development", "Practical experience with daily operations", "Theory and watermanship evaluations", "Guided dive experience"],
     cta: "Request Divemaster Info",
     path: "/contact?interest=sdi-divemaster",
     note: "Internship opportunities may be available for candidates who can spend an extended period on Saba. Contact us to discuss a custom internship plan.",
@@ -164,8 +164,8 @@ const COURSES: Course[] = [
     level: "Technical",
     duration: "Varies",
     description:
-      "For experienced divers ready to push beyond recreational limits, TDI training at Sea Saba focuses on proper procedures, gas management, and equipment configurations suited to Saba's deeper pinnacles and walls.",
-    includes: ["Complete eLearning before arrival", "Advanced dive planning", "Technical procedures and gas management", "Equipment configuration and streamlining"],
+      "For experienced divers ready to push beyond recreational limits, TDI training at Sea Saba focuses on proper procedures, gas management, and equipment configurations suited to Saba's deeper pinnacles and walls. Sea Saba arranges the required technical eLearning after booking.",
+    includes: ["Required eLearning included", "Advanced dive planning", "Technical procedures and gas management", "Equipment configuration and streamlining"],
     cta: "Request Technical Diving Info",
     path: "/contact?interest=tdi-technical",
     subcourses: [
@@ -225,6 +225,17 @@ export default function CoursesPage() {
             </div>
           ))}
         </div>
+        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+          Sea Saba is listed in the{" "}
+          <a
+            href={FACILITY_DIRECTORY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-md font-medium text-primary underline-offset-4 hover:underline focus-ring"
+          >
+            official SDI/TDI dive center directory
+          </a>.
+        </p>
       </section>
 
       {/* Personalized Instruction */}
@@ -275,6 +286,10 @@ export default function CoursesPage() {
         <h2 className="text-xl font-semibold text-foreground">Course Offerings</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Choose your path from beginner experiences through professional and technical certification.
+        </p>
+        <p className="mt-3 rounded-lg border border-primary/15 bg-primary/5 p-3 text-sm leading-relaxed text-muted-foreground">
+          Required eLearning materials are included in your course price. Sea Saba will arrange
+          access to your online training after booking. There is no need to purchase eLearning separately.
         </p>
 
         <div className="mt-6 space-y-6">

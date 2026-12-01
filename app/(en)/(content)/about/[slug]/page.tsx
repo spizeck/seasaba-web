@@ -15,6 +15,7 @@ import { createMetadata } from "@/lib/metadata";
 import { Button } from "@/components/ui/button";
 import { ImageObjectsJsonLd, JsonLd, personJsonLd } from "@/components/structured-data";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
+import { StaffCredentials } from "@/components/staff-credentials";
 import { divingAnchors } from "@/lib/anchors";
 import {
   DIVE_SITES,
@@ -204,6 +205,10 @@ export default async function TeamMemberPage({
           </section>
         )}
 
+        {member.credentials?.length ? (
+          <StaffCredentials credentials={member.credentials} />
+        ) : null}
+
         {(member.qualifications?.length ||
           member.experience?.length ||
           member.interests?.length ||
@@ -317,7 +322,7 @@ export default async function TeamMemberPage({
             <div className="flex items-center gap-2">
               <FileText className="h-4 w-4 text-primary" />
               <h2 className="text-xl font-semibold text-foreground">
-                Articles and dive guides
+                Articles and Resources
               </h2>
             </div>
             <ul className="mt-4 space-y-3">
@@ -329,9 +334,11 @@ export default async function TeamMemberPage({
                   >
                     {link.title}
                   </Link>
-                  <span className="ml-2 text-xs text-muted-foreground">
-                    {link.relationship === "authored" ? "Written by" : "Reviewed by"} {name}
-                  </span>
+                  {link.href !== "/diving" && (
+                    <span className="ml-2 text-xs text-muted-foreground">
+                      {link.relationship === "authored" ? "Written by" : "Reviewed by"} {name}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

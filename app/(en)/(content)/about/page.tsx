@@ -1,4 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
+import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { InlineImage } from "@/components/inline-image";
@@ -9,7 +10,7 @@ import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { TrackedOutboundLink } from "@/components/tracked-outbound-link";
 import { ImageObjectsJsonLd, JsonLd, personJsonLd } from "@/components/structured-data";
 import { divingAnchors } from "@/lib/anchors";
-import { OPERATIONS } from "@/data/operations";
+import { FACILITY_ACCREDITATIONS, FACILITY_DIRECTORY_URL, OPERATIONS } from "@/data/operations";
 import { PROFILE_MEMBERS, TEAM_MEMBERS, teamMemberProfilePath } from "@/data/team";
 import { ABOUT_PAGE_OPERATION_IMAGES, imageAttributionByUrl } from "@/data/image-attribution";
 
@@ -40,6 +41,12 @@ const TRUST_FACTS: { number: string; label: string; href?: string }[] = [
   { number: "30+", label: "Dive sites" },
   { number: "4.8★", label: "Google & TripAdvisor", href: "https://www.google.com/maps/search/?api=1&query=Sea+Saba+Dive+Center+Fort+Bay+Saba&query_place_id=ChIJX0c19WkgDowRn2l3bKbFrRU" },
 ];
+
+const ACCREDITATION_LOGO_CLASSES: Record<string, string> = {
+  SDI: "max-h-10",
+  TDI: "max-h-16",
+  "First Response": "max-h-14",
+};
 
 
 export default function AboutPage() {
@@ -91,6 +98,48 @@ export default function AboutPage() {
           );
         })}
       </div>
+
+      {/* Training Facility Accreditation */}
+      <section className="mt-12 rounded-lg border border-border/60 bg-card p-6">
+        <h2 className="text-xl font-semibold text-foreground">Professional Training Accreditations</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Sea Saba holds professional training-facility designations across recreational,
+          technical, and first response diving education.
+        </p>
+        <ul className="mt-5 grid list-none gap-4 pl-0 sm:grid-cols-3">
+          {FACILITY_ACCREDITATIONS.map((accreditation) => (
+            <li
+              key={accreditation.shortName}
+              className="flex h-full flex-col rounded-lg border border-border/50 bg-muted/20 p-4"
+            >
+              <div className="flex h-20 items-center justify-center rounded-md bg-white px-4 py-2">
+                <Image
+                  src={accreditation.logo.src}
+                  alt=""
+                  width={accreditation.logo.width}
+                  height={accreditation.logo.height}
+                  className={`${ACCREDITATION_LOGO_CLASSES[accreditation.shortName] ?? "max-h-12"} w-auto max-w-full object-contain`}
+                />
+              </div>
+              <p className="mt-4 text-sm font-semibold text-foreground">
+                {accreditation.shortName} {accreditation.designation}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">{accreditation.organization}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+          Sea Saba is listed in the{" "}
+          <TrackedOutboundLink
+            href={FACILITY_DIRECTORY_URL}
+            eventName="social_click"
+            buttonText="Official SDI/TDI facility directory"
+            className="rounded-md font-medium text-primary underline-offset-4 hover:underline focus-ring"
+          >
+            official SDI/TDI dive center directory
+          </TrackedOutboundLink>.
+        </p>
+      </section>
 
       {/* Our Approach */}
       <section className="mt-12">

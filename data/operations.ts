@@ -57,6 +57,47 @@ export const OPERATIONS = {
   },
 } as const;
 
+/** Owner-confirmed training-facility designations. */
+export const FACILITY_ACCREDITATIONS = [
+  {
+    organization: "Scuba Diving International",
+    shortName: "SDI",
+    designation: "5 Star Dive Center",
+    logo: {
+      src: "/images/brand/sdi-logo.png",
+      width: 901,
+      height: 216,
+    },
+  },
+  {
+    organization: "Technical Diving International",
+    shortName: "TDI",
+    designation: "5 Star Dive Center",
+    logo: {
+      src: "/images/brand/tdi-logo.png",
+      width: 463,
+      height: 214,
+    },
+  },
+  {
+    organization: "First Response Training International",
+    shortName: "First Response",
+    designation: "Provider Training Center",
+    logo: {
+      src: "/images/brand/first-response-training-international-logo.png",
+      width: 1584,
+      height: 596,
+    },
+  },
+] as const;
+
+/** Public SDI/TDI facility directory listing for Sea Saba. */
+export const FACILITY_DIRECTORY_URL = "https://www.tdisdi.com/dive-shops/sea-saba_saba/";
+
+/** Approved account-creation referral link for booked students who need one. */
+export const SDI_TDI_NEW_USER_REGISTRATION_URL =
+  "https://www.tdisdi.com/refer/?id=1006028&type=new_user";
+
 // --- Bookable products -------------------------------------------------------
 
 export interface ProductSchedule {

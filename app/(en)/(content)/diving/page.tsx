@@ -6,14 +6,15 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Users, Award, Bus, Droplets, ShieldCheck, Wind, HelpCircle, Mountain, Gauge, Waves, Wrench, Anchor, Heart } from "lucide-react";
 import { InsuranceCTAs } from "@/components/insurance-ctas";
-import { ImageObjectsJsonLd, JsonLd, jsxToText } from "@/components/structured-data";
+import { BUSINESS_ID, ImageObjectsJsonLd, JsonLd, jsxToText } from "@/components/structured-data";
 import { ExperienceSelector } from "@/components/experience-selector";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { TrackedContactLink } from "@/components/tracked-contact-link";
 import { PageSectionNav } from "@/components/navigation/PageSectionNav";
-import { CONTACT } from "@/lib/constants";
+import { CONTACT, SITE_URL } from "@/lib/constants";
 import { divingAnchors, coursesAnchors, planYourTripAnchors } from "@/lib/anchors";
 import { DIVE_PRODUCTS, OPERATIONS, bookingHref } from "@/data/operations";
+import { TEAM_MEMBER_BY_SLUG, teamMemberEntityId } from "@/data/team";
 
 export const metadata = createMetadata({
   title: "Diving in Saba",
@@ -21,6 +22,8 @@ export const metadata = createMetadata({
     `The practical guide to scuba diving in Saba with Sea Saba: boat diving in the Marine Park, small guided groups, dive options for every certification level, and free ${OPERATIONS.nitroxBlend} Nitrox.`,
   path: "/diving",
 });
+
+const CHAD_NUTTALL = TEAM_MEMBER_BY_SLUG["chad-nuttall"];
 
 const TRUST_SIGNALS = [
   { icon: Users, label: "Small Groups", sublabel: `Recreational dives: max ${OPERATIONS.maxRecreationalDiversPerGuide} per guide` },
@@ -228,6 +231,17 @@ export default function DivingPage() {
         Sea Saba has been introducing divers to Saba since {OPERATIONS.establishedYear}. As the island&apos;s only 
         continuously operating dive center, we combine decades of local knowledge with 
         small groups, comfortable boats, and personalized service.
+      </p>
+
+      <p className="mt-3 text-sm text-muted-foreground">
+        Written by{" "}
+        <Link
+          href="/about/chad-nuttall"
+          className="rounded-md font-medium text-primary underline-offset-4 hover:underline focus-ring"
+        >
+          Chad Nuttall
+        </Link>
+        , Owner and Managing Director of Sea Saba, SDI Open Water Scuba Diver Instructor and technical diver.
       </p>
 
       {/* Trust Signals */}
@@ -1099,6 +1113,11 @@ export default function DivingPage() {
           data={{
             "@context": "https://schema.org",
             "@type": "FAQPage",
+            "@id": `${SITE_URL}/diving#webpage`,
+            url: `${SITE_URL}/diving`,
+            name: "Diving with Sea Saba",
+            author: CHAD_NUTTALL ? { "@id": teamMemberEntityId(CHAD_NUTTALL) } : undefined,
+            publisher: { "@id": BUSINESS_ID },
             mainEntity: DIVING_FAQS.map((faq) => ({
               "@type": "Question",
               name: faq.question,

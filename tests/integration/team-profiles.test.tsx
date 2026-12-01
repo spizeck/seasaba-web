@@ -121,6 +121,64 @@ describe("team profile pages", () => {
     expect(screen.getByRole("link", { name: "Diamond Rock" })).toHaveAttribute("href", "/dive-sites/diamond-rock");
   });
 
+
+  it("renders Chad's grouped credential links, expansion control, and credential schema", async () => {
+    const ui = await TeamMemberPage({
+      params: Promise.resolve({ slug: "chad-nuttall" }),
+    });
+    const { container } = render(ui);
+
+    expect(screen.getByRole("heading", { name: "Professional Diving Credentials" })).toBeInTheDocument();
+    expect(screen.getByText(
+      "Chad holds professional instructor and technical diving qualifications through SDI and TDI. Select a qualification to view its official verification document."
+    )).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { name: "Instructor qualifications" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("heading", { name: "Diver qualifications" }).length).toBeGreaterThan(0);
+    expect(screen.getByText("Show 8 additional qualifications")).toBeInTheDocument();
+    expect(screen.queryByText(/independently verify/i)).not.toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /View Verification Letter \(PDF\)/ })).toHaveLength(16);
+    expect(screen.getAllByText(/^Completed /)).toHaveLength(16);
+
+    const openWater = screen.getByRole("link", { name: /Open Water Scuba Diver Instructor/ });
+    expect(openWater).toHaveAttribute(
+      "href",
+      "/documents/credentials/chad-nuttall/open-water-scuba-diver-instructor.pdf"
+    );
+    expect(openWater).toHaveAttribute("target", "_blank");
+    expect(openWater).toHaveAttribute("rel", expect.stringContaining("noopener"));
+    expect(screen.getByRole("link", { name: /Decompression Procedures Diver/ })).toHaveAttribute(
+      "href",
+      "/documents/credentials/chad-nuttall/decompression-procedures-diver.pdf"
+    );
+    expect(screen.getByRole("link", { name: /Dive Experience Leader/ })).toBeInTheDocument();
+    expect(container.querySelector("details")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Articles and Resources" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Diving with Sea Saba" })).toHaveAttribute("href", "/diving");
+    expect(screen.queryByText(/Written by Chad Nuttall/)).not.toBeInTheDocument();
+    expect(screen.queryByText("SDI Open Water Scuba Diver Instructor")).not.toBeInTheDocument();
+    expect(screen.getByText("FAA Airframe and Powerplant certification")).toBeInTheDocument();
+
+    const person = jsonLdBlocks(container).find((block) => block["@type"] === "Person")!;
+    const credentials = person.hasCredential as Record<string, unknown>[];
+    expect(credentials).toHaveLength(16);
+    expect(credentials.map((credential) => credential.name)).toContain("Open Water Scuba Diver Instructor");
+    expect(credentials.find((credential) => credential.name === "Advanced Nitrox Diver")).toMatchObject({
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "Diver certification",
+      recognizedBy: { "@type": "Organization", name: "Technical Diving International" },
+      url: "https://www.seasaba.com/documents/credentials/chad-nuttall/advanced-nitrox-diver.pdf",
+    });
+  });
+
+  it("omits the credentials section for staff without credential data", async () => {
+    const ui = await TeamMemberPage({
+      params: Promise.resolve({ slug: "jake-mulford" }),
+    });
+    render(ui);
+
+    expect(screen.queryByRole("heading", { name: "Professional Diving Credentials" })).not.toBeInTheDocument();
+  });
+
   it("uses verified full names and portrait photography for established crew", async () => {
     const ui = await TeamMemberPage({
       params: Promise.resolve({ slug: "otto-de-vries" }),

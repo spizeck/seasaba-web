@@ -8,6 +8,28 @@ import { SITE_URL } from "@/lib/constants";
  * assets without an approved source.
  */
 
+
+export type ProfessionalCredentialCategory =
+  | "professional"
+  | "technical"
+  | "specialty"
+  | "diver";
+
+export interface ProfessionalCredential {
+  /** Exact title shown on the issuing agency's official verification document. */
+  title: string;
+  issuingOrganization: "SDI" | "TDI";
+  category: ProfessionalCredentialCategory;
+  /** Public verification letter PDF or issuing-agency certification page. */
+  verificationUrl: string;
+  /** Distinguishes holder-specific verification letters from generic certification-sharing pages. */
+  verificationType: "verification-letter" | "certification-page";
+  /** Qualification completion date printed on the official verification letter, when available. */
+  completionDate?: string;
+  /** A small featured set can be shown before additional credentials are expanded. */
+  featured?: boolean;
+}
+
 export interface TeamMemberImage {
   src: string;
   alt: string;
@@ -49,6 +71,8 @@ export interface TeamMember {
     href: string;
     relationship: "authored" | "reviewed";
   }[];
+  /** Verified professional credentials with issuing-agency verification links. */
+  credentials?: ProfessionalCredential[];
   /** Approved external profile or portfolio links owned by the person. */
   externalLinks?: {
     title: string;
@@ -63,7 +87,7 @@ export const STAFF_MEMBERS: TeamMember[] = [
     name: "Chad",
     fullName: "Chad Nuttall",
     title: "Owner & Managing Director",
-    bio: "Chad is Sea Saba's Owner and Managing Director, bringing a diverse background in leadership, mechanics, construction, and problem-solving to the business.",
+    bio: "Chad is Sea Saba's Owner and Managing Director, an SDI Open Water Scuba Diver Instructor, and a technical diver. He brings a diverse background in leadership, diving, mechanics, construction, and problem-solving to the business.",
     image: "/images/optimized/chad-nuttall.webp",
     biography: [
       "Growing up in Arizona, Chad never imagined he'd end up owning a dive operation on a tiny Caribbean island. In fact, after being stung by a stingray as a child in Rocky Point, Mexico, he was terrified of the ocean! His childhood was spent skiing, riding horses, and enjoying the lakes of Arizona, with scuba diving nowhere on the radar.",
@@ -73,7 +97,34 @@ export const STAFF_MEMBERS: TeamMember[] = [
       "Today, as Owner and Managing Director of Sea Saba, Chad brings his diverse background in leadership, mechanics, construction, and problem-solving to the business. But what he values most is the opportunity to make a positive difference in people's lives.",
       "\"We're incredibly fortunate to be in a position where we can make a positive impact on people. Whether it's helping someone discover the underwater world for the first time or creating an unforgettable experience, that's what makes this so rewarding.\"",
     ],
-    qualifications: ["FAA Airframe and Powerplant certification"],
+    qualifications: [
+      "FAA Airframe and Powerplant certification",
+    ],
+    credentials: [
+      { title: "Open Water Scuba Diver Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/open-water-scuba-diver-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-09-12" },
+      { title: "Air Fill Station Technician Instructor", issuingOrganization: "SDI", category: "professional", verificationUrl: "/documents/credentials/chad-nuttall/air-fill-station-technician-instructor.pdf", verificationType: "verification-letter", completionDate: "2026-02-27" },
+      { title: "Advanced Nitrox Diver", issuingOrganization: "TDI", category: "technical", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/advanced-nitrox-diver.pdf", verificationType: "verification-letter", completionDate: "2023-06-28" },
+      { title: "Decompression Procedures Diver", issuingOrganization: "TDI", category: "technical", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/decompression-procedures-diver.pdf", verificationType: "verification-letter", completionDate: "2023-06-28" },
+      { title: "Deep Diving Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/deep-diving-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Drift Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/drift-diving-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Computer Nitrox Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/computer-nitrox-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Search and Recovery Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/search-and-recovery-diving-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "SDI Sidemount Diver", issuingOrganization: "SDI", category: "diver", verificationUrl: "/documents/credentials/chad-nuttall/sdi-sidemount-diver.pdf", verificationType: "verification-letter", completionDate: "2022-12-14" },
+      { title: "Underwater Photography Instructor", issuingOrganization: "SDI", category: "specialty", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/underwater-photography-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Snorkeling Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/snorkeling-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-12" },
+      { title: "Lionfish Eradication Diver Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/lionfish-eradication-diver-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Advanced Buoyancy Instructor", issuingOrganization: "SDI", category: "specialty", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/advanced-buoyancy-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Boat Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/boat-diving-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Night-Limited Visibility Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/night-limited-visibility-diving-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
+      { title: "Dive Experience Leader", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/dive-experience-leader.pdf", verificationType: "verification-letter", completionDate: "2024-02-06" },
+    ],
+    relatedLinks: [
+      {
+        title: "Diving with Sea Saba",
+        href: "/diving",
+        relationship: "authored",
+      },
+    ],
     experience: [
       "Served with the 1st Infantry Division at Fort Riley, Kansas, including a 13-month deployment to Iraq in 2006–2007",
       "Career in construction and aviation maintenance",
