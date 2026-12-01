@@ -136,8 +136,8 @@ describe("team profile pages", () => {
     expect(screen.getAllByRole("heading", { name: "Diver qualifications" }).length).toBeGreaterThan(0);
     expect(screen.getByText("Show 8 additional qualifications")).toBeInTheDocument();
     expect(screen.queryByText(/independently verify/i)).not.toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /View Verification Letter \(PDF\)/ })).toHaveLength(15);
-    expect(screen.getAllByText(/^Completed /)).toHaveLength(15);
+    expect(screen.getAllByRole("link", { name: /View Verification Letter \(PDF\)/ })).toHaveLength(16);
+    expect(screen.getAllByText(/^Completed /)).toHaveLength(16);
 
     const openWater = screen.getByRole("link", { name: /Open Water Scuba Diver Instructor/ });
     expect(openWater).toHaveAttribute(

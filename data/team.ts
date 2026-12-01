@@ -116,7 +116,7 @@ export const STAFF_MEMBERS: TeamMember[] = [
       { title: "Advanced Buoyancy Instructor", issuingOrganization: "SDI", category: "specialty", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/advanced-buoyancy-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
       { title: "Boat Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/boat-diving-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
       { title: "Night-Limited Visibility Diving Instructor", issuingOrganization: "SDI", category: "specialty", verificationUrl: "/documents/credentials/chad-nuttall/night-limited-visibility-diving-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-11-21" },
-      { title: "Dive Experience Leader", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "https://portal.tdisdi.com/storage/social/certifications/77165257-75e2-483c-93b9-804849292ff9.html", verificationType: "certification-page" },
+      { title: "Dive Experience Leader", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/dive-experience-leader.pdf", verificationType: "verification-letter", completionDate: "2024-02-06" },
     ],
     relatedLinks: [
       {

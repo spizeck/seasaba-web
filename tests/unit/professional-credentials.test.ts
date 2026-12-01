@@ -56,12 +56,12 @@ describe("professional credential source data", () => {
     ).toHaveLength(0);
   });
 
-  it("references fifteen exact local verification-letter copies with completion dates", () => {
+  it("references sixteen exact local verification-letter copies with completion dates", () => {
     const credentials = TEAM_MEMBER_BY_SLUG["chad-nuttall"]?.credentials ?? [];
     const letters = credentials.filter((credential) => credential.verificationType === "verification-letter");
 
-    expect(letters).toHaveLength(15);
-    expect(credentials.filter((credential) => credential.verificationType === "certification-page")).toHaveLength(1);
+    expect(letters).toHaveLength(16);
+    expect(credentials.filter((credential) => credential.verificationType === "certification-page")).toHaveLength(0);
     for (const credential of letters) {
       expect(credential.verificationUrl).toMatch(/^\/documents\/credentials\/chad-nuttall\/[a-z0-9-]+\.pdf$/);
       expect(credential.completionDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -70,7 +70,8 @@ describe("professional credential source data", () => {
       expect(readFileSync(path).subarray(0, 5).toString("latin1")).toBe("%PDF-");
     }
     expect(credentials.find((credential) => credential.title === "Dive Experience Leader")).toMatchObject({
-      verificationType: "certification-page",
+      verificationType: "verification-letter",
+      completionDate: "2024-02-06",
     });
   });
 
