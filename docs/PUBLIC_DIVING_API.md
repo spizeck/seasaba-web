@@ -131,9 +131,14 @@ and a site chunk never counts as a complete dataset. Narrowing never
 refetches; a failed load shows the error state and "Try again" repeats
 that request.
 
-All action requests skip the Next data cache (`fresh`), so a wider list is
-never older than the page and replaces it outright. The actions accept
-only the inputs above and are refused when API mode is off.
+The actions are anonymous, so they never bypass caching: every upstream
+page is served from the shared Next data cache (hourly, like the page),
+and identical loads on one server instance are coalesced and their
+result reused for five minutes (failures are not reused, so "Try again"
+reaches the API). A cached wider list may be up to an hour older than the
+page; that is safe because the client merges it with the page's own list
+by dive id rather than replacing it. The actions accept only the inputs
+above and are refused when API mode is off.
 
 **Date semantics.** Ranges are exactly N calendar days including today:
 `diveLogRangeStartDate(days, now)` is `today − (days − 1)` in UTC

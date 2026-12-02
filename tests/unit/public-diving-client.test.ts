@@ -118,13 +118,22 @@ describe("loadPublicDivesFromApi", () => {
       .mockResolvedValueOnce(jsonResponse(divesPage([])));
     await loadPublicDivesFromApi({
       startDate: diveLogRangeStartDate(14, Date.parse("2026-09-15T12:00:00Z")),
-      fresh: true,
     });
     expect(requestedUrl(0).searchParams.get("startDate")).toBe("2026-09-02");
-    expect(fetchMock.mock.calls[0][1]).toMatchObject({ cache: "no-store" });
-    expect(fetchMock.mock.calls[0][1]).not.toHaveProperty("next");
     expect(requestedUrl(1).searchParams.get("startDate")).toBe("2026-09-02");
     expect(requestedUrl(1).searchParams.get("cursor")).toBe("c1");
+  });
+
+  it("serves every page from the shared data cache, never no-store", async () => {
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse(divesPage([apiDive({ id: "a" })], { hasMore: true, nextCursor: "c1" })))
+      .mockResolvedValueOnce(jsonResponse(divesPage([apiDive({ id: "b" })])));
+    await loadPublicDivesFromApi({ siteId: "site-9" });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    for (const [, init] of fetchMock.mock.calls) {
+      expect(init).toMatchObject({ next: { revalidate: 3600 } });
+      expect(init).not.toHaveProperty("cache");
+    }
   });
 
   it("passes siteId through to every page request", async () => {
