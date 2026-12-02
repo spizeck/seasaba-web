@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/newsletter/subscribe/route";
 import { POST as CONFIRM_POST } from "@/app/api/newsletter/confirm/route";
+import { POST as UNSUBSCRIBE_POST } from "@/app/api/newsletter/unsubscribe/route";
+import { clientRateKey } from "@/lib/client-rate-key";
 import {
   NEWSLETTER_CONSENT_TEXT,
   NEWSLETTER_CONSENT_VERSION,
@@ -30,11 +32,15 @@ const VALID_BODY = {
   idempotencyKey: "seasaba-web:test-0001",
 };
 
-function makeReq(body: unknown, path = "/api/newsletter/subscribe") {
+function makeReq(
+  body: unknown,
+  path = "/api/newsletter/subscribe",
+  headers: Record<string, string> = {},
+) {
   const payload = typeof body === "string" ? body : JSON.stringify(body);
   return new Request(`https://seasaba.test${path}`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...headers },
     body: payload,
   });
 }
@@ -90,7 +96,7 @@ describe("POST /api/newsletter/subscribe", () => {
   it("rejects a filled honeypot before calling the backend", async () => {
     configureEnv();
     const res = await POST(
-      makeReq({ ...VALID_BODY, website: "spammy.example" })
+      makeReq({ ...VALID_BODY, website: "spammy.example" }),
     );
     expect(res.status).toBe(400);
     expect(fetch).not.toHaveBeenCalled();
@@ -102,14 +108,14 @@ describe("POST /api/newsletter/subscribe", () => {
       makeReq({
         ...VALID_BODY,
         subscription: { ...VALID_BODY.subscription, consent: false },
-      })
+      }),
     );
     expect(res.status).toBe(400);
     const res2 = await POST(
       makeReq({
         ...VALID_BODY,
         subscription: { ...VALID_BODY.subscription, email: "nope" },
-      })
+      }),
     );
     expect(res2.status).toBe(400);
     expect(fetch).not.toHaveBeenCalled();
@@ -118,14 +124,14 @@ describe("POST /api/newsletter/subscribe", () => {
   it("maps backend 429 to rate_limited and failures to unavailable", async () => {
     configureEnv();
     vi.mocked(fetch).mockResolvedValue(
-      jsonResponse(429, { error: "rate_limited" })
+      jsonResponse(429, { error: "rate_limited" }),
     );
     const res = await POST(makeReq(VALID_BODY));
     expect(res.status).toBe(429);
     expect(await res.json()).toMatchObject({ kind: "rate_limited" });
 
     vi.mocked(fetch).mockResolvedValue(
-      jsonResponse(503, { error: "not_configured" })
+      jsonResponse(503, { error: "not_configured" }),
     );
     const res2 = await POST(makeReq(VALID_BODY));
     expect(res2.status).toBe(503);
@@ -146,7 +152,7 @@ describe("POST /api/newsletter/confirm", () => {
     configureEnv();
     vi.mocked(fetch).mockResolvedValue(jsonResponse(200, { ok: true }));
     const res = await CONFIRM_POST(
-      makeReq({ token: TOKEN }, "/api/newsletter/confirm")
+      makeReq({ token: TOKEN }, "/api/newsletter/confirm"),
     );
     expect(res.status).toBe(200);
     const { payload } = backendCall();
@@ -156,7 +162,7 @@ describe("POST /api/newsletter/confirm", () => {
   it("rejects malformed tokens without calling the backend", async () => {
     configureEnv();
     const res = await CONFIRM_POST(
-      makeReq({ token: "garbage" }, "/api/newsletter/confirm")
+      makeReq({ token: "garbage" }, "/api/newsletter/confirm"),
     );
     expect(res.status).toBe(400);
     expect(fetch).not.toHaveBeenCalled();
@@ -165,12 +171,114 @@ describe("POST /api/newsletter/confirm", () => {
   it("maps expired tokens distinctly", async () => {
     configureEnv();
     vi.mocked(fetch).mockResolvedValue(
-      jsonResponse(410, { error: "token_expired" })
+      jsonResponse(410, { error: "token_expired" }),
     );
     const res = await CONFIRM_POST(
-      makeReq({ token: TOKEN }, "/api/newsletter/confirm")
+      makeReq({ token: TOKEN }, "/api/newsletter/confirm"),
     );
     expect(res.status).toBe(410);
     expect(await res.json()).toMatchObject({ kind: "expired" });
+  });
+});
+
+describe("newsletter per-client rate-limit identity", () => {
+  const ATTACKER = "203.0.113.7";
+  const VISITOR = "198.51.100.20";
+
+  // Simulates the backend's per-client buckets: 429 once one X-Client-Id
+  // has used its budget for an endpoint, while other clients succeed.
+  function perClientBackend(limit: number) {
+    const counts = new Map<string, number>();
+    vi.mocked(fetch).mockImplementation(async (url, init) => {
+      const id = (init?.headers as Record<string, string>)["x-client-id"] ?? "";
+      const bucket = `${String(url)}|${id}`;
+      const n = (counts.get(bucket) ?? 0) + 1;
+      counts.set(bucket, n);
+      return n > limit
+        ? jsonResponse(429, { error: "rate_limited" })
+        : jsonResponse(200, { ok: true });
+    });
+  }
+
+  const ip = (value: string) => ({ "x-real-ip": value });
+
+  it("forwards a keyed hash of the trusted IP on all three routes", async () => {
+    configureEnv();
+    perClientBackend(10);
+    const expected = clientRateKey(ATTACKER, KEY);
+    const calls = [
+      () =>
+        POST(makeReq(VALID_BODY, "/api/newsletter/subscribe", ip(ATTACKER))),
+      () =>
+        CONFIRM_POST(
+          makeReq(
+            { token: `nlc_${"a".repeat(43)}` },
+            "/api/newsletter/confirm",
+            ip(ATTACKER),
+          ),
+        ),
+      () =>
+        UNSUBSCRIBE_POST(
+          makeReq(
+            { token: `nlu_${"a".repeat(43)}` },
+            "/api/newsletter/unsubscribe",
+            ip(ATTACKER),
+          ),
+        ),
+    ];
+    for (const call of calls) {
+      expect((await call()).status).toBe(200);
+      const { init } = backendCall();
+      const headers = init.headers as Record<string, string>;
+      expect(headers["x-client-id"]).toBe(expected);
+      expect(JSON.stringify(headers)).not.toContain(ATTACKER);
+      expect(String(init.body)).not.toContain(ATTACKER);
+    }
+  });
+
+  it("throttles a flooding subscriber while another client still signs up", async () => {
+    configureEnv();
+    perClientBackend(2);
+    const subscribe = (from: string, i: number) =>
+      POST(
+        makeReq(
+          { ...VALID_BODY, idempotencyKey: `seasaba-web:${from}-${i}` },
+          "/api/newsletter/subscribe",
+          ip(from),
+        ),
+      );
+    expect((await subscribe(ATTACKER, 1)).status).toBe(200);
+    expect((await subscribe(ATTACKER, 2)).status).toBe(200);
+    const blocked = await subscribe(ATTACKER, 3);
+    expect(blocked.status).toBe(429);
+    expect(await blocked.json()).toMatchObject({ kind: "rate_limited" });
+    expect((await subscribe(VISITOR, 1)).status).toBe(200);
+  });
+
+  it("throttles token flooding while another client still confirms and unsubscribes", async () => {
+    configureEnv();
+    perClientBackend(1);
+    const confirm = (from: string) =>
+      CONFIRM_POST(
+        makeReq(
+          { token: `nlc_${"b".repeat(43)}` },
+          "/api/newsletter/confirm",
+          ip(from),
+        ),
+      );
+    const unsubscribe = (from: string) =>
+      UNSUBSCRIBE_POST(
+        makeReq(
+          { token: `nlu_${"b".repeat(43)}` },
+          "/api/newsletter/unsubscribe",
+          ip(from),
+        ),
+      );
+    expect((await confirm(ATTACKER)).status).toBe(200);
+    expect((await confirm(ATTACKER)).status).toBe(429);
+    expect((await unsubscribe(ATTACKER)).status).toBe(200);
+    expect((await unsubscribe(ATTACKER)).status).toBe(429);
+    expect((await confirm(VISITOR)).status).toBe(200);
+    expect((await unsubscribe(VISITOR)).status).toBe(200);
   });
 });

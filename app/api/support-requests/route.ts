@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { trustedClientIp } from "@/lib/client-rate-key";
 import {
   draftEnumErrors,
   isValidIdempotencyKey,
@@ -138,6 +139,7 @@ export async function POST(req: Request) {
   const outcome = await submitSupportRequest(draft, {
     idempotencyKey,
     submittedAt,
+    clientIp: trustedClientIp(req.headers),
   });
 
   if (!outcome.ok) {

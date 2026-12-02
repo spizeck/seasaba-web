@@ -73,7 +73,7 @@ The route maps every backend outcome onto a small safe vocabulary —
 | kind | HTTP | When | Form behavior |
 |---|---|---|---|
 | `validation` | 400 | Local draft checks, honeypot, bad wire shape, or backend `invalid_payload`/`validation_failed` (field map passed through — names/messages only, never values) | Highlighted fields + retry |
-| `rate_limited` | 429 | Backend fixed-window limit (30/min across the endpoint) | Wait-and-retry message; entries kept |
+| `rate_limited` | 429 | Backend fixed-window limits: 5/min per client (keyed hash of the Vercel client IP, sent as `X-Client-Id` by `lib/client-rate-key.ts`) and 60/min endpoint-wide backstop | Wait-and-retry message; entries kept |
 | `unavailable` | 503 | Transport failure, timeout (10 s), backend 5xx/`internal`/`not_configured`, 401/403 credential problems, 409 idempotency conflict | Retryable message + email/WhatsApp fallback links carrying the same draft |
 
 Success is shown **only** after the backend returns a reference. Logging
@@ -99,5 +99,6 @@ and "no database by default". Superseded: the page is `/donate`; delivery
 is the Community Support backend; the persistence question #135 deferred
 is answered by contract-builder#143. Still honored here: non-PII funnel
 analytics, accessible validation/status messaging, abuse controls
-(honeypot + body cap + backend rate limit + idempotency), no false
+(honeypot + body cap + backend per-client and global rate limits +
+idempotency), no false
 success, privacy documentation, and an unmerged review PR.
