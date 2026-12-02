@@ -1,5 +1,7 @@
 import "server-only";
 
+import { clientIdHeaders } from "@/lib/client-rate-key";
+
 import {
   NEWSLETTER_SCHEMA_VERSION,
   NEWSLETTER_SOURCE,
@@ -82,7 +84,8 @@ export type TokenResult =
 async function postToBackend(
   path: string,
   payload: unknown,
-  event: string
+  event: string,
+  clientIp: string | null | undefined
 ): Promise<
   | { ok: true; status: number; body: unknown }
   | { ok: false; kind: "unavailable" }
@@ -103,6 +106,7 @@ async function postToBackend(
         "content-type": "application/json",
         authorization: `Bearer ${key}`,
         accept: "application/json",
+        ...clientIdHeaders(clientIp, key),
       },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -142,7 +146,12 @@ function safeFields(value: unknown): Record<string, string> | undefined {
 export async function submitSubscription(
   draft: NewsletterSubscriptionDraft,
   attribution: NewsletterAttribution,
-  opts: { idempotencyKey: string; submittedAt?: string }
+  opts: {
+    idempotencyKey: string;
+    submittedAt?: string;
+    /** Trusted client IP (see lib/client-rate-key); hashed before sending. */
+    clientIp?: string | null;
+  }
 ): Promise<SubmitResult> {
   const payload: NewsletterSubscribePayload = {
     schemaVersion: NEWSLETTER_SCHEMA_VERSION,
@@ -156,7 +165,8 @@ export async function submitSubscription(
   const res = await postToBackend(
     "/api/newsletter/subscribe",
     payload,
-    "newsletter.subscribe"
+    "newsletter.subscribe",
+    opts.clientIp
   );
   if (!res.ok) return { ok: false, kind: "unavailable" };
 
@@ -183,29 +193,42 @@ export async function submitSubscription(
  * Redeem a confirmation (`nlc_…`) token via
  * POST {base}/api/newsletter/confirm.
  */
-export async function confirmNewsletterToken(token: string): Promise<TokenResult> {
-  return redeemToken("/api/newsletter/confirm", token, "newsletter.confirm");
+export async function confirmNewsletterToken(
+  token: string,
+  opts: { clientIp?: string | null } = {}
+): Promise<TokenResult> {
+  return redeemToken(
+    "/api/newsletter/confirm",
+    token,
+    "newsletter.confirm",
+    opts.clientIp
+  );
 }
 
 /**
  * Redeem an unsubscribe (`nlu_…`) token via
  * POST {base}/api/newsletter/unsubscribe.
  */
-export async function unsubscribeNewsletterToken(token: string): Promise<TokenResult> {
+export async function unsubscribeNewsletterToken(
+  token: string,
+  opts: { clientIp?: string | null } = {}
+): Promise<TokenResult> {
   return redeemToken(
     "/api/newsletter/unsubscribe",
     token,
-    "newsletter.unsubscribe"
+    "newsletter.unsubscribe",
+    opts.clientIp
   );
 }
 
 async function redeemToken(
   path: string,
   token: string,
-  event: string
+  event: string,
+  clientIp: string | null | undefined
 ): Promise<TokenResult> {
   const payload: NewsletterTokenPayload = { token };
-  const res = await postToBackend(path, payload, event);
+  const res = await postToBackend(path, payload, event, clientIp);
   if (!res.ok) return { ok: false, kind: "unavailable" };
 
   if (res.status === 200) return { ok: true };

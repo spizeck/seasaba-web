@@ -1,5 +1,7 @@
 import "server-only";
 
+import { clientIdHeaders } from "@/lib/client-rate-key";
+
 import type { SupportRequestDraft } from "@/lib/support-request";
 import {
   COMMUNITY_SUPPORT_SOURCE,
@@ -99,7 +101,12 @@ function safeFields(value: unknown): Record<string, string> | undefined {
  */
 export async function submitSupportRequest(
   draft: SupportRequestDraft,
-  opts: { idempotencyKey: string; submittedAt?: string }
+  opts: {
+    idempotencyKey: string;
+    submittedAt?: string;
+    /** Trusted client IP (see lib/client-rate-key); hashed before sending. */
+    clientIp?: string | null;
+  }
 ): Promise<SubmitSupportRequestResult> {
   const base = baseUrl();
   const key = ingestKey();
@@ -125,6 +132,7 @@ export async function submitSupportRequest(
         "content-type": "application/json",
         authorization: `Bearer ${key}`,
         accept: "application/json",
+        ...clientIdHeaders(opts.clientIp, key),
       },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),

@@ -1,3 +1,4 @@
+import { trustedClientIp } from "@/lib/client-rate-key";
 import { readBoundedJson, readToken } from "../shared";
 import {
   confirmNewsletterToken,
@@ -39,7 +40,9 @@ export async function POST(req: Request) {
   const token = readToken(parsed.body);
   if (!token) return failure("invalid_token");
 
-  const outcome = await confirmNewsletterToken(token);
+  const outcome = await confirmNewsletterToken(token, {
+    clientIp: trustedClientIp(req.headers),
+  });
   if (!outcome.ok) return failure(outcome.kind);
   return Response.json({ ok: true });
 }

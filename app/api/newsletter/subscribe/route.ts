@@ -7,6 +7,7 @@ import {
   MAX_BODY_BYTES,
 } from "../shared";
 import { randomUUID } from "node:crypto";
+import { trustedClientIp } from "@/lib/client-rate-key";
 import {
   submitSubscription,
   type SubscribeFailureKind,
@@ -96,6 +97,7 @@ export async function POST(req: Request) {
   const outcome = await submitSubscription(draft, attribution, {
     idempotencyKey,
     submittedAt,
+    clientIp: trustedClientIp(req.headers),
   });
 
   if (!outcome.ok) {
