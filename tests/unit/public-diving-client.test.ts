@@ -136,6 +136,25 @@ describe("loadPublicDivesFromApi", () => {
     }
   });
 
+  it("rolls the data cache key each hour so an expired page is never reused after a long idle", async () => {
+    vi.useFakeTimers();
+    try {
+      const windowHeader = (i: number) =>
+        (fetchMock.mock.calls[i][1] as RequestInit & { headers: Record<string, string> }).headers["X-Cache-Window"];
+      fetchMock.mockImplementation(async () => jsonResponse(divesPage([apiDive({ id: "a" })])));
+      vi.setSystemTime(Date.parse("2026-09-15T12:00:00Z"));
+      await loadPublicDivesFromApi();
+      vi.setSystemTime(Date.parse("2026-09-15T12:59:59Z"));
+      await loadPublicDivesFromApi();
+      vi.setSystemTime(Date.parse("2026-10-15T12:00:00Z"));
+      await loadPublicDivesFromApi();
+      expect(windowHeader(0)).toBe(windowHeader(1));
+      expect(windowHeader(2)).not.toBe(windowHeader(0));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("passes siteId through to every page request", async () => {
     fetchMock.mockResolvedValueOnce(jsonResponse(divesPage([apiDive({ id: "a" })])));
     await loadPublicDivesFromApi({ siteId: "site-9" });

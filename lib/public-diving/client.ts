@@ -64,12 +64,20 @@ function requireBaseUrl(): string {
   return base;
 }
 
+function cacheWindow(): number {
+  return Math.floor(Date.now() / (PUBLIC_DIVING_API_REVALIDATE_SECONDS * 1000));
+}
+
 async function getJson(path: string, signal: AbortSignal): Promise<unknown> {
   const url = `${requireBaseUrl()}/api/public/v1/${path}`;
   let res: Response;
   try {
     res = await fetch(url, {
-      headers: { Accept: "application/json" },
+      // Next serves an expired entry once while refreshing it in the
+      // background, so after a long idle a page could be arbitrarily old.
+      // The header is part of the cache key: rolling it each window bounds
+      // staleness to one window.
+      headers: { Accept: "application/json", "X-Cache-Window": String(cacheWindow()) },
       signal,
       // Hourly, matching the pages' ISR and the API's own hourly snapshot.
       // Every request goes through the shared data cache, including the
