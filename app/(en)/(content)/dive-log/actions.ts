@@ -6,27 +6,34 @@ import {
   loadDiveSitesFromApi,
   loadPublicDivesFromApi,
 } from "@/lib/public-diving/client";
+import { createSharedLoader } from "@/lib/public-diving/shared-load";
 
 // Wider Dive Log ranges, loaded when a visitor asks for them (issue #325).
 // Public and unauthenticated like the page itself: these accept only the
-// inputs below and return the same public data the page renders.
+// inputs below and return the same public data the page renders. Every
+// upstream page comes from the shared Next data cache (hourly), and
+// identical loads on one instance are coalesced and briefly reused, so
+// anonymous callers cannot force repeated multi-page upstream walks. The
+// client merges these lists with the page's own list by dive id, so a
+// cached wider list never hides dives the page already shows.
 const HISTORY_DAYS: Record<string, number | undefined> = {
   "30": 30,
   "90": 90,
   all: undefined,
 };
 
+const sharedLoad = createSharedLoader<Awaited<ReturnType<typeof loadPublicDivesFromApi>>>({
+  ttlMs: 5 * 60_000,
+  maxEntries: 64,
+});
+
 export async function loadDiveLogHistory(range: string) {
   if (!isPublicDivingApiEnabled() || !Object.hasOwn(HISTORY_DAYS, range)) {
     throw new Error("Dive log history is unavailable");
   }
   const days = HISTORY_DAYS[range];
-  // Uncached, so the wider list is never older than the page that asked for
-  // it and can replace it outright (the API keeps its own hourly snapshot).
-  return loadPublicDivesFromApi({
-    startDate: days === undefined ? undefined : diveLogRangeStartDate(days, Date.now()),
-    fresh: true,
-  });
+  const startDate = days === undefined ? undefined : diveLogRangeStartDate(days, Date.now());
+  return sharedLoad(`range:${startDate ?? "all"}`, () => loadPublicDivesFromApi({ startDate }));
 }
 
 /**
@@ -42,5 +49,5 @@ export async function loadDiveLogSiteHistory(siteName: string) {
   const sites = await loadDiveSitesFromApi();
   const match = sites.find((s) => s.name === name);
   if (!match) return null;
-  return loadPublicDivesFromApi({ siteId: match.siteId, fresh: true });
+  return sharedLoad(`site:${match.siteId}`, () => loadPublicDivesFromApi({ siteId: match.siteId }));
 }

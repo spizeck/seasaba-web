@@ -64,17 +64,26 @@ function requireBaseUrl(): string {
   return base;
 }
 
-async function getJson(path: string, signal: AbortSignal, fresh = false): Promise<unknown> {
+function cacheWindow(): number {
+  return Math.floor(Date.now() / (PUBLIC_DIVING_API_REVALIDATE_SECONDS * 1000));
+}
+
+async function getJson(path: string, signal: AbortSignal): Promise<unknown> {
   const url = `${requireBaseUrl()}/api/public/v1/${path}`;
   let res: Response;
   try {
     res = await fetch(url, {
-      headers: { Accept: "application/json" },
+      // Next serves an expired entry once while refreshing it in the
+      // background, so after a long idle a page could be arbitrarily old.
+      // The header is part of the cache key: rolling it each window bounds
+      // staleness to one window.
+      headers: { Accept: "application/json", "X-Cache-Window": String(cacheWindow()) },
       signal,
       // Hourly, matching the pages' ISR and the API's own hourly snapshot.
-      ...(fresh
-        ? { cache: "no-store" as const }
-        : { next: { revalidate: PUBLIC_DIVING_API_REVALIDATE_SECONDS } }),
+      // Every request goes through the shared data cache, including the
+      // anonymous Dive Log history actions, so callers cannot force
+      // uncached multi-page upstream walks.
+      next: { revalidate: PUBLIC_DIVING_API_REVALIDATE_SECONDS },
     });
   } catch (err) {
     if (signal.aborted) throw new PublicDivingApiError("Public diving API request timed out");
@@ -239,15 +248,14 @@ export function diveLogDefaultStartDate(): string {
 /**
  * Pass `startDate` to bound the request (the API then uses a date-range
  * query) and/or `siteId` for a single site's dives; omitting both requests
- * all history, per the v1 contract. `fresh` skips the Next data cache so
- * the result is never older than the page.
+ * all history, per the v1 contract. Each page is served from the Next data
+ * cache (hourly); dive-id cursors keep cached pages consistent.
  */
 export async function loadPublicDivesFromApi({
   startDate,
   siteId,
-  fresh = false,
   timeoutMs = 20_000,
-}: { startDate?: string; siteId?: string; fresh?: boolean; timeoutMs?: number } = {}): Promise<{ dives: PublicDive[]; generatedAt: number }> {
+}: { startDate?: string; siteId?: string; timeoutMs?: number } = {}): Promise<{ dives: PublicDive[]; generatedAt: number }> {
   return withTimeout(timeoutMs, async (signal) => {
     const dives: PublicDive[] = [];
     const seenCursors = new Set<string>();
@@ -257,7 +265,7 @@ export async function loadPublicDivesFromApi({
       if (startDate) params.set("startDate", startDate);
       if (siteId) params.set("siteId", siteId);
       if (cursor) params.set("cursor", cursor);
-      const body = await getJson(`dives?${params}`, signal, fresh);
+      const body = await getJson(`dives?${params}`, signal);
       if (!isObject(body) || !Array.isArray(body.data) || !isObject(body.pagination)) {
         malformed("dives response");
       }

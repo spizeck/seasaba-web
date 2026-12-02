@@ -118,13 +118,41 @@ describe("loadPublicDivesFromApi", () => {
       .mockResolvedValueOnce(jsonResponse(divesPage([])));
     await loadPublicDivesFromApi({
       startDate: diveLogRangeStartDate(14, Date.parse("2026-09-15T12:00:00Z")),
-      fresh: true,
     });
     expect(requestedUrl(0).searchParams.get("startDate")).toBe("2026-09-02");
-    expect(fetchMock.mock.calls[0][1]).toMatchObject({ cache: "no-store" });
-    expect(fetchMock.mock.calls[0][1]).not.toHaveProperty("next");
     expect(requestedUrl(1).searchParams.get("startDate")).toBe("2026-09-02");
     expect(requestedUrl(1).searchParams.get("cursor")).toBe("c1");
+  });
+
+  it("serves every page from the shared data cache, never no-store", async () => {
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse(divesPage([apiDive({ id: "a" })], { hasMore: true, nextCursor: "c1" })))
+      .mockResolvedValueOnce(jsonResponse(divesPage([apiDive({ id: "b" })])));
+    await loadPublicDivesFromApi({ siteId: "site-9" });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    for (const [, init] of fetchMock.mock.calls) {
+      expect(init).toMatchObject({ next: { revalidate: 3600 } });
+      expect(init).not.toHaveProperty("cache");
+    }
+  });
+
+  it("rolls the data cache key each hour so an expired page is never reused after a long idle", async () => {
+    vi.useFakeTimers();
+    try {
+      const windowHeader = (i: number) =>
+        (fetchMock.mock.calls[i][1] as RequestInit & { headers: Record<string, string> }).headers["X-Cache-Window"];
+      fetchMock.mockImplementation(async () => jsonResponse(divesPage([apiDive({ id: "a" })])));
+      vi.setSystemTime(Date.parse("2026-09-15T12:00:00Z"));
+      await loadPublicDivesFromApi();
+      vi.setSystemTime(Date.parse("2026-09-15T12:59:59Z"));
+      await loadPublicDivesFromApi();
+      vi.setSystemTime(Date.parse("2026-10-15T12:00:00Z"));
+      await loadPublicDivesFromApi();
+      expect(windowHeader(0)).toBe(windowHeader(1));
+      expect(windowHeader(2)).not.toBe(windowHeader(0));
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("passes siteId through to every page request", async () => {
