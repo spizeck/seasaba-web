@@ -17,6 +17,7 @@ const CANONICAL_ROUTES = [
   "/plan-your-trip",
   "/courses",
   "/dive-log",
+  "/journal",
   "/visiting-yachts",
   "/about",
   "/contact",
@@ -64,10 +65,19 @@ it("keeps the dive-area lists and the dive-site catalogue in lockstep", () => {
 });
 
 describe("sitemap", () => {
-  it("lists exactly the canonical public routes plus every catalogue dive-site and staff-profile page", () => {
-    const urls = sitemap().map((entry) => entry.url);
+  it("lists exactly the canonical public routes plus every catalogue dive-site and staff-profile page", async () => {
+    const urls = (await sitemap()).map((entry) => entry.url);
     const expected = [
       ...CANONICAL_ROUTES.map((p) => `https://www.seasaba.com${p}`),
+      ...[
+        "behind-the-scenes",
+        "conservation",
+        "dive-notes",
+        "diving-saba",
+        "marine-life",
+        "sea-saba-news",
+        "trip-planning",
+      ].map((category) => `https://www.seasaba.com/journal/category/${category}`),
       ...DIVE_SITES.map((s) => `https://www.seasaba.com${diveSitePath(s.name)}`),
       ...PROFILE_MEMBERS.map(
         (member) => `https://www.seasaba.com${teamMemberProfilePath(member)}`
@@ -77,8 +87,8 @@ describe("sitemap", () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
-  it("never includes a legacy redirect source or a query variant", () => {
-    const urls = sitemap().map((entry) => entry.url);
+  it("never includes a legacy redirect source or a query variant", async () => {
+    const urls = (await sitemap()).map((entry) => entry.url);
     const paths = urls.map((u) => new URL(u).pathname);
     for (const r of legacyRedirects) {
       expect(paths, `redirect source ${r.source} must not be in the sitemap`).not.toContain(r.source);
@@ -86,10 +96,10 @@ describe("sitemap", () => {
     expect(urls.every((u) => !u.includes("?"))).toBe(true);
   });
 
-  it("does not emit a mechanically generated lastModified", () => {
+  it("does not emit a mechanically generated lastModified", async () => {
     // Issue #108: build/request-time `new Date()` is a fake freshness signal;
     // the field stays absent until a real content-modification source exists.
-    for (const entry of sitemap()) {
+    for (const entry of await sitemap()) {
       expect(entry.lastModified).toBeUndefined();
     }
   });
@@ -118,8 +128,8 @@ describe("/sentry-check leaves no remnants", () => {
     ).toBe(false);
   });
 
-  it("is absent from the sitemap", () => {
-    const urls = sitemap().map((entry) => entry.url);
+  it("is absent from the sitemap", async () => {
+    const urls = (await sitemap()).map((entry) => entry.url);
     expect(urls.some((u) => u.includes("sentry-check"))).toBe(false);
   });
 
