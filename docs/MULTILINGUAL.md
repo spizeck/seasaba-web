@@ -36,7 +36,7 @@ follow.
 | Booking | Checkfront embed (`seasaba.checkfront.com`) | Third-party, English-configured. Wrap with localized intro copy; document the widget stays English. **Owner check:** Checkfront account language options. |
 | Chat | Respond.io widget | Vendor widget, English strings. Out of scope. |
 | Consent | **Cookiebot** (via GTM container `GTM-5PFMJFN`), banner pinned to English | Cookiebot supports auto language detection — a dashboard setting, not code. NB: the issue mentions Klaro; the site actually uses Cookiebot. |
-| Analytics | Vercel Analytics + GTM/GA4 | Locale is derivable from `page_path`; no PII. See §10. |
+| Analytics | GTM/GA4 | Locale is derivable from `page_path`; no PII. See §10. |
 | `public/llms.txt` | canonical-route map | Keep pointing at canonical English pages; add a one-line "also available in Dutch" note if/when `/nl` ships. Do not duplicate per-language llms files. |
 | CSP/headers | `next.config.ts` | No change — locale paths are same-origin. |
 

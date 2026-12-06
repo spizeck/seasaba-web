@@ -1,5 +1,4 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { track } from "@vercel/analytics";
 import { sanitizeAnalyticsUrl, trackEvent, trackLinkClick, trackBookingClick } from "@/lib/analytics";
 
 const layer = () => (window as unknown as { dataLayer: Record<string, unknown>[] }).dataLayer;
@@ -43,9 +42,8 @@ it("strips query parameters from the page referrer", () => {
   });
   expect(JSON.stringify(layer())).not.toContain("alice@example.com");
 });
-it("continues safely when analytics is blocked and removes undefined values", () => {
-  vi.mocked(track).mockImplementationOnce(() => { throw new Error("blocked"); });
-  expect(() => trackEvent("contact_click", { button_location: "footer", unused: undefined })).not.toThrow();
+it("removes undefined analytics values", () => {
+  trackEvent("contact_click", { button_location: "footer", unused: undefined });
   expect(layer()[0]).not.toHaveProperty("unused");
   expect(layer()[0]).toHaveProperty("event", "contact_click");
 });

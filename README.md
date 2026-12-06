@@ -60,7 +60,7 @@ This is **not** intended to be a retail-heavy or generic dive shop template.
 - **Content:** TSX pages for marketing / informational / dive site content
 - **Dynamic Data:** Firestore (dives, boats, sites, species — public read-only)
 - **Booking:** Checkfront (deep links, embedded widgets)
-- **Analytics:** Vercel Analytics, Google Analytics 4 (optional), Google Tag Manager (optional)
+- **Analytics:** Google Analytics 4 (optional) and Google Tag Manager (optional)
 - **PDF Export:** jsPDF (premium card-style dive log export)
 - **Deployment:** Vercel
 
@@ -113,8 +113,7 @@ Firebase project is enough for dive-log work.
   (read-only browsing is safe — do not complete a real booking). If the
   vendor script is unreachable the page falls back to a direct booking link.
 - GTM/GA4/ads/Clarity/Meta load only when `NEXT_PUBLIC_GTM_ID` is set, so
-  local browsing sends no analytics. Vercel Analytics only reports from
-  Vercel deployments; its `/_vercel/*` calls simply 404 on localhost.
+  local browsing sends no analytics.
 
 ### Troubleshooting
 
@@ -237,7 +236,7 @@ components:
 lib/
 ├── metadata.ts                    # SEO metadata helpers
 ├── constants.ts                   # Site-wide constants (URLs, nav items)
-├── analytics.ts                   # Shared event tracking (GTM data layer + Vercel Analytics)
+├── analytics.ts                   # Shared event tracking (GTM data layer)
 ├── firebase.ts                    # Firebase client SDK setup
 ├── firestore/
 │   └── dive-log.ts                # Firestore dive log fetching and normalization
@@ -353,7 +352,7 @@ this repository.
 
 ### Post-Launch Monitoring
 
-- Check Vercel Analytics for Core Web Vitals
+- Monitor Core Web Vitals through Search Console field data
 - Monitor Search Console for crawl errors and 301 redirect coverage
 - Keep 301 redirects in `data/redirects.ts` populated from the old Wix site
 - Verify GA4 / GTM events fire in Google Tag Assistant or browser DevTools Network tab
@@ -362,7 +361,7 @@ this repository.
 
 ## Analytics & Conversion Tracking
 
-- **Vercel Analytics:** enabled independently through `@vercel/analytics/next`.
+- **Vercel Analytics:** disabled and intentionally not installed because the owner does not use this paid service.
 - **Google Tag Manager:** loaded via `AnalyticsLoader` only when `NEXT_PUBLIC_GTM_ID` is set; GA4 and marketing tags live inside GTM, not in the app.
 - **Consent:** Cookiebot CMP is deployed through GTM; see `docs/COOKIEBOT_CONSENT_SETUP.md`.
 

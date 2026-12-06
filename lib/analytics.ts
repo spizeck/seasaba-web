@@ -1,7 +1,5 @@
 "use client";
 
-import { track } from "@vercel/analytics";
-
 export type AnalyticsEvent =
   | "book_now_click"
   | "checkfront_click"
@@ -55,7 +53,7 @@ function isBrowser(): boolean {
 // Page context is origin + pathname only. Query strings and fragments are
 // stripped because landing/referrer URLs can carry visitor data (emails,
 // names, booking references, UTM click IDs) that must never reach GTM or
-// Vercel Analytics. page_path preserves the path; nothing downstream needs
+// Google Tag Manager. page_path preserves the path; nothing downstream needs
 // the parameters.
 function stripUrlParams(url: string): string {
   try {
@@ -95,12 +93,6 @@ function cleanParams(params: EventParams): EventParams {
 
 export function trackEvent(eventName: AnalyticsEvent, params: EventParams = {}): void {
   const mergedParams = cleanParams({ ...getPageInfo(), ...params });
-
-  try {
-    track(eventName, mergedParams);
-  } catch {
-    // Vercel Analytics may be blocked or unavailable; continue silently
-  }
 
   sendToGTM(eventName, mergedParams);
 }

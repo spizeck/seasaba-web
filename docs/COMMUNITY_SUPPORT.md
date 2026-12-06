@@ -88,7 +88,7 @@ never request bodies or applicant PII.
 - Analytics fire only generic funnel events:
   `donation_request_started` / `submitted` / `succeeded` / `failed`
   (`reason` in `validation|rate_limited|unavailable`). No field values,
-  names, amounts, or references ever enter GA4/GTM/Vercel Analytics.
+  names, amounts, or references ever enter GA4/GTM analytics events.
 - Sentry server config strips request bodies/headers already; nothing in
   the boundary adds PII to error reports.
 

@@ -10,9 +10,6 @@ import { AxeBuilder } from "@axe-core/playwright";
 const BENIGN_CONSOLE_ERROR = [
   // Our own route.abort produces ERR_BLOCKED_BY_CLIENT for third-party resources.
   /ERR_BLOCKED_BY_CLIENT/,
-  // @vercel/analytics requests /_vercel/insights/script.js, which only exists on
-  // Vercel deployments; the local test server 404s it.
-  /_vercel\/insights/,
   // Firestore is a third-party dependency; when blocked, the SDK logs its own
   // connection errors before the page shows the graceful error state.
   /@firebase\/firestore/,
@@ -21,8 +18,6 @@ const BENIGN_CONSOLE_ERROR = [
 
 // Documented benign first-party request failures.
 const BENIGN_REQUEST_FAILURE = [
-  // Vercel Analytics script endpoint is absent outside Vercel.
-  /\/_vercel\//,
   // WebKit probes for a conventional touch icon the site does not ship.
   /apple-touch-icon/,
 ];

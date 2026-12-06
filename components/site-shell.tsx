@@ -1,7 +1,6 @@
 import { Header } from "@/components/header";
 import { FooterWrapper } from "@/components/footer-wrapper";
 import { LocalBusinessJsonLd } from "@/components/structured-data";
-import { Analytics } from "@vercel/analytics/next";
 import { AnalyticsLoader } from "@/components/analytics-loader";
 import { ScrollPositionKeeper } from "@/components/scroll-position-keeper";
 import { ViewportScrollbarWidth } from "@/components/viewport-scrollbar-width";
@@ -29,7 +28,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <ViewportScrollbarWidth />
       <LocalBusinessJsonLd />
       <RespondIoWidget />
-      <Analytics />
     </>
   );
 }

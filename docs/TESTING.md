@@ -186,7 +186,7 @@ The config refuses plain-HTTP targets except `localhost`/`127.0.0.1`, which exis
 
 ### Analytics and third-party policy
 
-Smoke traffic emits **zero** analytics, consent or conversion events: the fixture aborts tag loaders and trackers (GTM — which also carries Cookiebot, GA4, Google Ads, Clarity and Meta — plus the first-party `/_vercel/` Vercel Analytics endpoints and the Checkfront widget script) before any request leaves the browser. This requires no application opt-out code and changes nothing for real visitors. Firestore reads still occur, equivalent to any anonymous page view.
+Smoke traffic emits **zero** analytics, consent or conversion events: the fixture aborts tag loaders and trackers (GTM — which also carries Cookiebot, GA4, Google Ads, Clarity and Meta — plus the Checkfront widget script) before any request leaves the browser. This requires no application opt-out code and changes nothing for real visitors. Firestore reads still occur, equivalent to any anonymous page view.
 
 ### Artifacts and failure response
 
@@ -198,7 +198,7 @@ Validated by running the suite with a deliberately wrong expected h1: the run fa
 
 ## Performance measurement and budgets
 
-`npm run test:perf` runs `scripts/perf-baseline.mjs`: it starts a local `next start` server on port 3101, launches Lighthouse (mobile, simulated throttling) against six representative routes — `/`, `/diving`, `/dive-sites`, `/plan-your-trip`, `/book`, `/dive-log` — takes the median of 3 runs per route, and asserts `perf/budgets.json`. Reports (JSON + HTML) land in `perf-report/<out>/`; `summary.json` holds the medians. This is a **lab** metric — reproducible, deterministic, not real-user data. Field data comes from Vercel Speed Insights / Web Analytics already loaded in production (they report field CWV in the Vercel dashboard; treat those dashboards, not Lighthouse, as ground truth for real visitors).
+`npm run test:perf` runs `scripts/perf-baseline.mjs`: it starts a local `next start` server on port 3101, launches Lighthouse (mobile, simulated throttling) against six representative routes — `/`, `/diving`, `/dive-sites`, `/plan-your-trip`, `/book`, `/dive-log` — takes the median of 3 runs per route, and asserts `perf/budgets.json`. Reports (JSON + HTML) land in `perf-report/<out>/`; `summary.json` holds the medians. This is a **lab** metric — reproducible, deterministic, not real-user data. Vercel Speed Insights / Web Analytics are intentionally disabled because the owner does not use these paid telemetry services; use Search Console/CrUX field data when available rather than treating Lighthouse as field data.
 
 Key flags: `--target=https://www.seasaba.com` measures the live site with all vendors loaded (real third-party cost — this is how the Checkfront/GTM numbers below were produced); `--profile=desktop` switches to the Lighthouse desktop preset; `--runs=N` changes repetition; `--no-assert` collects without judging.
 
@@ -212,7 +212,7 @@ Key flags: `--target=https://www.seasaba.com` measures the live site with all ve
 
 **Responding to a regression:** a budget failure means the diff added weight or latency. Read the named route/metric, open `perf-report/.../summary.json` for before/after medians, and check the offending route's `lhr.json` (LCP phase breakdown, network-request detail, third-party entity table). Fix by removing weight/latency — not by widening budgets; only raise a budget when a deliberate, documented change makes the old one wrong (e.g. a required new dependency).
 
-**Known limitations:** lab numbers are simulated-throttling estimates — absolute ms vary across machines, relative deltas and byte counts are stable. INP cannot be measured in lab; TBT is its proxy. Field INP/LCP/CLS require real traffic (Vercel Speed Insights). `/book` and `/contact` are dynamic routes — TTFB on them varies with render work.
+**Known limitations:** lab numbers are simulated-throttling estimates — absolute ms vary across machines, relative deltas and byte counts are stable. INP cannot be measured in lab; TBT is its proxy. Real-traffic field INP/LCP/CLS is not currently collected through Vercel Speed Insights because that service is intentionally disabled. `/book` and `/contact` are dynamic routes — TTFB on them varies with render work.
 
 ## Fixes found while testing
 
