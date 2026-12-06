@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { track } from "@vercel/analytics";
 import DonatePage, { metadata } from "@/app/(en)/(content)/donate/page";
 import { DonationsSection } from "@/components/donations/donations-section";
 import { SupportRequestForm } from "@/components/donations/support-request-form";
@@ -614,8 +613,8 @@ describe("Child Focus Foundation card (#195)", () => {
 // Request Support form — persistence-first contract (issue #189). The form
 // posts to the first-party /api/support-requests boundary; these tests stub
 // global fetch and simulate the boundary's wire responses, so no backend is
-// needed. Uses the real analytics plumbing (@vercel/analytics track is
-// mocked in setup.ts; GTM pushes go to window.dataLayer) so the PII
+// needed. Uses the real analytics plumbing (GTM pushes go to
+// window.dataLayer) so the PII
 // assertions exercise the actual sanitization path, not a mock of it.
 // ---------------------------------------------------------------------------
 
@@ -845,9 +844,8 @@ describe("support request form", () => {
     await userEvent.click(name);
     await userEvent.tab();
     await userEvent.click(name);
-    const started = vi
-      .mocked(track)
-      .mock.calls.filter(([event]) => event === "donation_request_started");
+    const dataLayer = (window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer ?? [];
+    const started = dataLayer.filter((entry) => entry.event === "donation_request_started");
     expect(started).toHaveLength(1);
   });
 
@@ -858,29 +856,26 @@ describe("support request form", () => {
     await userEvent.click(screen.getByRole("button", { name: "Send request" }));
     await screen.findByRole("status");
 
-    const trackCalls = vi.mocked(track).mock.calls;
+    const dataLayer = (window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer ?? [];
+    const analyticsEvents = dataLayer.map((entry) => entry.event);
     for (const event of [
       "donation_request_started",
       "donation_request_submitted",
       "donation_request_succeeded",
     ]) {
       expect(
-        trackCalls.filter(([name]) => name === event),
+        analyticsEvents.filter((name) => name === event),
         `expected exactly one ${event}`
       ).toHaveLength(1);
     }
     // No failure event on the happy path.
     expect(
-      trackCalls.filter(([name]) => name === "donation_request_failed")
+      analyticsEvents.filter((name) => name === "donation_request_failed")
     ).toHaveLength(0);
 
-    // Every analytics payload — Vercel track() calls and GTM dataLayer pushes —
-    // serialized and scanned for anything a requester typed.
-    const dataLayer = (window as unknown as { dataLayer?: unknown[] }).dataLayer ?? [];
-    const payloads = [
-      ...trackCalls.map((c) => JSON.stringify(c)),
-      ...dataLayer.map((e) => JSON.stringify(e)),
-    ];
+    // Every analytics payload sent to GTM is serialized and scanned for
+    // anything a requester typed.
+    const payloads = dataLayer.map((e) => JSON.stringify(e));
     for (const pii of [
       "Sentinel Person",
       "sentinel@example.test",

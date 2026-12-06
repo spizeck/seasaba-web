@@ -22,7 +22,6 @@ vi.stubGlobal("ResizeObserver", ResizeObserverStub);
 
 // No Firebase app initialization or external analytics in unit/component tests.
 vi.mock("@/lib/firebase", () => ({ db: { name: "test-only" } }));
-vi.mock("@vercel/analytics", () => ({ track: vi.fn() }));
 afterEach(() => {
   cleanup();
   vi.useRealTimers();

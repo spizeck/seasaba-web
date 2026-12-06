@@ -362,7 +362,7 @@ this repository.
 
 ## Analytics & Conversion Tracking
 
-- **Vercel Analytics:** enabled independently through `@vercel/analytics/next`.
+- **Vercel Analytics:** disabled and intentionally not installed because the owner does not use this paid service.
 - **Google Tag Manager:** loaded via `AnalyticsLoader` only when `NEXT_PUBLIC_GTM_ID` is set; GA4 and marketing tags live inside GTM, not in the app.
 - **Consent:** Cookiebot CMP is deployed through GTM; see `docs/COOKIEBOT_CONSENT_SETUP.md`.
 
