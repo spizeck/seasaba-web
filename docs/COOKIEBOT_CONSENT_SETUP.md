@@ -3,8 +3,8 @@
 This document is the single source of truth for deploying Cookiebot CMP on
 `seasaba.com`, wiring it into GTM container `GTM-5PFMJFN`, and validating
 consent behavior for every tag currently running through GTM (GA4, Google
-Ads, Microsoft Ads UET, Microsoft Clarity, Meta Pixel, Vercel Analytics,
-custom events, Checkfront).
+Ads, Microsoft Ads UET, Microsoft Clarity, Meta Pixel, custom events,
+Checkfront).
 
 **Scope of code changes made in this repo** (see "Code Changes" section) vs.
 **work that must be done manually in the Cookiebot and GTM dashboards** (see
