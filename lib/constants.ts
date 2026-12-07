@@ -8,6 +8,7 @@ export const NAV_ITEMS = [
   { label: "Dive Sites", href: "/dive-sites" },
   { label: "Courses", href: "/courses" },
   { label: "Plan Your Trip", href: "/plan-your-trip" },
+  { label: "Journal", href: "/journal" },
   { label: "About", href: "/about" },
 ] as const;
 
