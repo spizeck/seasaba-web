@@ -91,9 +91,9 @@ export default async function BookPage({ searchParams }: BookPageProps) {
         : undefined;
       nativeContent = (
         <NativeBookingFlow
+          key={item ?? "general"}
           activities={activities}
           initialProductId={requestedActivity?.productId ?? null}
-          initialItem={item ?? null}
           initialItemUnmapped={Boolean(item && !requestedActivity)}
           slugByCode={slugByCode}
         />

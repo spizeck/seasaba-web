@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { CalendarDays, CircleAlert, Clock3, Users } from "lucide-react";
 
@@ -73,7 +73,6 @@ function inputClass(): string {
 interface NativeBookingFlowProps {
   activities: BookingPlatformActivity[];
   initialProductId?: string | null;
-  initialItem?: string | null;
   initialItemUnmapped?: boolean;
   /** stable product code -> website slug mapping, resolved server-side */
   slugByCode: Record<string, string>;
@@ -100,7 +99,6 @@ function statusLabel(departure: BookingPlatformDeparture): string {
 export function NativeBookingFlow({
   activities,
   initialProductId = null,
-  initialItem = null,
   initialItemUnmapped = false,
   slugByCode,
 }: NativeBookingFlowProps) {
@@ -117,6 +115,7 @@ export function NativeBookingFlow({
   const [quoteLoading, setQuoteLoading] = useState(false);
   const [quoteError, setQuoteError] = useState<string | null>(null);
   const [refreshCounter, setRefreshCounter] = useState(0);
+  const quoteVersionRef = useRef(0);
 
   const selectedActivity = activities.find((activity) => activity.productId === selectedProductId);
   const selectedSlug = selectedActivity ? slugByCode[selectedActivity.code] : undefined;
@@ -173,13 +172,17 @@ export function NativeBookingFlow({
   }, [departures]);
 
   function invalidateQuote() {
+    quoteVersionRef.current += 1;
     setQuote(null);
     setQuoteError(null);
   }
 
   function addDeparture(departure: BookingPlatformDeparture) {
     setItinerary((current) => {
-      if (current.some((item) => item.activityInstanceId === departure.activityInstanceId)) {
+      if (
+        current.length >= 24 ||
+        current.some((item) => item.activityInstanceId === departure.activityInstanceId)
+      ) {
         return current;
       }
       return [...current, { ...departure, localKey: departure.activityInstanceId }].sort((left, right) =>
@@ -199,8 +202,10 @@ export function NativeBookingFlow({
     setQuoteLoading(true);
     setQuoteError(null);
     setQuote(null);
+    const analyticsItem = selectedSlug ?? "general";
+    const quoteVersion = ++quoteVersionRef.current;
     trackEvent("booking_quote_request", {
-      booking_item: initialItem ?? "general",
+      booking_item: analyticsItem,
       service_count: itinerary.length,
       party_size: partySize,
     });
@@ -222,21 +227,23 @@ export function NativeBookingFlow({
       if (!response.ok || !body?.quote) {
         throw new Error(response.status === 429 ? "rate_limited" : "unavailable");
       }
+      if (quoteVersion !== quoteVersionRef.current) return;
       setQuote(body.quote);
       trackEvent("booking_quote_success", {
-        booking_item: initialItem ?? "general",
+        booking_item: analyticsItem,
         service_count: itinerary.length,
         party_size: partySize,
         bookable: body.quote.bookable,
       });
     } catch (error) {
+      if (quoteVersion !== quoteVersionRef.current) return;
       setQuoteError(
         error instanceof Error && error.message === "rate_limited"
           ? "Too many quote attempts. Please wait a minute and try again."
           : "We could not price this itinerary right now. Please adjust your selections or try again.",
       );
     } finally {
-      setQuoteLoading(false);
+      if (quoteVersion === quoteVersionRef.current) setQuoteLoading(false);
     }
   }
 
@@ -290,7 +297,13 @@ export function NativeBookingFlow({
               value={fromDate}
               onChange={(event) => {
                 const value = event.target.value;
-                beginDeparturesRefresh();
+                if (!value) {
+                  setDepartures(null);
+                  setDeparturesError("Choose a valid date range to check live availability.");
+                  setDeparturesLoading(false);
+                } else {
+                  beginDeparturesRefresh();
+                }
                 setFromDate(value);
                 if (value && toDate < value) setToDate(addDays(value, DEFAULT_WINDOW_DAYS));
                 invalidateQuote();
@@ -305,8 +318,15 @@ export function NativeBookingFlow({
               min={fromDate}
               value={toDate}
               onChange={(event) => {
-                beginDeparturesRefresh();
-                setToDate(event.target.value);
+                const value = event.target.value;
+                if (!value || value < fromDate) {
+                  setDepartures(null);
+                  setDeparturesError("Choose a valid date range to check live availability.");
+                  setDeparturesLoading(false);
+                } else {
+                  beginDeparturesRefresh();
+                }
+                setToDate(value);
                 invalidateQuote();
               }}
             />

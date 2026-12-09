@@ -47,6 +47,7 @@ function parseServices(value: unknown): BookingQuoteServiceInput[] | null {
       namedParticipants.push({ key: participant.key, displayName: participant.displayName.trim() });
     }
     if (namedParticipants.length + unidentifiedCount < 1) return null;
+    if (namedParticipants.length + unidentifiedCount > MAX_PARTY_SIZE) return null;
     services.push({
       activityInstanceId: item.activityInstanceId,
       namedParticipants,
@@ -57,6 +58,10 @@ function parseServices(value: unknown): BookingQuoteServiceInput[] | null {
 }
 
 export async function POST(request: NextRequest) {
+  const contentLength = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(contentLength) && contentLength > 8192) {
+    return jsonError(413, "invalid_request");
+  }
   let body: unknown;
   try {
     body = await request.json();

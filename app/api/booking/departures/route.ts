@@ -10,6 +10,7 @@ export const dynamic = "force-dynamic";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const MAX_DEPARTURE_WINDOW_DAYS = 62;
 
 function validDate(value: string): boolean {
   if (!DATE_RE.test(value)) return false;
@@ -36,6 +37,8 @@ export async function GET(request: NextRequest) {
     !validDate(from) ||
     !validDate(to) ||
     to < from ||
+    (Date.parse(`${to}T00:00:00.000Z`) - Date.parse(`${from}T00:00:00.000Z`)) / 86400000 >
+      MAX_DEPARTURE_WINDOW_DAYS ||
     !Number.isInteger(partySize) ||
     partySize < 1 ||
     partySize > 64
