@@ -2,7 +2,7 @@ diff --git a/node_modules/next/dist/build/templates/app-page-runtime.js b/node_m
 index 393c9ef..0f61576 100644
 --- a/node_modules/next/dist/build/templates/app-page-runtime.js
 +++ b/node_modules/next/dist/build/templates/app-page-runtime.js
-@@ -1434,7 +1434,7 @@ function createAppPageEntrypoint({ tree, page, pathname, require: __next_app_req
+@@ -1522,7 +1522,7 @@ function createAppPageEntrypoint({ tree, page, pathname, require: __next_app_req
                      if (typeof cachedData.rscData === 'undefined') {
                          // If the response is not an RSC response, then we can't serve it.
                          if (cachedData.html.contentType !== _approuterheaders.RSC_CONTENT_TYPE_HEADER) {
@@ -16,15 +16,15 @@ index b28d926..7bdde4e 100644
 --- a/node_modules/next/dist/esm/build/templates/app-page-runtime.js
 +++ b/node_modules/next/dist/esm/build/templates/app-page-runtime.js
 @@ -55,7 +55,7 @@ import { parseNormalizedAppRoute } from '../../shared/lib/router/routes/app' wit
- import { getIsPossibleServerAction } from '../../server/lib/server-action-request-meta' with {
+ import { getServerActionRequestMetadata } from '../../server/lib/server-action-request-meta' with {
      'turbopack-transition': 'next-server-utility'
  };
--import { RSC_HEADER, NEXT_ROUTER_PREFETCH_HEADER, NEXT_ROUTER_SEGMENT_PREFETCH_HEADER, NEXT_INSTANT_TEST_COOKIE, NEXT_IS_PRERENDER_HEADER, NEXT_DID_POSTPONE_HEADER, RSC_CONTENT_TYPE_HEADER } from '../../client/components/app-router-headers' with {
-+import { RSC_HEADER, NEXT_ROUTER_PREFETCH_HEADER, NEXT_ROUTER_SEGMENT_PREFETCH_HEADER, NEXT_INSTANT_TEST_COOKIE, NEXT_IS_PRERENDER_HEADER, NEXT_DID_POSTPONE_HEADER, RSC_CONTENT_TYPE_HEADER, NEXT_ACTION_NOT_FOUND_HEADER } from '../../client/components/app-router-headers' with {
+-import { RSC_HEADER, NEXT_PRELUDE_METADATA_HEADER, NEXT_ROUTER_PREFETCH_HEADER, NEXT_ROUTER_PREFETCH_STATIC, NEXT_ROUTER_SEGMENT_PREFETCH_HEADER, NEXT_INSTANT_TEST_COOKIE, NEXT_IS_PRERENDER_HEADER, NEXT_DID_POSTPONE_HEADER, RSC_CONTENT_TYPE_HEADER } from '../../client/components/app-router-headers' with {
++import { RSC_HEADER, NEXT_PRELUDE_METADATA_HEADER, NEXT_ROUTER_PREFETCH_HEADER, NEXT_ROUTER_PREFETCH_STATIC, NEXT_ROUTER_SEGMENT_PREFETCH_HEADER, NEXT_INSTANT_TEST_COOKIE, NEXT_IS_PRERENDER_HEADER, NEXT_DID_POSTPONE_HEADER, RSC_CONTENT_TYPE_HEADER, NEXT_ACTION_NOT_FOUND_HEADER } from '../../client/components/app-router-headers' with {
      'turbopack-transition': 'next-server-utility'
  };
  import { getBotType } from '../../shared/lib/router/utils/is-bot' with {
-@@ -1457,7 +1457,7 @@ export function createAppPageEntrypoint({ tree, page, pathname, require: __next_
+@@ -1549,7 +1549,7 @@ export function createAppPageEntrypoint({ tree, page, pathname, require: __next_
                      if (typeof cachedData.rscData === 'undefined') {
                          // If the response is not an RSC response, then we can't serve it.
                          if (cachedData.html.contentType !== RSC_CONTENT_TYPE_HEADER) {
