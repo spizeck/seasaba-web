@@ -18,8 +18,15 @@ browser -> seasaba-web page / first-party /api/booking/*
        -> booking platform /api/public/*
 ```
 
-The browser never calls the booking platform origin directly. The only
-integration configuration is server-side:
+The browser never calls the booking platform origin directly. On Vercel the
+server-only client forwards the request-scoped short-lived Vercel OIDC
+identity with `x-vercel-trusted-oidc-idp-token`, allowing Vercel Trusted
+Sources to admit server-to-server preview traffic without sharing a static
+protection bypass secret or adding a heavyweight token-helper dependency. The target platform project must explicitly trust the
+`seasaba-web` project for preview-to-preview access; absence of a token or
+trust rule fails closed.
+
+The only integration configuration is server-side:
 
 - `BOOKING_PLATFORM_API_BASE_URL` — platform deployment origin. HTTPS only,
   except loopback HTTP for local development. When unset, `/book` renders the

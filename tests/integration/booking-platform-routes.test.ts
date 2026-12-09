@@ -64,6 +64,20 @@ describe("GET /api/booking/departures", () => {
     expect(init.cache).toBe("no-store");
   });
 
+  it("forwards the request-scoped OIDC identity and trusted client IP upstream", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(jsonResponse({ departures: [] }));
+    const request = new NextRequest(
+      "https://seasaba.test/api/booking/departures?from=2026-12-09&to=2026-12-10&partySize=2",
+      { headers: { "x-real-ip": "203.0.113.10", "x-vercel-oidc-token": "request-oidc-token" } },
+    );
+    await departuresGET(request);
+    const [, init] = vi.mocked(fetch).mock.calls[0] as [string, RequestInit];
+    expect(init.headers).toMatchObject({
+      "x-forwarded-for": "203.0.113.10",
+      "x-vercel-trusted-oidc-idp-token": "request-oidc-token",
+    });
+  });
+
   it("returns an honest unavailable category when the platform fails", async () => {
     vi.mocked(fetch).mockRejectedValueOnce(new Error("network down"));
     const response = await departuresGET(

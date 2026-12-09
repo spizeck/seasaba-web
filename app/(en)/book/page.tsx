@@ -46,8 +46,10 @@ export default async function BookPage({ searchParams }: BookPageProps) {
     let activities = null;
     let catalogFailed = false;
     try {
+      const requestHeaders = await headers();
       activities = await listBookingActivities({
-        clientIp: trustedClientIp(await headers()),
+        clientIp: trustedClientIp(requestHeaders),
+        oidcToken: requestHeaders.get("x-vercel-oidc-token"),
       });
     } catch {
       catalogFailed = true;

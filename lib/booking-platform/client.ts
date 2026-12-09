@@ -1,5 +1,6 @@
 import "server-only";
 
+
 /**
  * Server-only client for the Sea Saba booking platform's narrow public
  * booking contract. The browser never calls the booking platform directly;
@@ -160,7 +161,7 @@ function booleanField(value: unknown, what: string): boolean {
 async function platformFetch(
   path: string,
   init?: RequestInit,
-  options?: { clientIp?: string | null },
+  options?: { clientIp?: string | null; oidcToken?: string | null },
 ): Promise<unknown> {
   const base = requireBaseUrl();
   let response: Response;
@@ -169,6 +170,9 @@ async function platformFetch(
       ...init,
       headers: {
         accept: "application/json",
+        ...(options?.oidcToken
+          ? { "x-vercel-trusted-oidc-idp-token": options.oidcToken }
+          : {}),
         ...(init?.method === "POST"
           ? {
               "content-type": "application/json",
@@ -292,7 +296,7 @@ function toQuote(value: unknown): BookingPlatformQuote {
 }
 
 export async function listBookingActivities(
-  options?: { clientIp?: string | null },
+  options?: { clientIp?: string | null; oidcToken?: string | null },
 ): Promise<BookingPlatformActivity[]> {
   const body = await platformFetch("/api/public/catalog", undefined, options);
   if (!isObject(body) || !Array.isArray(body.activities)) malformed("catalog");
@@ -306,7 +310,7 @@ export async function listBookingDepartures(
     to: string;
     partySize: number;
   },
-  options?: { clientIp?: string | null },
+  options?: { clientIp?: string | null; oidcToken?: string | null },
 ): Promise<BookingPlatformDeparture[]> {
   const search = new URLSearchParams({
     from: params.from,
@@ -321,7 +325,7 @@ export async function listBookingDepartures(
 
 export async function quoteBooking(
   services: BookingQuoteServiceInput[],
-  options?: { clientIp?: string | null },
+  options?: { clientIp?: string | null; oidcToken?: string | null },
 ): Promise<BookingPlatformQuote> {
   const body = await platformFetch(
     "/api/public/booking/quote",

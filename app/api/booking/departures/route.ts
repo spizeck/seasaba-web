@@ -46,7 +46,10 @@ export async function GET(request: NextRequest) {
   try {
     const departures = await listBookingDepartures(
       { productId, from, to, partySize },
-      { clientIp: trustedClientIp(request.headers) },
+      {
+        clientIp: trustedClientIp(request.headers),
+        oidcToken: request.headers.get("x-vercel-oidc-token"),
+      },
     );
     return NextResponse.json(
       { departures },

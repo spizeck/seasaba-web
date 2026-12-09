@@ -82,6 +82,15 @@ describe("public catalog and departures", () => {
     );
   });
 
+  it("forwards a short-lived Vercel OIDC identity for protected server-to-server previews", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse({ activities: [ACTIVITY] }));
+    await listBookingActivities({ oidcToken: "trusted-oidc-token" });
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(init.headers).toMatchObject({
+      "x-vercel-trusted-oidc-idp-token": "trusted-oidc-token",
+    });
+  });
+
   it("forwards the trusted end-user rate-limit identity when provided", async () => {
     fetchMock.mockResolvedValueOnce(jsonResponse({ activities: [ACTIVITY] }));
     await listBookingActivities({ clientIp: "203.0.113.10" });

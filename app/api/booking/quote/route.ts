@@ -70,6 +70,7 @@ export async function POST(request: NextRequest) {
   try {
     const quote = await quoteBooking(services, {
       clientIp: trustedClientIp(request.headers),
+      oidcToken: request.headers.get("x-vercel-oidc-token"),
     });
     return NextResponse.json(
       { quote },
