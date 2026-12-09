@@ -1,5 +1,6 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 
 import { NativeBookingFlow } from "@/components/booking/native-booking-flow";
 
@@ -112,8 +113,9 @@ it("preserves the activity deep link, adds a departure, and renders an authorita
   expect(quoteButton).toHaveClass("min-h-11");
   fireEvent.click(quoteButton);
   await screen.findByRole("heading", { name: "Authoritative quote" });
-  expect(screen.getByText("Total")).toBeVisible();
-  expect(screen.getAllByText("$300.00").length).toBeGreaterThan(0);
+  const totalRow = screen.getByText("Total").closest("div");
+  expect(totalRow).not.toBeNull();
+  expect(within(totalRow as HTMLElement).getByText("$300.00")).toBeVisible();
   expect(screen.getByText("Deposit payable today")).toBeVisible();
   expect(screen.getByText("$75.00")).toBeVisible();
   expect(screen.getByText("Balance due Thu, Nov 26")).toBeVisible();
@@ -219,4 +221,59 @@ it("presents full-payment quotes without a contradictory remaining balance", asy
   expect(screen.getByText("Remaining after today's payment")).toBeVisible();
   expect(screen.getByText("$0.00")).toBeVisible();
   expect(screen.getByText(/Full payment is required today/)).toBeVisible();
+});
+
+it("shows date-entry guidance instead of a spinner when the range is incomplete", async () => {
+  vi.mocked(fetch).mockResolvedValue(json({ departures: [departure] }));
+  renderFlow();
+  await screen.findByRole("button", { name: "Add to itinerary" });
+
+  fireEvent.change(screen.getByLabelText("Last date"), { target: { value: "" } });
+  expect(screen.getByText("Choose a valid date range")).toBeVisible();
+  expect(screen.queryByText("Loading live availability...")).not.toBeInTheDocument();
+});
+
+it("shows product requirements on departure cards in the all-activities view", async () => {
+  vi.mocked(fetch).mockResolvedValue(json({ departures: [departure] }));
+  render(
+    <NativeBookingFlow
+      activities={[activity]}
+      initialProductId={null}
+      slugByCode={{ "preview-test-classic-2tank": "classic" }}
+    />,
+  );
+
+  await screen.findByText("6 spaces currently remaining");
+  expect(screen.getByText("Scuba Diver-certified guests require a private guide.")).toBeVisible();
+  expect(screen.getByText("Nitrox is included for certified divers.")).toBeVisible();
+});
+
+it("preserves the requested website slug when several slugs share one platform product", async () => {
+  vi.mocked(fetch).mockResolvedValue(json({ departures: [departure] }));
+  render(
+    <NativeBookingFlow
+      activities={[activity]}
+      initialProductId={PRODUCT_ID}
+      initialSlug="classic"
+      slugByCode={{ "preview-test-classic-2tank": "advanced" }}
+    />,
+  );
+
+  const note = await screen.findByRole("note", { name: "Booking requirements and restrictions" });
+  expect(note).toHaveTextContent("Scuba Diver-certified guests require a private guide.");
+  expect(note).toHaveTextContent("Nitrox is included for certified divers.");
+  expect(note).not.toHaveTextContent("AOW + 20 logged dives");
+});
+
+it("server-renders a meaningful no-JavaScript availability recovery path", () => {
+  const html = renderToString(
+    <NativeBookingFlow
+      activities={[activity]}
+      initialProductId={PRODUCT_ID}
+      slugByCode={{ "preview-test-classic-2tank": "classic" }}
+    />,
+  );
+  expect(html).toContain("Live availability needs JavaScript");
+  expect(html).toContain("/contact?interest=book-diving");
+  expect(html).toContain("availability-loading{display:none}");
 });

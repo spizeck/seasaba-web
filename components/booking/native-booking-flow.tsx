@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 const OPERATIONAL_TIME_ZONE = "America/Kralendijk";
 const DEFAULT_WINDOW_DAYS = 13;
 const MAX_PARTY_SIZE = 12;
+const MAX_QUOTE_SERVICES = 24;
 
 function businessDateToday(): string {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -74,6 +75,8 @@ interface NativeBookingFlowProps {
   activities: BookingPlatformActivity[];
   initialProductId?: string | null;
   initialItemUnmapped?: boolean;
+  /** Website slug requested by the customer when it resolves to this product. */
+  initialSlug?: string | null;
   /** stable product code -> website slug mapping, resolved server-side */
   slugByCode: Record<string, string>;
 }
@@ -90,6 +93,12 @@ function activityDisplayName(
   return (slug && BOOKABLE_PRODUCTS[slug]?.name) || activity.name;
 }
 
+function websiteProductForSlug(slug: string | undefined): BookableProduct | undefined {
+  return (slug
+    ? BOOKABLE_PRODUCTS[slug as keyof typeof BOOKABLE_PRODUCTS]
+    : undefined) as BookableProduct | undefined;
+}
+
 function statusLabel(departure: BookingPlatformDeparture): string {
   if (departure.status === "AVAILABLE") return "Available";
   if (departure.status === "SOLD_OUT") return "Sold out";
@@ -100,6 +109,7 @@ export function NativeBookingFlow({
   activities,
   initialProductId = null,
   initialItemUnmapped = false,
+  initialSlug = null,
   slugByCode,
 }: NativeBookingFlowProps) {
   const today = businessDateToday();
@@ -118,11 +128,17 @@ export function NativeBookingFlow({
   const quoteVersionRef = useRef(0);
   const activeQuoteRequestVersionRef = useRef<number | null>(null);
 
+  const activityByProductId = useMemo(
+    () => new Map(activities.map((activity) => [activity.productId, activity])),
+    [activities],
+  );
   const selectedActivity = activities.find((activity) => activity.productId === selectedProductId);
-  const selectedSlug = selectedActivity ? slugByCode[selectedActivity.code] : undefined;
-  const selectedWebsiteProduct = (selectedSlug
-    ? BOOKABLE_PRODUCTS[selectedSlug as keyof typeof BOOKABLE_PRODUCTS]
-    : undefined) as BookableProduct | undefined;
+  const selectedSlug = selectedActivity
+    ? selectedActivity.productId === initialProductId && initialSlug
+      ? initialSlug
+      : slugByCode[selectedActivity.code]
+    : undefined;
+  const selectedWebsiteProduct = websiteProductForSlug(selectedSlug);
 
   function beginDeparturesRefresh() {
     setDeparturesLoading(true);
@@ -183,7 +199,7 @@ export function NativeBookingFlow({
   function addDeparture(departure: BookingPlatformDeparture) {
     setItinerary((current) => {
       if (
-        current.length >= 24 ||
+        current.length >= MAX_QUOTE_SERVICES ||
         current.some((item) => item.activityInstanceId === departure.activityInstanceId)
       ) {
         return current;
@@ -258,6 +274,8 @@ export function NativeBookingFlow({
     ? Math.max(0, quote.totalMinorUnits - quote.amountDueTodayMinorUnits)
     : 0;
   const quoteRequiresFullPayment = quoteRemainingAfterTodayMinorUnits === 0;
+  const itineraryFull = itinerary.length >= MAX_QUOTE_SERVICES;
+  const dateRangeValid = Boolean(fromDate && toDate && toDate >= fromDate);
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
@@ -388,8 +406,29 @@ export function NativeBookingFlow({
         ) : null}
 
         <div className="mt-6">
-          {departuresLoading ? (
-            <StatePanel role="status" title="Loading live availability..." leading={<BubbleLoader size="sm" />} className="p-6" />
+          {!dateRangeValid ? (
+            <StatePanel
+              title="Choose a valid date range"
+              description="Enter a first and last date to check live availability. The last date must be the same as or after the first date."
+            />
+          ) : departuresLoading ? (
+            <>
+              <noscript>
+                <style>{".availability-loading{display:none}"}</style>
+                <div className="rounded-lg border border-border/40 bg-card p-6 text-center">
+                  <h3 className="text-base font-semibold text-foreground">Live availability needs JavaScript</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Enable JavaScript to check real-time departures, or contact Sea Saba and we will confirm availability for you.
+                  </p>
+                  <a className="mt-4 inline-flex h-10 items-center justify-center rounded-md border border-border bg-background px-5 text-sm font-semibold text-foreground no-underline" href="/contact?interest=book-diving">
+                    Contact us instead
+                  </a>
+                </div>
+              </noscript>
+              <div className="availability-loading">
+                <StatePanel role="status" title="Loading live availability..." leading={<BubbleLoader size="sm" />} className="p-6" />
+              </div>
+            </>
           ) : departuresError ? (
             <StatePanel
               role="alert"
@@ -421,6 +460,25 @@ export function NativeBookingFlow({
                     {dayDepartures.map((departure) => {
                       const inItinerary = itinerary.some((item) => item.activityInstanceId === departure.activityInstanceId);
                       const bookable = departure.status === "AVAILABLE";
+                      const departureActivity = activityByProductId.get(departure.productId);
+                      const departureWebsiteProduct = websiteProductForSlug(
+                        departureActivity ? slugByCode[departureActivity.code] : undefined,
+                      );
+                      const departureNotes = !selectedActivity && departureWebsiteProduct
+                        ? [
+                            departureWebsiteProduct.requirement
+                              ? `Requirement: ${departureWebsiteProduct.requirement}`
+                              : null,
+                            ...(departureWebsiteProduct.bookingNotes ?? []),
+                            departureWebsiteProduct.nitrox === "included"
+                              ? "Nitrox is included for certified divers."
+                              : null,
+                            departureWebsiteProduct.nitrox === "required-first-dive"
+                              ? "Nitrox certification is required for the first dive."
+                              : null,
+                            departureWebsiteProduct.capacity ?? null,
+                          ].filter((note): note is string => Boolean(note))
+                        : [];
                       return (
                         <article key={departure.activityInstanceId} className="flex flex-col gap-3 rounded-md border border-border/30 bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
                           <div>
@@ -444,12 +502,17 @@ export function NativeBookingFlow({
                                 : `${Math.max(0, departure.spacesRemaining)} space${departure.spacesRemaining === 1 ? "" : "s"} currently remaining`}
                               {departure.minimumState === "PENDING" ? " · operates subject to minimum participants" : ""}
                             </p>
+                            {departureNotes.length > 0 && (
+                              <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+                                {departureNotes.map((note) => <li key={note}>{note}</li>)}
+                              </ul>
+                            )}
                           </div>
                           <Button
                             type="button"
                             size="sm"
                             variant={inItinerary ? "secondary" : "default"}
-                            disabled={!bookable || inItinerary}
+                            disabled={!bookable || inItinerary || itineraryFull}
                             onClick={() => addDeparture(departure)}
                             className="min-h-11 w-full sm:w-auto"
                           >
@@ -475,6 +538,9 @@ export function NativeBookingFlow({
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {partySize} participant{partySize === 1 ? "" : "s"} on each selected departure
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Up to {MAX_QUOTE_SERVICES} departures can be priced together.
             </p>
           </div>
         </div>

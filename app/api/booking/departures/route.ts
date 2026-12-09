@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { trustedClientIp } from "@/lib/client-rate-key";
+import { firstPartyBrowserRequestAllowed } from "@/lib/booking-platform/browser-boundary";
 import {
   BookingPlatformError,
   listBookingDepartures,
@@ -26,6 +27,9 @@ function jsonError(status: number, error: string) {
 }
 
 export async function GET(request: NextRequest) {
+  if (!firstPartyBrowserRequestAllowed(request)) {
+    return jsonError(403, "invalid_origin");
+  }
   const params = request.nextUrl.searchParams;
   const productId = params.get("productId") ?? undefined;
   const from = params.get("from") ?? "";

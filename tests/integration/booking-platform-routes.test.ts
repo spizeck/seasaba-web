@@ -61,6 +61,8 @@ describe("GET /api/booking/departures", () => {
     const [url, init] = vi.mocked(fetch).mock.calls[0] as [string, RequestInit];
     expect(url).toContain(`${BASE}/api/public/departures?`);
     expect(url).toContain(`productId=${PRODUCT_ID}`);
+    expect(url).toContain("from=2026-12-09");
+    expect(url).toContain("to=2026-12-10");
     expect(init.cache).toBe("no-store");
   });
 
@@ -85,6 +87,17 @@ describe("GET /api/booking/departures", () => {
     );
     expect(response.status).toBe(503);
     await expect(response.json()).resolves.toEqual({ error: "booking_unavailable" });
+  });
+
+  it("rejects explicit cross-site browser metadata before proxying", async () => {
+    const response = await departuresGET(
+      new NextRequest(
+        "https://seasaba.test/api/booking/departures?from=2026-12-09&to=2026-12-10&partySize=2",
+        { headers: { "sec-fetch-site": "cross-site" } },
+      ),
+    );
+    expect(response.status).toBe(403);
+    expect(fetch).not.toHaveBeenCalled();
   });
 });
 
@@ -132,6 +145,42 @@ describe("POST /api/booking/quote", () => {
     expect(response.status).toBe(200);
     const [, init] = vi.mocked(fetch).mock.calls[0] as [string, RequestInit];
     expect(JSON.parse(String(init.body))).toEqual({ services: [validService] });
+  });
+
+  it("rejects an oversized streamed body even without a truthful content length", async () => {
+    const payload = JSON.stringify({
+      services: [validService],
+      padding: "x".repeat(9000),
+    });
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode(payload));
+        controller.close();
+      },
+    });
+    const request = new Request("https://seasaba.test/api/booking/quote", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: stream,
+      duplex: "half",
+    } as RequestInit & { duplex: "half" });
+    const response = await quotePOST(request as NextRequest);
+    expect(response.status).toBe(413);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("rejects explicit cross-site browser metadata before parsing or proxying", async () => {
+    const request = new NextRequest("https://seasaba.test/api/booking/quote", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        origin: "https://attacker.example",
+      },
+      body: JSON.stringify({ services: [validService] }),
+    });
+    const response = await quotePOST(request);
+    expect(response.status).toBe(403);
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it("normalizes platform failures without leaking internals", async () => {

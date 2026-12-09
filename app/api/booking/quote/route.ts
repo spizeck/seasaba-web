@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { trustedClientIp } from "@/lib/client-rate-key";
+import { firstPartyBrowserRequestAllowed } from "@/lib/booking-platform/browser-boundary";
+import { readBoundedJson } from "@/lib/read-bounded-json";
 import {
   BookingPlatformError,
   quoteBooking,
@@ -13,6 +15,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-
 const KEY_RE = /^[a-zA-Z0-9_-]{1,40}$/;
 const MAX_SERVICES = 24;
 const MAX_PARTY_SIZE = 64;
+const MAX_QUOTE_BODY_BYTES = 8192;
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -58,16 +61,14 @@ function parseServices(value: unknown): BookingQuoteServiceInput[] | null {
 }
 
 export async function POST(request: NextRequest) {
-  const contentLength = Number(request.headers.get("content-length") ?? "0");
-  if (Number.isFinite(contentLength) && contentLength > 8192) {
-    return jsonError(413, "invalid_request");
+  if (!firstPartyBrowserRequestAllowed(request)) {
+    return jsonError(403, "invalid_origin");
   }
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return jsonError(400, "invalid_request");
+  const bounded = await readBoundedJson(request, MAX_QUOTE_BODY_BYTES);
+  if (!bounded.ok) {
+    return jsonError(bounded.reason === "too_large" ? 413 : 400, "invalid_request");
   }
+  const body: unknown = bounded.body;
   if (!isObject(body)) return jsonError(400, "invalid_request");
   const services = parseServices(body.services);
   if (!services) return jsonError(400, "invalid_request");

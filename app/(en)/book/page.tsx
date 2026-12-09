@@ -95,6 +95,7 @@ export default async function BookPage({ searchParams }: BookPageProps) {
           activities={activities}
           initialProductId={requestedActivity?.productId ?? null}
           initialItemUnmapped={Boolean(item && !requestedActivity)}
+          initialSlug={requestedActivity && item ? item : null}
           slugByCode={slugByCode}
         />
       );

@@ -190,6 +190,7 @@ export const DIVE_PRODUCTS = {
     diveSlots: [3],
     // Eligibility is deliberately NOT a `requirement` — same
     // owner-confirmed private-guide rule as classic (see docs/OPERATIONS.md).
+    bookingNotes: ["Scuba Diver-certified guests require a private guide."],
   },
   snorkel: {
     slug: "snorkel",

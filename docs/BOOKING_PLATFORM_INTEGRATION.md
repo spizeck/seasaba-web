@@ -139,7 +139,10 @@ For abuse protection, first-party server code forwards Vercel's trusted
 `x-real-ip` value upstream as `x-forwarded-for` when it is available. This
 lets the platform apply its existing fixed-window public-endpoint limits to
 the end customer rather than to the website server as one shared identity.
-The browser still never sees or handles any credential.
+The first-party routes also reject explicit cross-site browser metadata,
+bound availability windows and party sizes, and enforce quote request byte
+caps on the actual streamed body before parsing. The browser still never
+sees or handles any credential.
 
 ## Transactional work deliberately deferred
 
@@ -150,21 +153,61 @@ website in this stage because the parallel allocation/composite-product work
 must be available and validated before customer inventory is committed from
 seasaba.com.
 
-Remaining launch work:
+Concise transactional implementation plan for the separately authorized phase:
 
-1. Confirm the allocation worker's final public quote/submit behavior and
-   merge state.
-2. Commission contact-detail collection and participant identity semantics
-   against the platform's submit schema.
-3. Proxy `POST /api/public/booking/submit` with idempotency-key persistence
-   and uncertain-response recovery equivalent to the platform's own `/book`
-   flow.
-4. Redirect only to platform-issued payment URLs; never treat a Stripe
-   browser return as proof of payment.
-5. Exercise sandbox payment success, failure/cancellation, expiration,
-   duplicate submission, replayed webhooks, and participant/waiver links.
-6. Obtain explicit owner approval before enabling reservation writes or real
-   payments against live inventory.
+1. Gate the initial sellable scope to independently sellable products whose
+   allocation semantics are settled. Keep composite/third-tank products and
+   any exclusive-use vessel-sharing cases out of public checkout until issue
+   #342/allocation work is merged and validated.
+2. Extend the native itinerary UI with organizer contact details and any
+   participant names/gear choices required by the platform submit schema.
+   Website validation is only transport validation; eligibility, price,
+   inventory, and acceptance remain platform decisions.
+3. Add a first-party `/api/booking/submit` proxy with the same strict input,
+   byte-limit, and cross-site metadata protections as the quote proxy. It
+   must echo the authoritative quote fingerprint and carry a durable
+   idempotency key and recovery token; it must never accept amount, currency,
+   inventory, or payment facts from the browser.
+4. Reuse the platform's existing public submit service. That service
+   re-prices/revalidates the fingerprinted itinerary, creates or reuses
+   contacts, applies the canonical proposal in one transaction, protects
+   inventory with the owner-approved checkout hold, performs idempotent
+   replay convergence, and returns the customer-safe booking/payment
+   invitation facts.
+5. Redirect the customer only to the platform-issued payment invitation URL.
+   The platform payment invitation owns Stripe Checkout creation/reuse and
+   exact commercial pinning. seasaba-web must not create Stripe objects or
+   store Stripe secrets. A browser return from Stripe remains UX only, never
+   evidence of payment.
+6. Let the platform's signed Stripe webhook/reconciliation path re-fetch
+   provider state, settle money exactly once, confirm the held booking through
+   the canonical confirmation path, and trigger notification automation.
+   Late, duplicate, out-of-order, or contradictory payment evidence remains a
+   platform concern.
+7. Use the platform's existing access-link, participant-completion, medical,
+   guardian, waiver, and document flows for post-payment guest completion.
+   Before launch, verify the active notification rules/templates actually
+   deliver the correct organizer and participant `COMPLETE_DETAILS` links in
+   each environment; coordinate unresolved waiver behavior with the waiver
+   worker rather than recreating it in the website.
+8. Verify staff operational truth in the platform: bookings, participant
+   rosters, payment state, waivers/details status, and vessel/manifest views
+   must come from the canonical reservation lines created by submit. No
+   website-side manifest or operational copy is needed.
+9. Validate the complete sandbox lifecycle before any production write:
+   payment success, cancellation, expired hold, duplicate browser submit,
+   retry after uncertain response, replayed/out-of-order webhooks, amount or
+   currency mismatch quarantine, participant/waiver link completion, and
+   staff-manifest rendering.
+10. Obtain explicit owner approval for transactional activation, live
+    inventory writes, real payment collection, production environment
+    configuration, and the Checkfront cutover.
+
+No new reservation engine, payment processor, webhook, database, or staff
+manifest system is needed. The main missing work is careful contract wiring,
+customer UX for contact/participant collection and recovery, environment
+notification/access-link verification, allocation readiness for composite or
+exclusive-use products, and sandbox lifecycle evidence.
 
 ## Preview commissioning
 

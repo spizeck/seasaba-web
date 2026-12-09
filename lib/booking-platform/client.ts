@@ -158,6 +158,45 @@ function booleanField(value: unknown, what: string): boolean {
   return value;
 }
 
+function dateField(value: unknown, what: string): string {
+  const text = stringField(value, what);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) malformed(what);
+  const date = new Date(`${text}T00:00:00.000Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== text) {
+    malformed(what);
+  }
+  return text;
+}
+
+function dateTimeField(value: unknown, what: string): string {
+  const text = stringField(value, what);
+  if (!/^\d{4}-\d{2}-\d{2}T/.test(text) || Number.isNaN(Date.parse(text))) {
+    malformed(what);
+  }
+  return text;
+}
+
+function timeZoneField(value: unknown, what: string): string {
+  const text = stringField(value, what);
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: text });
+  } catch {
+    malformed(what);
+  }
+  return text;
+}
+
+function currencyField(value: unknown, what: string): string | null {
+  if (value === null) return null;
+  const text = stringField(value, what);
+  try {
+    new Intl.NumberFormat("en-US", { style: "currency", currency: text }).format(1);
+  } catch {
+    malformed(what);
+  }
+  return text;
+}
+
 async function platformFetch(
   path: string,
   init?: RequestInit,
@@ -231,10 +270,10 @@ function toDeparture(value: unknown): BookingPlatformDeparture {
     activityInstanceId: stringField(value.activityInstanceId, "departure activityInstanceId"),
     productId: stringField(value.productId, "departure productId"),
     productName: stringField(value.productName, "departure productName"),
-    operationalDate: stringField(value.operationalDate, "departure operationalDate"),
-    startAt: stringField(value.startAt, "departure startAt"),
-    endAt: stringField(value.endAt, "departure endAt"),
-    timeZone: stringField(value.timeZone, "departure timeZone"),
+    operationalDate: dateField(value.operationalDate, "departure operationalDate"),
+    startAt: dateTimeField(value.startAt, "departure startAt"),
+    endAt: dateTimeField(value.endAt, "departure endAt"),
+    timeZone: timeZoneField(value.timeZone, "departure timeZone"),
     status: status as BookingPlatformDeparture["status"],
     spacesRemaining: nullableNumberField(value.spacesRemaining, "departure spacesRemaining"),
     minimumState: minimumState as BookingPlatformDeparture["minimumState"],
@@ -247,7 +286,7 @@ function toQuote(value: unknown): BookingPlatformQuote {
   if (!Array.isArray(value.warnings)) malformed("quote warnings");
   return {
     bookable: booleanField(value.bookable, "quote bookable"),
-    currency: nullableStringField(value.currency, "quote currency"),
+    currency: currencyField(value.currency, "quote currency"),
     services: value.services.map((serviceValue): BookingPlatformQuoteService => {
       if (!isObject(serviceValue)) malformed("quote service");
       if (!Array.isArray(serviceValue.lines)) malformed("quote service lines");
@@ -262,10 +301,10 @@ function toQuote(value: unknown): BookingPlatformQuote {
         serviceIndex: numberField(serviceValue.serviceIndex, "quote serviceIndex"),
         activityInstanceId: stringField(serviceValue.activityInstanceId, "quote activityInstanceId"),
         productName: stringField(serviceValue.productName, "quote productName"),
-        operationalDate: stringField(serviceValue.operationalDate, "quote operationalDate"),
-        startAt: stringField(serviceValue.startAt, "quote startAt"),
-        endAt: stringField(serviceValue.endAt, "quote endAt"),
-        timeZone: stringField(serviceValue.timeZone, "quote timeZone"),
+        operationalDate: dateField(serviceValue.operationalDate, "quote operationalDate"),
+        startAt: dateTimeField(serviceValue.startAt, "quote startAt"),
+        endAt: dateTimeField(serviceValue.endAt, "quote endAt"),
+        timeZone: timeZoneField(serviceValue.timeZone, "quote timeZone"),
         bookable: booleanField(serviceValue.bookable, "quote bookable"),
         unavailableReason: unavailableReason as BookingPlatformQuoteService["unavailableReason"],
         lines: serviceValue.lines.map((lineValue) => {
@@ -288,10 +327,10 @@ function toQuote(value: unknown): BookingPlatformQuote {
     depositDueMinorUnits: numberField(value.depositDueMinorUnits, "quote deposit"),
     balanceDueMinorUnits: numberField(value.balanceDueMinorUnits, "quote balance"),
     amountDueTodayMinorUnits: numberField(value.amountDueTodayMinorUnits, "quote amount due"),
-    balanceDueDate: stringField(value.balanceDueDate, "quote balanceDueDate"),
+    balanceDueDate: dateField(value.balanceDueDate, "quote balanceDueDate"),
     warnings: value.warnings.map((warning) => stringField(warning, "quote warning")),
     fingerprint: stringField(value.fingerprint, "quote fingerprint"),
-    pricedAt: stringField(value.pricedAt, "quote pricedAt"),
+    pricedAt: dateTimeField(value.pricedAt, "quote pricedAt"),
   };
 }
 

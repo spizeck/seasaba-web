@@ -117,6 +117,8 @@ describe("public catalog and departures", () => {
     const url = new URL(String(fetchMock.mock.calls[0][0]));
     expect(url.pathname).toBe("/api/public/departures");
     expect(url.searchParams.get("productId")).toBe(ACTIVITY.productId);
+    expect(url.searchParams.get("from")).toBe("2026-12-09");
+    expect(url.searchParams.get("to")).toBe("2026-12-15");
     expect(url.searchParams.get("partySize")).toBe("2");
   });
 });
@@ -187,5 +189,28 @@ describe("quote proxy client", () => {
 
     fetchMock.mockResolvedValueOnce(jsonResponse({ quote: { ...quote, currency: 7 } }));
     await expect(quoteBooking([])).rejects.toThrow("malformed quote currency");
+
+    for (const [field, value, message] of [
+      ["currency", "not-a-currency", "malformed quote currency"],
+      ["balanceDueDate", "not-a-date", "malformed quote balanceDueDate"],
+      ["pricedAt", "not-a-date", "malformed quote pricedAt"],
+    ] as const) {
+      fetchMock.mockResolvedValueOnce(jsonResponse({ quote: { ...quote, [field]: value } }));
+      await expect(quoteBooking([])).rejects.toThrow(message);
+    }
+
+    const badServiceDate = {
+      ...quote,
+      services: [{ ...quote.services[0], operationalDate: "not-a-date" }],
+    };
+    fetchMock.mockResolvedValueOnce(jsonResponse({ quote: badServiceDate }));
+    await expect(quoteBooking([])).rejects.toThrow("malformed quote operationalDate");
+
+    const badTimeZone = {
+      ...quote,
+      services: [{ ...quote.services[0], timeZone: "Not/AZone" }],
+    };
+    fetchMock.mockResolvedValueOnce(jsonResponse({ quote: badTimeZone }));
+    await expect(quoteBooking([])).rejects.toThrow("malformed quote timeZone");
   });
 });
