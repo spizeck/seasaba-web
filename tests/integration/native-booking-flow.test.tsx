@@ -108,7 +108,7 @@ it("preserves the activity deep link, adds a departure, and renders an authorita
   expect(screen.getByText("Your itinerary")).toBeVisible();
 
   fireEvent.click(screen.getByRole("button", { name: "Check price and availability" }));
-  await screen.findByText("Authoritative quote");
+  await screen.findByRole("heading", { name: "Authoritative quote" });
   expect(screen.getByText("Total")).toBeVisible();
   expect(screen.getAllByText("$300.00").length).toBeGreaterThan(0);
   expect(screen.getByText("Deposit payable today")).toBeVisible();
@@ -129,6 +129,54 @@ it("preserves the activity deep link, adds a departure, and renders an authorita
       },
     ],
   });
+});
+
+it("discards a stale quote and re-enables quoting after the itinerary changes", async () => {
+  const secondDeparture = {
+    ...departure,
+    activityInstanceId: "069d2ca8-a302-4fc4-8cb9-a72a2fdad0f6",
+    operationalDate: "2026-12-11",
+    startAt: "2026-12-11T14:30:00.000Z",
+    endAt: "2026-12-11T18:00:00.000Z",
+  };
+  let resolveFirstQuote: ((response: Response) => void) | undefined;
+  let quoteAttempts = 0;
+  vi.mocked(fetch).mockImplementation((input) => {
+    const url = String(input);
+    if (url.startsWith("/api/booking/departures")) {
+      return Promise.resolve(json({ departures: [departure, secondDeparture] }));
+    }
+    if (url === "/api/booking/quote") {
+      quoteAttempts += 1;
+      if (quoteAttempts === 1) {
+        return new Promise<Response>((resolve) => {
+          resolveFirstQuote = resolve;
+        });
+      }
+      return Promise.resolve(json({ quote: quote() }));
+    }
+    return Promise.reject(new Error(`unexpected fetch ${url}`));
+  });
+
+  renderFlow();
+  const addButtons = await screen.findAllByRole("button", { name: "Add to itinerary" });
+  fireEvent.click(addButtons[0]);
+  fireEvent.click(screen.getAllByRole("button", { name: "Add to itinerary" })[0]);
+  fireEvent.click(screen.getByRole("button", { name: "Check price and availability" }));
+  expect(screen.getByRole("button", { name: "Checking authoritative price..." })).toBeDisabled();
+
+  fireEvent.click(screen.getAllByRole("button", { name: "Remove" })[0]);
+  expect(screen.getByRole("button", { name: "Check price and availability" })).toBeEnabled();
+  resolveFirstQuote?.(json({ quote: quote() }));
+
+  await waitFor(() =>
+    expect(screen.queryByRole("heading", { name: "Authoritative quote" })).not.toBeInTheDocument(),
+  );
+  expect(screen.queryByRole("heading", { name: "Authoritative quote" })).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: "Check price and availability" }));
+  expect(await screen.findByRole("heading", { name: "Authoritative quote" })).toBeVisible();
+  expect(quoteAttempts).toBe(2);
 });
 
 it("shows unavailable inventory without allowing it into the itinerary", async () => {
@@ -163,7 +211,7 @@ it("presents full-payment quotes without a contradictory remaining balance", asy
   renderFlow();
   fireEvent.click(await screen.findByRole("button", { name: "Add to itinerary" }));
   fireEvent.click(screen.getByRole("button", { name: "Check price and availability" }));
-  await screen.findByText("Authoritative quote");
+  await screen.findByRole("heading", { name: "Authoritative quote" });
   expect(screen.getByText("Payment due today")).toBeVisible();
   expect(screen.getByText("Remaining after today's payment")).toBeVisible();
   expect(screen.getByText("$0.00")).toBeVisible();

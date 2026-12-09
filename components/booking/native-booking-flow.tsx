@@ -116,6 +116,7 @@ export function NativeBookingFlow({
   const [quoteError, setQuoteError] = useState<string | null>(null);
   const [refreshCounter, setRefreshCounter] = useState(0);
   const quoteVersionRef = useRef(0);
+  const activeQuoteRequestVersionRef = useRef<number | null>(null);
 
   const selectedActivity = activities.find((activity) => activity.productId === selectedProductId);
   const selectedSlug = selectedActivity ? slugByCode[selectedActivity.code] : undefined;
@@ -173,6 +174,8 @@ export function NativeBookingFlow({
 
   function invalidateQuote() {
     quoteVersionRef.current += 1;
+    activeQuoteRequestVersionRef.current = null;
+    setQuoteLoading(false);
     setQuote(null);
     setQuoteError(null);
   }
@@ -204,6 +207,7 @@ export function NativeBookingFlow({
     setQuote(null);
     const analyticsItem = selectedSlug ?? "general";
     const quoteVersion = ++quoteVersionRef.current;
+    activeQuoteRequestVersionRef.current = quoteVersion;
     trackEvent("booking_quote_request", {
       booking_item: analyticsItem,
       service_count: itinerary.length,
@@ -243,7 +247,10 @@ export function NativeBookingFlow({
           : "We could not price this itinerary right now. Please adjust your selections or try again.",
       );
     } finally {
-      if (quoteVersion === quoteVersionRef.current) setQuoteLoading(false);
+      if (activeQuoteRequestVersionRef.current === quoteVersion) {
+        activeQuoteRequestVersionRef.current = null;
+        setQuoteLoading(false);
+      }
     }
   }
 
