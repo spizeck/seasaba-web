@@ -247,6 +247,11 @@ export function NativeBookingFlow({
     }
   }
 
+  const quoteRemainingAfterTodayMinorUnits = quote
+    ? Math.max(0, quote.totalMinorUnits - quote.amountDueTodayMinorUnits)
+    : 0;
+  const quoteRequiresFullPayment = quoteRemainingAfterTodayMinorUnits === 0;
+
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
       <section aria-labelledby="booking-options-heading" className="rounded-lg border border-border/40 bg-card p-4 sm:p-6">
@@ -548,15 +553,24 @@ export function NativeBookingFlow({
                 <dd className="font-semibold text-foreground">{formatMoney(quote.totalMinorUnits, quote.currency)}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-muted-foreground">Due today</dt>
+                <dt className="text-muted-foreground">
+                  {quoteRequiresFullPayment ? "Payment due today" : "Deposit payable today"}
+                </dt>
                 <dd className="font-medium text-foreground">{formatMoney(quote.amountDueTodayMinorUnits, quote.currency)}</dd>
               </div>
-              {quote.balanceDueMinorUnits > 0 && (
-                <div className="flex justify-between gap-3">
-                  <dt className="text-muted-foreground">Balance due {formatDate(quote.balanceDueDate)}</dt>
-                  <dd className="font-medium text-foreground">{formatMoney(quote.balanceDueMinorUnits, quote.currency)}</dd>
-                </div>
-              )}
+              <div className="flex justify-between gap-3">
+                <dt className="text-muted-foreground">
+                  {quoteRequiresFullPayment
+                    ? "Remaining after today's payment"
+                    : `Balance due ${formatDate(quote.balanceDueDate)}`}
+                </dt>
+                <dd className="font-medium text-foreground">{formatMoney(quoteRemainingAfterTodayMinorUnits, quote.currency)}</dd>
+              </div>
+              <p className="pt-1 text-xs leading-relaxed text-muted-foreground">
+                {quoteRequiresFullPayment
+                  ? "Full payment is required today; there is no remaining balance."
+                  : "The deposit is payable today and the remaining balance is due by the date shown."}
+              </p>
             </dl>
             {quote.warnings.length > 0 && (
               <ul className="mt-3 space-y-1 text-xs text-muted-foreground" role="status">

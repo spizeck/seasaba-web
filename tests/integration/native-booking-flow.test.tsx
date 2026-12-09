@@ -82,7 +82,6 @@ function renderFlow() {
     <NativeBookingFlow
       activities={[activity]}
       initialProductId={PRODUCT_ID}
-      initialItem="classic"
       slugByCode={{ "preview-test-classic-2tank": "classic" }}
     />,
   );
@@ -112,8 +111,11 @@ it("preserves the activity deep link, adds a departure, and renders an authorita
   await screen.findByText("Authoritative quote");
   expect(screen.getByText("Total")).toBeVisible();
   expect(screen.getAllByText("$300.00").length).toBeGreaterThan(0);
-  expect(screen.getByText("Due today")).toBeVisible();
+  expect(screen.getByText("Deposit payable today")).toBeVisible();
   expect(screen.getByText("$75.00")).toBeVisible();
+  expect(screen.getByText("Balance due Thu, Nov 26")).toBeVisible();
+  expect(screen.getByText("$225.00")).toBeVisible();
+  expect(screen.getByText(/deposit is payable today/)).toBeVisible();
 
   const quoteCall = vi.mocked(fetch).mock.calls.find(([url]) => url === "/api/booking/quote");
   expect(quoteCall).toBeTruthy();
@@ -148,4 +150,22 @@ it("shows a recoverable customer-facing error when availability fails", async ()
     "href",
     "/contact?interest=book-diving",
   );
+});
+
+it("presents full-payment quotes without a contradictory remaining balance", async () => {
+  const fullQuote = { ...quote(), amountDueTodayMinorUnits: 30000, balanceDueMinorUnits: 22500 };
+  vi.mocked(fetch).mockImplementation(async (input) => {
+    const url = String(input);
+    if (url.startsWith("/api/booking/departures")) return json({ departures: [departure] });
+    if (url === "/api/booking/quote") return json({ quote: fullQuote });
+    throw new Error(`unexpected fetch ${url}`);
+  });
+  renderFlow();
+  fireEvent.click(await screen.findByRole("button", { name: "Add to itinerary" }));
+  fireEvent.click(screen.getByRole("button", { name: "Check price and availability" }));
+  await screen.findByText("Authoritative quote");
+  expect(screen.getByText("Payment due today")).toBeVisible();
+  expect(screen.getByText("Remaining after today's payment")).toBeVisible();
+  expect(screen.getByText("$0.00")).toBeVisible();
+  expect(screen.getByText(/Full payment is required today/)).toBeVisible();
 });
