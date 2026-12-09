@@ -451,7 +451,7 @@ export function NativeBookingFlow({
                             variant={inItinerary ? "secondary" : "default"}
                             disabled={!bookable || inItinerary}
                             onClick={() => addDeparture(departure)}
-                            className="w-full sm:w-auto"
+                            className="min-h-11 w-full sm:w-auto"
                           >
                             {inItinerary ? "Added" : bookable ? "Add to itinerary" : statusLabel(departure)}
                           </Button>
@@ -509,7 +509,7 @@ export function NativeBookingFlow({
 
         <Button
           type="button"
-          className="mt-5 w-full"
+          className="mt-5 min-h-11 w-full"
           size="lg"
           disabled={itinerary.length === 0 || quoteLoading}
           onClick={requestQuote}

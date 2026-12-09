@@ -103,11 +103,14 @@ it("preserves the activity deep link, adds a departure, and renders an authorita
   );
 
   const add = await screen.findByRole("button", { name: "Add to itinerary" });
+  expect(add).toHaveClass("min-h-11");
   expect(screen.getByText("6 spaces currently remaining")).toBeVisible();
   fireEvent.click(add);
   expect(screen.getByText("Your itinerary")).toBeVisible();
 
-  fireEvent.click(screen.getByRole("button", { name: "Check price and availability" }));
+  const quoteButton = screen.getByRole("button", { name: "Check price and availability" });
+  expect(quoteButton).toHaveClass("min-h-11");
+  fireEvent.click(quoteButton);
   await screen.findByRole("heading", { name: "Authoritative quote" });
   expect(screen.getByText("Total")).toBeVisible();
   expect(screen.getAllByText("$300.00").length).toBeGreaterThan(0);
