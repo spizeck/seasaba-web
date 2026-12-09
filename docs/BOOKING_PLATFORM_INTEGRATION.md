@@ -42,7 +42,9 @@ Example disposable-preview mapping:
   "classic": "preview-test-classic-2tank",
   "advanced": "preview-test-advanced-2tank",
   "afternoon": "preview-test-afternoon-1tank",
-  "snorkel": "preview-test-afternoon-snorkel"
+  "snorkel": "preview-test-snorkel-trip",
+  "sunset-cruise": "preview-test-shared-sunset",
+  "private-sunset-cruise": "preview-test-private-sunset"
 }
 ```
 
@@ -61,6 +63,35 @@ The integration uses the platform's existing anonymous public surface:
 Availability responses are never a guarantee. The quote is also informational;
 the platform must re-evaluate inventory and pricing inside its locked hold
 path before any future reservation is created.
+
+## Published marketing rates and SEO
+
+The current public catalog deliberately does **not** expose rate amounts. It
+uses the presence of a published PUBLIC or generic baseline rate only as a
+sellability gate, then returns stable product identity and display metadata.
+There is no existing public endpoint that resolves published marketing prices
+independently of a transactional quote.
+
+Do not scrape quotes to render activity-page pricing: quotes are date- and
+party-specific, uncached, rate-limited, and can include multi-day sequence or
+payment timing context that is meaningless as a static marketing price. A
+correct published-price contract must remain platform-owned because only the
+platform can resolve effective-dated published revisions, PUBLIC/generic
+channel precedence, rate-code ambiguity, exclusive-use products, participant
+minima, and multi-day tier labels.
+
+Recommended later contract: add a narrow additive catalog field or endpoint
+that returns customer-safe display pricing such as integer minor units,
+currency, rate code, effective window, pricing unit, and a platform-authored
+label/context (for example one-day versus multi-day tier). The website should
+then server-render a representative starting price with short-lived caching
+and a marketing-content fallback when the platform is unavailable. Checkout,
+customer details, confirmations, and arbitrary date-specific booking URLs
+must remain non-indexed; canonical activity content remains on the existing
+marketing pages.
+
+That contract is not implemented in this quote-only stage because inventing a
+"starting at" amount in seasaba-web would duplicate pricing policy.
 
 ## Quote input/output boundary
 
@@ -141,7 +172,7 @@ Set both variables only on protected preview deployments (or locally):
 
 ```bash
 BOOKING_PLATFORM_API_BASE_URL=https://<protected-platform-preview>
-BOOKING_PLATFORM_PRODUCT_MAP='{"classic":"preview-test-classic-2tank","advanced":"preview-test-advanced-2tank","afternoon":"preview-test-afternoon-1tank","snorkel":"preview-test-afternoon-snorkel"}'
+BOOKING_PLATFORM_PRODUCT_MAP='{"classic":"preview-test-classic-2tank","advanced":"preview-test-advanced-2tank","afternoon":"preview-test-afternoon-1tank","snorkel":"preview-test-snorkel-trip","sunset-cruise":"preview-test-shared-sunset","private-sunset-cruise":"preview-test-private-sunset"}'
 ```
 
 Do not set them in production. Production keeps Checkfront until a deliberate,
