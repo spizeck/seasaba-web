@@ -1,0 +1,136 @@
+# Booking platform integration
+
+Status: **protected-preview integration, quote-only website boundary**. The
+existing Checkfront journey remains the production default until an explicit
+cutover is authorized.
+
+## Architecture
+
+seasaba.com remains the marketing and customer-experience surface. The Sea
+Saba booking platform remains the authoritative reservation engine. The
+website does not duplicate inventory, vessel capacity, schedules, eligibility,
+pricing tiers, multi-day discounts, fees, payment policy, or reservation
+rules.
+
+```
+browser -> seasaba-web page / first-party /api/booking/*
+       -> server-only lib/booking-platform/client.ts
+       -> booking platform /api/public/*
+```
+
+The browser never calls the booking platform origin directly. The only
+integration configuration is server-side:
+
+- `BOOKING_PLATFORM_API_BASE_URL` — platform deployment origin. HTTPS only,
+  except loopback HTTP for local development. When unset, `/book` renders the
+  existing Checkfront journey unchanged.
+- `BOOKING_PLATFORM_PRODUCT_MAP` — JSON object mapping website `/book?item=`
+  slugs to stable platform `Product.code` values. Mutable product display
+  names are never used as integration keys.
+
+Example disposable-preview mapping:
+
+```json
+{
+  "classic": "preview-test-classic-2tank",
+  "advanced": "preview-test-advanced-2tank",
+  "afternoon": "preview-test-afternoon-1tank",
+  "snorkel": "preview-test-afternoon-snorkel"
+}
+```
+
+## Public contract reused
+
+The integration uses the platform's existing anonymous public surface:
+
+| Capability | Platform endpoint | Website use |
+| --- | --- | --- |
+| Product catalog | `GET /api/public/catalog` | Server-rendered activity choices. Public `code` is the stable mapping key; `productId` is environment-specific inventory identity. |
+| Availability | `GET /api/public/departures` | Proxied by `GET /api/booking/departures`; no-store; informational only. |
+| Quote | `POST /api/public/booking/quote` | Proxied by `POST /api/booking/quote`; no-store; reprices the selected itinerary authoritatively and returns payment schedule facts. |
+| Hold/reservation | `POST /api/public/booking/submit` | **Not commissioned in this stage**; see below. |
+| Checkout/payment | platform payment invitation/Stripe flow | **Not commissioned in this stage**. |
+
+Availability responses are never a guarantee. The quote is also informational;
+the platform must re-evaluate inventory and pricing inside its locked hold
+path before any future reservation is created.
+
+## Quote input/output boundary
+
+The website quote flow sends only departure ids and participant counts:
+
+```json
+{
+  "services": [
+    {
+      "activityInstanceId": "uuid",
+      "namedParticipants": [],
+      "unidentifiedCount": 2
+    }
+  ]
+}
+```
+
+The first-party route validates UUIDs, counts, array bounds, duplicate
+participants, and duplicate departures before proxying. It strips unexpected
+input rather than forwarding arbitrary objects. Platform errors are normalized
+to safe customer-facing categories; raw platform errors, database details, and
+staff vocabulary are never exposed.
+
+The quote response rendered by the website contains only customer-safe public
+facts: product names, dates/times/time zones, line totals, total, deposit,
+balance, due date, warnings, and bookability. No internal rates, allocation
+state, manifests, customer records, staff-only products, or payment internals
+are requested or displayed.
+
+## Freshness and failure behavior
+
+Catalog, departures, and quotes are fetched with `no-store`. The planner
+refetches availability when activity, date range, or party size changes and
+invalidates the displayed quote whenever selections change. If the platform is
+unavailable, the page says so and offers WhatsApp/contact recovery. The
+website never fabricates availability or prices and never falls back silently
+to stale data.
+
+For abuse protection, first-party server code forwards Vercel's trusted
+`x-real-ip` value upstream as `x-forwarded-for` when it is available. This
+lets the platform apply its existing fixed-window public-endpoint limits to
+the end customer rather than to the website server as one shared identity.
+The browser still never sees or handles any credential.
+
+## Transactional work deliberately deferred
+
+The platform already has the public submit, protected hold, payment
+invitation, Stripe Checkout, webhook verification, idempotency, expiration,
+and reconciliation architecture. Those contracts were not wired into the
+website in this stage because the parallel allocation/composite-product work
+must be available and validated before customer inventory is committed from
+seasaba.com.
+
+Remaining launch work:
+
+1. Confirm the allocation worker's final public quote/submit behavior and
+   merge state.
+2. Commission contact-detail collection and participant identity semantics
+   against the platform's submit schema.
+3. Proxy `POST /api/public/booking/submit` with idempotency-key persistence
+   and uncertain-response recovery equivalent to the platform's own `/book`
+   flow.
+4. Redirect only to platform-issued payment URLs; never treat a Stripe
+   browser return as proof of payment.
+5. Exercise sandbox payment success, failure/cancellation, expiration,
+   duplicate submission, replayed webhooks, and participant/waiver links.
+6. Obtain explicit owner approval before enabling reservation writes or real
+   payments against live inventory.
+
+## Preview commissioning
+
+Set both variables only on protected preview deployments (or locally):
+
+```bash
+BOOKING_PLATFORM_API_BASE_URL=https://<protected-platform-preview>
+BOOKING_PLATFORM_PRODUCT_MAP='{"classic":"preview-test-classic-2tank","advanced":"preview-test-advanced-2tank","afternoon":"preview-test-afternoon-1tank","snorkel":"preview-test-afternoon-snorkel"}'
+```
+
+Do not set them in production. Production keeps Checkfront until a deliberate,
+approved cutover.
