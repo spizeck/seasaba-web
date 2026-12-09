@@ -86,7 +86,12 @@ staff vocabulary are never exposed.
 
 The quote response rendered by the website contains only customer-safe public
 facts: product names, dates/times/time zones, line totals, total, deposit,
-balance, due date, warnings, and bookability. No internal rates, allocation
+balance, amount due today, balance due date, warnings, and bookability. The
+platform's deposit and balance fields are the nominal schedule portions; near-term
+departures can make the full total collectible today. The website therefore
+presents the authoritative amount payable today and derives only the display
+remainder as `total - amountDueToday`. It never invents payment policy or
+independently calculates deposit terms. No internal rates, allocation
 state, manifests, customer records, staff-only products, or payment internals
 are requested or displayed.
 
