@@ -131,9 +131,9 @@ The site handles customer inquiries, booking hand-offs (Checkfront),
 WhatsApp links and Respond.io chat. Sentry must not become a customer-data
 collection system. Three layers enforce that:
 
-1. **Init options** (browser + server): `sendDefaultPii: false` and a
-   `dataCollection` block that disables `userInfo`, `cookies`, request and
-   response `httpHeaders`, all `httpBodies`, and `urlQueryParams`.
+1. **Init options** (browser + server): a `dataCollection` block that
+   disables `userInfo`, `cookies`, request and response `httpHeaders`, all
+   `httpBodies`, and `urlQueryParams`.
 2. **Centralized sanitizer** — `sanitizeSentryEvent` in `lib/sentry.ts` runs
    as `beforeSend` on both SDKs for every event regardless of source: it
    strips query strings and fragments from request URLs, breadcrumb URLs and

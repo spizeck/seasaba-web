@@ -27,7 +27,6 @@ Sentry.init({
 
   // Privacy baseline: never collect user info, cookies, headers, request/
   // response bodies or URL query parameters.
-  sendDefaultPii: false,
   dataCollection: {
     userInfo: false,
     cookies: false,

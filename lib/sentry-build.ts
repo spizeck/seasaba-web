@@ -1,5 +1,5 @@
 import { execSync } from "node:child_process";
-import type { SentryBuildOptions } from "@sentry/nextjs";
+import type { SentryBuildOptions } from "@sentry/nextjs/config";
 
 /**
  * Build-time Sentry release + source-map policy (#130).
@@ -123,16 +123,27 @@ export function sentryBuildOptions(
 
   return {
     project: "sea-saba-web",
+    // Do not make upload credentials visible to non-production build plugins:
+    // v11 auto-creates Vercel deploy records unless release creation is fully
+    // inert, and an empty token is the explicit supported missing-credential
+    // state. Production keeps the token already validated above.
+    authToken: enabled ? env.SENTRY_AUTH_TOKEN : "",
     silent: !env.CI,
     telemetry: false,
-    release: { create: enabled, finalize: enabled },
+    release: {
+      create: enabled,
+      finalize: enabled,
+      // Defense in depth with the credential gate above: never create deploy
+      // records for preview, development, local, or CI builds.
+      ...(enabled ? {} : { deploy: false as const }),
+    },
     sourcemaps: enabled
       ? // Upload then delete the public client maps and strip
         // sourceMappingURL comments so .map files are never served. Server
         // maps under .next/server stay in the deploy bundle — they are not
         // publicly reachable and feed runtime error reporting.
-        { deleteSourcemapsAfterUpload: true }
-      : { disable: true },
+        { delete: true }
+      : { upload: false, injectDebugIds: false },
     errorHandler(err) {
       console.error("[sentry] release/source-map upload failed:", err);
       throw err;

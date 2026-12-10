@@ -323,7 +323,7 @@ const KNOWN_FOREIGN_NOISE: ReadonlyArray<(event: ErrorEvent) => boolean> = [
  * foreign injected or vendor code that the site cannot fix and that is pure
  * telemetry noise. Everything else is returned sanitized.
  *
- * Defense in depth on top of `dataCollection`/`sendDefaultPii` init options —
+ * Defense in depth on top of the restrictive `dataCollection` init options —
  * this runs for EVERY event regardless of which integration produced it, so
  * no call site has to remember to sanitize. What Sentry may keep: route/path
  * information, stack frames, release/environment, breadcrumbs' sanitized

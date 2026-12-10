@@ -122,10 +122,13 @@ describe("sentryBuildOptions", () => {
     const opts = sentryBuildOptions(PROD_ENV);
     expect(opts.project).toBe("sea-saba-web");
     expect(opts.telemetry).toBe(false);
+    expect(opts.authToken).toBe("test-token");
     expect(opts.release?.create).toBe(true);
     expect(opts.release?.finalize).toBe(true);
-    expect(opts.sourcemaps?.disable).not.toBe(true);
-    expect(opts.sourcemaps?.deleteSourcemapsAfterUpload).toBe(true);
+    expect(opts.release?.deploy).not.toBe(false);
+    expect(opts.sourcemaps?.upload).not.toBe(false);
+    expect(opts.sourcemaps?.injectDebugIds).not.toBe(false);
+    expect(opts.sourcemaps?.delete).toBe(true);
   });
 
   it.each([
@@ -134,9 +137,12 @@ describe("sentryBuildOptions", () => {
     ["local/test (unset)", {}],
   ])("disables release creation and all source-map work on %s", (_l, env) => {
     const opts = sentryBuildOptions(env);
+    expect(opts.authToken).toBe("");
     expect(opts.release?.create).toBe(false);
     expect(opts.release?.finalize).toBe(false);
-    expect(opts.sourcemaps?.disable).toBe(true);
+    expect(opts.release?.deploy).toBe(false);
+    expect(opts.sourcemaps?.upload).toBe(false);
+    expect(opts.sourcemaps?.injectDebugIds).toBe(false);
   });
 
   it("throws before any upload machinery runs on a misconfigured production build", () => {

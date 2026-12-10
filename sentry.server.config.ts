@@ -19,7 +19,6 @@ Sentry.init({
   dsn: sentryDsn(),
   environment: sentryDeploymentEnv() ?? "unknown",
 
-  sendDefaultPii: false,
   dataCollection: {
     userInfo: false,
     cookies: false,
