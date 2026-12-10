@@ -125,14 +125,20 @@ export function sentryBuildOptions(
     project: "sea-saba-web",
     silent: !env.CI,
     telemetry: false,
-    release: { create: enabled, finalize: enabled },
+    release: {
+      create: enabled,
+      finalize: enabled,
+      // The v11 bundler plugin auto-creates Vercel deploy records unless
+      // deploy is explicitly false, even when release creation is disabled.
+      ...(enabled ? {} : { deploy: false as const }),
+    },
     sourcemaps: enabled
       ? // Upload then delete the public client maps and strip
         // sourceMappingURL comments so .map files are never served. Server
         // maps under .next/server stay in the deploy bundle — they are not
         // publicly reachable and feed runtime error reporting.
-        { deleteSourcemapsAfterUpload: true }
-      : { disable: true },
+        { delete: true }
+      : { upload: false, injectDebugIds: false },
     errorHandler(err) {
       console.error("[sentry] release/source-map upload failed:", err);
       throw err;
