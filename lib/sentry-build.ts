@@ -1,5 +1,5 @@
 import { execSync } from "node:child_process";
-import type { SentryBuildOptions } from "@sentry/nextjs";
+import type { SentryBuildOptions } from "@sentry/nextjs/config";
 
 /**
  * Build-time Sentry release + source-map policy (#130).

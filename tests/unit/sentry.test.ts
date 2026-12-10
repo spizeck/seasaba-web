@@ -809,9 +809,9 @@ describe("Sentry init files stay an error-only, no-PII baseline", () => {
     }
   });
 
-  it("disable default PII and every dataCollection category", () => {
+  it("disables every dataCollection category without default PII", () => {
     for (const [file, text] of initFiles) {
-      expect(text, file).toContain("sendDefaultPii: false");
+      expect(text, file).not.toContain("sendDefaultPii");
       expect(text, file).toContain("userInfo: false");
       expect(text, file).toContain("cookies: false");
       expect(text, file).toContain("httpBodies: []");
