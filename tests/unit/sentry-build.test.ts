@@ -122,6 +122,7 @@ describe("sentryBuildOptions", () => {
     const opts = sentryBuildOptions(PROD_ENV);
     expect(opts.project).toBe("sea-saba-web");
     expect(opts.telemetry).toBe(false);
+    expect(opts.authToken).toBe("test-token");
     expect(opts.release?.create).toBe(true);
     expect(opts.release?.finalize).toBe(true);
     expect(opts.release?.deploy).not.toBe(false);
@@ -136,6 +137,7 @@ describe("sentryBuildOptions", () => {
     ["local/test (unset)", {}],
   ])("disables release creation and all source-map work on %s", (_l, env) => {
     const opts = sentryBuildOptions(env);
+    expect(opts.authToken).toBe("");
     expect(opts.release?.create).toBe(false);
     expect(opts.release?.finalize).toBe(false);
     expect(opts.release?.deploy).toBe(false);

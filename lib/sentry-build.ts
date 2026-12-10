@@ -123,13 +123,18 @@ export function sentryBuildOptions(
 
   return {
     project: "sea-saba-web",
+    // Do not make upload credentials visible to non-production build plugins:
+    // v11 auto-creates Vercel deploy records unless release creation is fully
+    // inert, and an empty token is the explicit supported missing-credential
+    // state. Production keeps the token already validated above.
+    authToken: enabled ? env.SENTRY_AUTH_TOKEN : "",
     silent: !env.CI,
     telemetry: false,
     release: {
       create: enabled,
       finalize: enabled,
-      // The v11 bundler plugin auto-creates Vercel deploy records unless
-      // deploy is explicitly false, even when release creation is disabled.
+      // Defense in depth with the credential gate above: never create deploy
+      // records for preview, development, local, or CI builds.
       ...(enabled ? {} : { deploy: false as const }),
     },
     sourcemaps: enabled
