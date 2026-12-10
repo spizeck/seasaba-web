@@ -42,11 +42,10 @@ test("hydration survives a task-boundary chunk registration (#161)", async ({ pa
     if (deferredUrl || !url.endsWith(`/${deferredChunk}`)) return route.continue();
     const response = await route.fetch();
     const body = await response.text();
-    const marker = "(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push([";
     const csExpr = '"object"==typeof document?document.currentScript:void 0,';
     const csAt = body.indexOf(csExpr);
     const closeAt = body.lastIndexOf("])");
-    if (!body.startsWith(marker) || csAt <= 0 || closeAt <= csAt) {
+    if (csAt <= 0 || closeAt <= csAt) {
       return route.fulfill({ response, body });
     }
     const rest = body.slice(csAt + csExpr.length, closeAt);
