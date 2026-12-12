@@ -88,6 +88,11 @@ describe("canonical dive products", () => {
     expect(DIVE_PRODUCTS.advanced.nitrox).toBe("required-first-dive");
   });
 
+  it("carries the shared supervised-certification booking guidance on Classic and afternoon diving", () => {
+    expect(DIVE_PRODUCTS.classic.bookingNotes?.join(" ")).toContain("private guide");
+    expect(DIVE_PRODUCTS.afternoon.bookingNotes?.join(" ")).toContain("private guide");
+  });
+
   it("encodes the shared dive-day slots so products overlap as documented", () => {
     expect(DIVE_PRODUCTS.advanced.diveSlots).toEqual([1, 2]);
     expect(DIVE_PRODUCTS.classic.diveSlots).toEqual([2, 3]);

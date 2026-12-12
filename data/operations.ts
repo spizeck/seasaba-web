@@ -146,6 +146,12 @@ export interface BookableProduct {
   nitrox?: "included" | "required-first-dive";
   /** Group-size note, e.g. private charter capacity. */
   capacity?: string;
+  /**
+   * Customer-facing booking notes already used in the marketing content.
+   * These are guidance only; the booking platform remains authoritative for
+   * eligibility and reservation acceptance.
+   */
+  bookingNotes?: readonly string[];
 }
 
 export const DIVE_PRODUCTS = {
@@ -162,6 +168,7 @@ export const DIVE_PRODUCTS = {
     // A single requirement string would imply they can join the normal
     // guided group autonomously.
     nitrox: "included",
+    bookingNotes: ["Scuba Diver-certified guests require a private guide."],
   },
   advanced: {
     slug: "advanced",
@@ -183,6 +190,7 @@ export const DIVE_PRODUCTS = {
     diveSlots: [3],
     // Eligibility is deliberately NOT a `requirement` — same
     // owner-confirmed private-guide rule as classic (see docs/OPERATIONS.md).
+    bookingNotes: ["Scuba Diver-certified guests require a private guide."],
   },
   snorkel: {
     slug: "snorkel",

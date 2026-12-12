@@ -8,6 +8,8 @@ import {
 } from "@/lib/newsletter/contract";
 import { randomUUID } from "node:crypto";
 
+import { readBoundedJson as readBoundedJsonWithinLimit } from "@/lib/read-bounded-json";
+
 /**
  * Shared helpers for the /api/newsletter/* first-party boundaries.
  *
@@ -26,39 +28,7 @@ export async function readBoundedJson(
 ): Promise<
   { ok: true; body: unknown } | { ok: false; reason: "too_large" | "invalid" }
 > {
-  const contentLength = Number(req.headers.get("content-length") ?? "0");
-  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
-    return { ok: false, reason: "too_large" };
-  }
-  if (!req.body) return { ok: false, reason: "invalid" };
-  const reader = req.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      total += value.byteLength;
-      if (total > MAX_BODY_BYTES) {
-        await reader.cancel();
-        return { ok: false, reason: "too_large" };
-      }
-      chunks.push(value);
-    }
-  } catch {
-    return { ok: false, reason: "invalid" };
-  }
-  const bytes = new Uint8Array(total);
-  let offset = 0;
-  for (const chunk of chunks) {
-    bytes.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  try {
-    return { ok: true, body: JSON.parse(new TextDecoder().decode(bytes)) };
-  } catch {
-    return { ok: false, reason: "invalid" };
-  }
+  return readBoundedJsonWithinLimit(req, MAX_BODY_BYTES);
 }
 
 /** Read a submitted `subscription` object into a draft, or null when the

@@ -342,13 +342,14 @@ Do not create overly deep navigation trees.
 ---
 
 ## Booking System Rules
-- Checkfront is the system of record for all bookings
-- Allowed integrations:
+- Checkfront remains the Production system of record until an explicit owner-approved cutover
+- Allowed Production integrations:
   - Deep links into Checkfront
   - Embedded widgets
   - Availability previews via API
-- Checkout, payments, and booking confirmation must remain in Checkfront
-- Site must function fully even if booking widgets fail to load
+- Protected previews may use the Sea Saba booking platform's narrow public availability and quote contract through server-side first-party proxy routes when explicitly configured; keep credentials server-side and never duplicate commercial, inventory, eligibility, or payment rules in the website
+- Native transactional checkout, reservation writes, payment collection, and booking confirmation must remain disabled unless separately owner-authorized; until cutover, Production checkout, payments, and booking confirmation remain in Checkfront
+- Site must function fully even if booking widgets or the booking platform fail to load
 - Booking widgets should never be the only path to conversion
 - Always provide a fallback CTA or deep link if a widget fails
 

@@ -2,6 +2,8 @@
 
 export type AnalyticsEvent =
   | "book_now_click"
+  | "booking_quote_request"
+  | "booking_quote_success"
   | "checkfront_click"
   | "contact_click"
   | "contact_form_submit"
