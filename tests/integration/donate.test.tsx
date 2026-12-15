@@ -25,10 +25,10 @@ import { divingAnchors } from "@/lib/anchors";
 // requesting support FROM Sea Saba (the community-giving program). Request
 // submissions persist through the Sea Saba-owned /api/support-requests
 // boundary into the Community Support backend (issue #189, paired with
-// contract-builder#148); the visitor's own email app / WhatsApp remain only
+// sea-saba-ops#148); the visitor's own email app / WhatsApp remain only
 // as an explicit fallback when the system can't be reached. Recipient
 // content is code-owned — the page renders DONATION_RECIPIENTS and makes
-// no call to contract-builder.
+// no call to sea-saba-ops.
 
 const FIXTURE: DonationRecipient[] = [
   {
@@ -151,7 +151,7 @@ describe("donate page", () => {
     }
   });
 
-  it("renders recipients entirely from local data — contract-builder is not needed", () => {
+  it("renders recipients entirely from local data — sea-saba-ops is not needed", () => {
     // The page is a sync component reading DONATION_RECIPIENTS; no fetch,
     // no server boundary, no env config participates in rendering.
     const originalFetch = globalThis.fetch;

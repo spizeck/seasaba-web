@@ -12,7 +12,7 @@ import { submitSupportRequest } from "@/lib/community-support/server";
 import type { SupportRequestDraft } from "@/lib/support-request";
 
 // Integration boundary tests for seasaba-web#189. The backend
-// (contract-builder#148) is simulated through global fetch — no live
+// (sea-saba-ops#148) is simulated through global fetch — no live
 // deployment is required.
 
 const VALID_DRAFT: SupportRequestDraft = {

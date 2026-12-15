@@ -4,7 +4,7 @@ import { createHmac } from "node:crypto";
 
 /**
  * Per-client rate-limit identity for the anonymous POST routes that
- * forward to the contract-builder backend with one shared ingest key.
+ * forward to the sea-saba-ops backend with one shared ingest key.
  *
  * The client IP comes from `x-real-ip`, which Vercel's edge sets on every
  * request (the same header `ipAddress()` in @vercel/functions reads); a

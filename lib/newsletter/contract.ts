@@ -1,5 +1,5 @@
 /**
- * The Newsletter wire contract shared with contract-builder
+ * The Newsletter wire contract shared with sea-saba-ops
  * (`src/shared/newsletter/*` — see NEWSLETTER.md there).
  *
  * Field names, enums, and limits mirror that module exactly — the backend
