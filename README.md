@@ -292,7 +292,7 @@ SENTRY_ORG
 ```
 
 **Server-only Community Support integration** — `/donate` support requests
-persist via the contract-builder backend (see
+persist via the sea-saba-ops backend (see
 [docs/COMMUNITY_SUPPORT.md](docs/COMMUNITY_SUPPORT.md)). Both are secrets/
 server config, never `NEXT_PUBLIC_*`; unset fails closed (submissions show
 "unavailable" with an email/WhatsApp fallback). Donation recipients stay

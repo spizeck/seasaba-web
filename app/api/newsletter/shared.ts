@@ -12,7 +12,7 @@ import { randomUUID } from "node:crypto";
  * Shared helpers for the /api/newsletter/* first-party boundaries.
  *
  * The browser posts here; each route forwards an authenticated
- * server-to-server request to the contract-builder backend
+ * server-to-server request to the sea-saba-ops backend
  * (lib/newsletter/server.ts). Wire results use a small safe vocabulary —
  * no internals, no subscriber data.
  */

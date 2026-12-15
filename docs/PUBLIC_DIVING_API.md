@@ -1,7 +1,7 @@
 # Public Diving API Integration (seasaba-web#325)
 
 How seasaba.com consumes the seasaba.app public diving API (v1), implemented
-in `spizeck/contract-builder` (issue #404; contract in its `PUBLIC_API.md`).
+in `spizeck/sea-saba-ops` (issue #404; contract in its `PUBLIC_API.md`).
 seasaba.app is intended to become the single authoritative source for
 operational diving data and approved public dive-site content. This repo
 only fetches, validates and maps API responses into the existing view
@@ -41,10 +41,10 @@ is public and unauthenticated.
 - **Local dev / unit tests / CI / `build:test`:** leave both unset. Behavior
   is identical to before this change. Tests stub `fetch` with representative
   v1 responses (`tests/fixtures/public-diving-api.ts`).
-- **Against a local contract-builder:** `PUBLIC_DIVING_API_BASE_URL=http://localhost:3000`
+- **Against a local sea-saba-ops:** `PUBLIC_DIVING_API_BASE_URL=http://localhost:3000`
   (run the website on another port).
 - **Vercel preview:** set the variable for the Preview environment only,
-  pointing at a contract-builder preview or production deployment that
+  pointing at a sea-saba-ops preview or production deployment that
   serves `/api/public/v1`. If that deployment uses Vercel deployment
   protection the server-side fetch will be refused; use an unprotected API
   origin.
@@ -91,11 +91,11 @@ the server re-renders through the API (and the ISR cache).
 ## Commissioning and transition
 
 1. **Now (this PR):** both variables unset in production. No change.
-2. **Dive Log + stats:** once contract-builder PR #408 is deployed, verify
+2. **Dive Log + stats:** once sea-saba-ops PR #408 is deployed, verify
    `/api/public/v1/dives` and `/dive-stats` on seasaba.app, set
    `PUBLIC_DIVING_API_BASE_URL` in a preview, compare against the current
    production pages, then set it in Production. Rollback: unset and redeploy.
-3. **Dive-site content:** after the import (contract-builder PR #407) has
+3. **Dive-site content:** after the import (sea-saba-ops PR #407) has
    been reviewed and published in Manage Sites, set
    `DIVE_SITE_CONTENT_SOURCE=api` in a preview, review every page, then
    Production.

@@ -1,4 +1,4 @@
-// Representative seasaba.app /api/public/v1 responses (contract-builder #404).
+// Representative seasaba.app /api/public/v1 responses (sea-saba-ops #404).
 export const META = {
   generatedAt: "2026-09-08T12:00:00.000Z",
   units: { depth: "meters", temperature: "celsius" },

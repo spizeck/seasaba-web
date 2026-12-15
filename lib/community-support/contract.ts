@@ -5,8 +5,8 @@ import {
 import type { SupportRequestDraft } from "@/lib/support-request";
 
 /**
- * The Community Support wire contract shared with contract-builder
- * (spizeck/contract-builder#148, `src/shared/communitySupport/*` @ bd3badb).
+ * The Community Support wire contract shared with sea-saba-ops
+ * (spizeck/sea-saba-ops#148, `src/shared/communitySupport/*` @ bd3badb).
  *
  * Field names, enums, and limits mirror that module exactly — the backend
  * rejects unknown fields/values, so a drift here is a runtime failure, not

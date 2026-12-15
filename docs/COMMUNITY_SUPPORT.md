@@ -1,7 +1,7 @@
 # Community Support Integration (seasaba-web#189)
 
 How `/donate` connects to the Community Support module in
-`spizeck/contract-builder` (issue #143, implemented by PR #148).
+`spizeck/sea-saba-ops` (issue #143, implemented by PR #148).
 
 ## Architecture
 
@@ -23,13 +23,13 @@ Donation-recipient content (Sea & Learn Foundation, Saba Conservation
 Foundation, future curated entries) is **code-owned** — it renders straight
 from `DONATION_RECIPIENTS` in `data/donations.ts`. The backend's public
 recipients endpoint is intentionally not used, and `/donate` renders with
-no dependency on contract-builder at all.
+no dependency on sea-saba-ops at all.
 
 ## Environment variables
 
 | Variable | Purpose | Required |
 |---|---|---|
-| `COMMUNITY_SUPPORT_API_BASE_URL` | Backend deployment origin (e.g. `https://seasaba.app`; `http://localhost:<port>` for local dev against contract-builder) | For live integration; unset fails closed |
+| `COMMUNITY_SUPPORT_API_BASE_URL` | Backend deployment origin (e.g. `https://seasaba.app`; `http://localhost:<port>` for local dev against sea-saba-ops) | For live integration; unset fails closed |
 | `COMMUNITY_SUPPORT_INGEST_KEY` | Shared secret for POST .../requests (>= 16 chars; generate >= 32 bytes, `openssl rand -base64 48`) | For submissions; unset fails closed |
 
 Rotation: update both deployments together. Submissions during the gap
@@ -47,7 +47,7 @@ Browser -> `POST /api/support-requests`:
 - `request` — the form draft verbatim. Every field present; optional
   strings sent as `""`. Field names/enums/limits are the backend's shared
   contract (`lib/community-support/contract.ts`, mirroring
-  `src/shared/communitySupport/` @ contract-builder `bd3badb`).
+  `src/shared/communitySupport/` @ sea-saba-ops `bd3badb`).
 - `idempotencyKey` — generated client-side per **distinct draft**
   (fingerprinted by content, not attempts). Retrying an unchanged draft
   replays safely; any edit mints a new key so a follow-up is a new record.
@@ -97,7 +97,7 @@ never request bodies or applicant PII.
 #135 proposed a separate `/sponsorship` page with Resend email delivery
 and "no database by default". Superseded: the page is `/donate`; delivery
 is the Community Support backend; the persistence question #135 deferred
-is answered by contract-builder#143. Still honored here: non-PII funnel
+is answered by sea-saba-ops#143. Still honored here: non-PII funnel
 analytics, accessible validation/status messaging, abuse controls
 (honeypot + body cap + backend per-client and global rate limits +
 idempotency), no false

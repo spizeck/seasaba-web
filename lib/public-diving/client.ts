@@ -6,7 +6,7 @@ import type { WeeklyDiveStats } from "@/lib/dive-stats";
 
 /**
  * Server-only client for the seasaba.app public diving API (v1), issue #325.
- * The API contract and methodology live in spizeck/contract-builder
+ * The API contract and methodology live in spizeck/sea-saba-ops
  * PUBLIC_API.md; this module only fetches, validates and maps responses into
  * the view models the website already renders. It never recomputes
  * grouping or statistics.
