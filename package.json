@@ -34,7 +34,7 @@
     "firebase": "^12.18.0",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.87.0",
-    "next": "^16.5.0",
+    "next": "^16.5.3",
     "radix-ui": "^1.6.7",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -49,11 +49,11 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
     "@types/node": "^24",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^4.1.11",
     "eslint": "^9",
-    "eslint-config-next": "^16.5.0",
+    "eslint-config-next": "^16.5.3",
     "jsdom": "^30.0.1",
     "lighthouse": "^13.7.0",
     "patch-package": "^8.0.1",
@@ -70,7 +70,7 @@
   },
   "allowScripts": {
     "msw@2.12.9": true,
-    "sharp@0.35.5": true,
+    "sharp@0.35.6": true,
     "unrs-resolver@1.12.2": true
   }
 }
