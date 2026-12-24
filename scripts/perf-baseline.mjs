@@ -37,7 +37,7 @@ const RUNS = Number(arg("runs", 3));
 const DESKTOP = flag("desktop");
 const NO_ASSERT = flag("no-assert");
 const OUT_DIR = arg("out", "perf-report");
-const ROUTES = ["/", "/diving", "/dive-sites", "/plan-your-trip", "/book", "/dive-log"];
+const ROUTES = ["/", "/diving", "/dive-sites", "/plan-your-trip", "/book", "/dive-log", "/journal"];
 
 const BUDGETS_PATH = "perf/budgets.json";
 

@@ -1,7 +1,12 @@
 import type { MetadataRoute } from "next";
+import { articlePath, categorySlug, fetchJournalArticles, isJournalApiConfigured, JOURNAL_CATEGORIES } from "@/lib/journal";
 import { SITE_URL } from "@/lib/constants";
 import { DIVE_SITES, diveSitePath } from "@/data/dive-site-videos";
 import { PROFILE_MEMBERS, teamMemberProfilePath } from "@/data/team";
+
+// Publication state changes outside website deployments; never freeze article URLs
+// into the build-time sitemap.
+export const dynamic = "force-dynamic";
 
 /**
  * Canonical public routes only. Excludes: legacy redirect sources
@@ -28,6 +33,7 @@ const SITEMAP_ROUTES: {
   { path: "/plan-your-trip", changeFrequency: "monthly", priority: 0.85 },
   { path: "/courses", changeFrequency: "monthly", priority: 0.8 },
   { path: "/dive-log", changeFrequency: "weekly", priority: 0.7 },
+  { path: "/journal", changeFrequency: "weekly", priority: 0.75 },
   { path: "/visiting-yachts", changeFrequency: "monthly", priority: 0.7 },
   { path: "/about", changeFrequency: "monthly", priority: 0.7 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.6 },
@@ -40,7 +46,7 @@ const SITEMAP_ROUTES: {
   { path: "/photography-credits", changeFrequency: "yearly", priority: 0.2 },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = SITEMAP_ROUTES.map(({ path, changeFrequency, priority }) => ({
     url: `${SITE_URL}${path}`,
     changeFrequency,
@@ -56,5 +62,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.65,
   }));
-  return [...routes, ...sites, ...profiles];
+  const journalCategories = JOURNAL_CATEGORIES.map((category) => ({
+    url: `${SITE_URL}/journal/category/${categorySlug(category)}`,
+    changeFrequency: "weekly" as const,
+    priority: 0.65,
+  }));
+  let journalArticles: MetadataRoute.Sitemap = [];
+  if (isJournalApiConfigured()) {
+    try {
+      // The first 100 published articles cover the initial collection and
+      // reasonable near-term growth without an unbounded cursor crawl.
+      const page = await fetchJournalArticles({ limit: 100 });
+      journalArticles = page.articles.map((article) => ({
+        url: `${SITE_URL}${articlePath(article)}`,
+        ...(article.updatedAt ? { lastModified: article.updatedAt } : {}),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      }));
+    } catch {
+      // Sitemap generation must remain available when the editorial API is down.
+      journalArticles = [];
+    }
+  }
+  return [...routes, ...journalCategories, ...journalArticles, ...sites, ...profiles];
 }

@@ -131,7 +131,7 @@ test.describe("keyboard operation", () => {
     // Assert destinations, not raw tab counts: each stop must be a named element.
     await page.keyboard.press("Tab"); // skip link
     await page.keyboard.press("Tab"); // logo
-    for (const label of ["Diving", "Dive Sites", "Courses", "Plan Your Trip", "About"]) {
+    for (const label of ["Diving", "Dive Sites", "Courses", "Plan Your Trip", "Journal", "About"]) {
       await page.keyboard.press("Tab");
       const focused = page.locator(":focus");
       await expect(focused).toHaveText(label);
