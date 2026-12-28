@@ -79,7 +79,10 @@ jobs:
                   fi
                   ;;
                 .github/workflows/*.yml|.github/workflows/*.yaml)
-                  if python3 -c "import yaml" 2>/dev/null; then
+                  # Skip deletions: the file is in the diff but not on disk.
+                  if [ ! -f "$f" ]; then
+                    :
+                  elif python3 -c "import yaml" 2>/dev/null; then
                     python3 -c "import sys, yaml; yaml.safe_load(open(sys.argv[1]))" "$f" || exit 1
                   else
                     echo "::warning::PyYAML unavailable; skipping workflow YAML validation for $f"
