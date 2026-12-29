@@ -8,7 +8,7 @@ import PlanYourTripPage from "@/app/(en)/(content)/plan-your-trip/page";
 import TermsPage from "@/app/(en)/(content)/terms/page";
 import VisitingYachtsPage from "@/app/(en)/(content)/visiting-yachts/page";
 import { DIVE_PRODUCTS } from "@/data/operations";
-import { coursesAnchors, termsAnchors } from "@/lib/anchors";
+import { coursesAnchors, planYourTripAnchors, termsAnchors } from "@/lib/anchors";
 
 // Guards the owner-approved policies against contradictions returning on any
 // page. /terms is the canonical source; other pages link to its sections.
@@ -66,7 +66,7 @@ describe("canonical terms", () => {
 describe("other pages agree with the terms", () => {
   it("describes the package rest day as a total on the booking page", async () => {
     const text = textOf(await bookPage());
-    expect(text).toMatch(/one non-diving day in total/);
+    expect(text).toMatch(/reservations made from January 1, 2027, each package can include one non-diving day in total/);
     expect(text).toMatch(/\$10 fuel surcharge currently applies once per recreational diver, per reservation/);
     expect(text).toMatch(/does not apply to courses/);
   });
@@ -78,12 +78,18 @@ describe("other pages agree with the terms", () => {
       expect.arrayContaining([
         `/terms#${termsAnchors.multiDayPackages}`,
         `/terms#${termsAnchors.privateCharters}`,
+        `/plan-your-trip#${planYourTripAnchors.snorkeling}`,
       ])
     );
     expect(hrefs(<CoursesPage />)).toContain(`/terms#${termsAnchors.diveCourses}`);
     expect(hrefs(<VisitingYachtsPage />)).toContain(`/terms#${termsAnchors.privateCharters}`);
     expect(hrefs(<PlanYourTripPage />)).toContain(`/terms#${termsAnchors.privateCharters}`);
-    expect(hrefs(<DivingPage />)).toContain(`/terms#${termsAnchors.safetyCancellations}`);
+    expect(hrefs(<DivingPage />)).toEqual(
+      expect.arrayContaining([
+        `/terms#${termsAnchors.safetyCancellations}`,
+        `/terms#${termsAnchors.multiDayPackages}`,
+      ])
+    );
   });
 
   it("presents eight charter guests as a recommendation", () => {

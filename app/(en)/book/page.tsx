@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
 import { BookingWidget } from "@/components/booking-widget";
-import { termsAnchors } from "@/lib/anchors";
+import { planYourTripAnchors, termsAnchors } from "@/lib/anchors";
 import { CheckCircle2, Fuel, MessageSquare } from "lucide-react";
 
 interface BookPageProps {
@@ -24,7 +24,7 @@ export async function generateMetadata({
 
 const DISCOUNT_HIGHLIGHTS = [
   "Discounts apply automatically to consecutive Classic and Advanced 2-Tank Dive days",
-  "Each package can include one non-diving day in total. Another rest day starts a new package",
+  "For reservations made from January 1, 2027, each package can include one non-diving day in total. Another rest day starts a new package",
   "Afternoon dives can be added to create triple-tank days",
   "Single afternoon dives and night dives are not discounted",
 ];
@@ -69,8 +69,12 @@ export default async function BookPage({ searchParams }: BookPageProps) {
           Before you book, see the{" "}
           <Link href={`/terms#${termsAnchors.multiDayPackages}`} className="font-medium text-primary hover:underline underline-offset-4">
             package rules
-          </Link>{" "}
-          and{" "}
+          </Link>
+          ,{" "}
+          <Link href={`/plan-your-trip#${planYourTripAnchors.snorkeling}`} className="font-medium text-primary hover:underline underline-offset-4">
+            snorkeling requirements
+          </Link>
+          , and{" "}
           <Link href={`/terms#${termsAnchors.privateCharters}`} className="font-medium text-primary hover:underline underline-offset-4">
             private charter deposit and cancellation terms
           </Link>

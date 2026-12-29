@@ -96,8 +96,9 @@ const DIVE_EXPERIENCES = [
       `${DIVE_PRODUCTS.snorkel.schedule.departure} departure`,
       `Return about ${DIVE_PRODUCTS.snorkel.schedule.returns}`,
       "Equipment included",
-      "Comfortable swimmers",
+      "Able to swim in ocean waves",
       "Unguided experience",
+      `Children under ${OPERATIONS.surfaceTripConsultUnderAge}: ask us before booking`,
     ],
     cta: "Book Snorkeling",
     href: bookingHref("snorkel"),
@@ -877,7 +878,11 @@ export default function DivingPage() {
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">✓</span>
             <div>
               <h3 className="text-sm font-medium text-foreground">Flexible Schedule</h3>
-              <p className="text-xs text-muted-foreground">Each multi-day package can include one non-diving day in total.</p>
+              <p className="text-xs text-muted-foreground">
+                For reservations made from January 1, 2027, each multi-day package can include one
+                non-diving day in total. See the{" "}
+                <Link href={`/terms#${termsAnchors.multiDayPackages}`} className="font-medium text-primary hover:underline underline-offset-4">package rules</Link>.
+              </p>
             </div>
           </div>
           <div className="flex items-start gap-3 rounded-lg border border-border/40 bg-muted/20 p-3">
