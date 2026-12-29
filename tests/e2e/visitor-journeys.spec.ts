@@ -94,7 +94,7 @@ test("yacht visitor: plan-your-trip → visiting yachts guide", async ({ page })
   await expect(page.getByRole("heading", { name: "Visiting Saba by Yacht" })).toBeVisible();
 });
 
-test("disrupted traveler: plan-your-trip → schedule-change terms", async ({ page }) => {
+test("disrupted traveler: plan-your-trip → safety-cancellation terms", async ({ page }) => {
   await hydratedGoto(page, "/plan-your-trip");
   await expect(page.getByRole("heading", { name: "Plan Your Trip to Saba" })).toBeVisible();
 
@@ -103,10 +103,10 @@ test("disrupted traveler: plan-your-trip → schedule-change terms", async ({ pa
   await expect(gettingHere.getByText(/travel plans change/i)).toBeVisible();
 
   await gettingHere.getByRole("link", { name: "Terms page" }).click();
-  await expect(page).toHaveURL(/\/terms#schedule-changes$/);
-  await expect(page.locator("#schedule-changes")).toBeInViewport();
+  await expect(page).toHaveURL(/\/terms#safety-cancellations$/);
+  await expect(page.locator("#safety-cancellations")).toBeInViewport();
   await expect(
-    page.getByRole("heading", { name: "Schedule Changes" })
+    page.getByRole("heading", { name: "Safety Cancellations" })
   ).toBeVisible();
 });
 

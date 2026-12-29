@@ -17,7 +17,11 @@ export default function TermsPage() {
       </h1>
 
       <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-        Please read these Terms & Conditions carefully before booking. By confirming a reservation with Sea Saba, you acknowledge that you have read, understood, and agree to the policies outlined below. These Terms & Conditions govern all diving, snorkeling, sunset cruises, training courses, and other activities operated by Sea Saba unless otherwise stated in a written agreement.
+        Please read these Terms & Conditions carefully before booking. By confirming a reservation with Sea Saba, you acknowledge that you have read, understood, and agree to the policies outlined below. These Terms & Conditions govern all diving, snorkeling, sunset cruises, private charters, training courses, and other activities operated by Sea Saba unless otherwise stated in a written agreement.
+      </p>
+
+      <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+        These terms apply to new reservations. If a policy below changed after you booked, the terms agreed for your existing reservation continue to apply.
       </p>
 
       <div className="mt-10 space-y-10">
@@ -28,9 +32,9 @@ export default function TermsPage() {
             <li>Cancellations made more than 60 days prior to the start date are fully refundable, less a 5% administrative fee to cover payment processing and booking costs.</li>
             <li>Cancellations made between 30 and 60 days before the scheduled start date will result in forfeiture of the deposit.</li>
             <li>Cancellations made within 30 days of the scheduled start date are non-refundable.</li>
-            <li>We understand that travel plans can change. While payments may become non-refundable within certain timeframes, we are happy to assist with a one-time reschedule when requested at least 7 days prior to arrival, subject to availability.</li>
+            <li>We understand that travel plans can change. While payments may become non-refundable within certain timeframes, we may offer a one-time reschedule when requested at least 7 days prior to arrival, subject to availability.</li>
             <li>No-shows and missed departures are non-refundable.</li>
-            <li>If Sea Saba cancels an activity due to unsafe weather, sea conditions, or other operational safety considerations, guests may choose to reschedule or receive a refund for the affected portion of the booking.</li>
+            <li>If Sea Saba cancels an activity due to unsafe weather, sea conditions, or other operational safety considerations, guests may choose to reschedule or receive a refund for the affected services.</li>
           </ul>
         </section>
 
@@ -47,14 +51,16 @@ export default function TermsPage() {
           </ul>
         </section>
 
-        <section>
-          <h2 className="text-xl font-semibold text-foreground">Private Sunset Cruises</h2>
+        <section id={termsAnchors.privateCharters} className="scroll-mt-40">
+          <h2 className="text-xl font-semibold text-foreground">Private Charters</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
-            <li>A 25% deposit is required to confirm your reservation. The remaining balance is due 14 days prior to departure.</li>
-            <li>Cancellations made more than 30 days before departure are refundable, less a 5% administrative fee to cover payment processing and booking costs.</li>
-            <li>Cancellations made between 7 and 30 days before departure will result in forfeiture of the deposit.</li>
-            <li>Cancellations made within 7 days of departure, no-shows, and missed departures are non-refundable.</li>
-            <li>If Sea Saba cancels due to unsafe weather, sea conditions, or other operational safety considerations, guests may reschedule or receive a refund for any amounts paid.</li>
+            <li>One policy covers all private charters: private diving charters, private sunset cruises, Sea Saba vessel charters for visiting yachts, and yacht tender charters.</li>
+            <li>A 50% non-refundable deposit is required to confirm your reservation. The remaining balance is due 14 days before the scheduled departure.</li>
+            <li>If you cancel more than 14 days before departure, the 50% deposit is forfeited. Any amount paid above the deposit is refundable, less the 5% administrative fee described under Refunds.</li>
+            <li>Cancellations made 14 days or less before departure, no-shows, and missed departures are non-refundable.</li>
+            <li>Rescheduling and itinerary changes are subject to availability and Sea Saba&apos;s discretion. A change to your own travel or yacht itinerary, including one caused by weather, does not by itself qualify for a safety-related refund.</li>
+            <li>If Sea Saba determines that it cannot safely operate, guests may reschedule or receive a refund of amounts paid for the affected services.</li>
+            <li>This policy applies to new charter reservations made after it was published here. Charters already confirmed keep the terms agreed at booking.</li>
           </ul>
         </section>
 
@@ -67,34 +73,38 @@ export default function TermsPage() {
           </ul>
         </section>
 
-        <section>
+        <section id={termsAnchors.diveCourses} className="scroll-mt-40">
           <h2 className="text-xl font-semibold text-foreground">Dive Courses</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
-            <li>A 25% deposit is required to confirm all course reservations. The remaining balance is due 14 days before the course start date.</li>
-            <li>Required digital eLearning materials are included in the course price and issued by Sea Saba after booking. They are non-transferable. Once eLearning access has been assigned, the deposit becomes non-refundable.</li>
-            <li>Cancellations made more than 30 days before the course start date are refundable, less the cost of any issued digital materials and a 5% administrative fee to cover payment processing and booking costs.</li>
+            <li>For courses that require eLearning, the deposit equals the retail cost of the required eLearning and never exceeds the total course price. For courses without eLearning, the deposit is 25%.</li>
+            <li>The remaining balance is due 14 days before the course start date.</li>
+            <li>Required digital eLearning materials are included in the course price and issued by Sea Saba after booking. They are non-transferable. Once eLearning access has been assigned, it is considered delivered and the corresponding deposit is non-refundable.</li>
+            <li>Cancellations made more than 30 days before the course start date are refundable, less any delivered digital materials and the applicable 5% administrative fee.</li>
             <li>Cancellations made within 30 days of the course start date will result in forfeiture of the deposit.</li>
             <li>Cancellations made within 7 days of the course start date are non-refundable.</li>
-            <li>When operationally possible, we are happy to assist with rescheduling, subject to instructor availability and training agency requirements.</li>
+            <li>Rescheduling is subject to instructor availability and training agency requirements. Training affected by weather is normally rescheduled rather than cancelled.</li>
           </ul>
         </section>
 
-        <section>
+        <section id={termsAnchors.multiDayPackages} className="scroll-mt-40">
           <h2 className="text-xl font-semibold text-foreground">Multi-Day Packages</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
-            <li>Multi-day dive discounts apply to consecutive dive days.</li>
-            <li>One non-diving day may be scheduled within a package without affecting the discounted rate.</li>
-            <li>If two or more non-diving days occur between dive days, the package will be considered complete, and any additional diving will be charged at the applicable daily rate.</li>
-            <li>Sea Saba reserves the right to approve reasonable exceptions due to unsafe weather, medical circumstances, or other situations beyond the guest&apos;s control.</li>
+            <li>Each discounted multi-day package may include one non-diving day in total, not one between each pair of dive days.</li>
+            <li>Any additional non-diving day ends that package, and later dive days are priced as a new package or single day. For example, diving Monday, Wednesday, and Thursday is one three-day package, while Monday, Wednesday, and Friday is a two-day package followed by a single day.</li>
+            <li>A longer stay may include more than one discounted package.</li>
+            <li>Afternoon single dives and night dives do not receive multi-day discounts.</li>
+            <li>Sea Saba may approve reasonable exceptions for weather, medical circumstances, or other situations beyond the guest&apos;s control.</li>
+            <li>These package rules apply to new reservations made from January 1, 2027. Earlier reservations keep the package terms agreed at booking.</li>
           </ul>
         </section>
 
         <section>
           <h2 className="text-xl font-semibold text-foreground">Group Travel & Group Contracts</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
-            <li>Group bookings are defined as reservations for eight (8) or more guests, or any reservation receiving contracted group pricing, held inventory, or group-specific discounts.</li>
-            <li>Because group travel requires Sea Saba and our hotel partners to reserve accommodations, transportation, staffing, and diving capacity well in advance, group bookings are subject to separate payment schedules, cancellation terms, and reduction policies.</li>
-            <li>An initial non-refundable deposit is required to secure group space and pricing. Additional deposits, finalized rooming lists, and final payment deadlines are outlined in the applicable group contract.</li>
+            <li>Group bookings include reservations for eight (8) or more guests and any reservation receiving contracted group pricing, held inventory, or group-specific discounts.</li>
+            <li>Because group travel requires Sea Saba and our hotel partners to reserve accommodations, transportation, staffing, and diving capacity well in advance, each group booking is governed by its own group contract. The standard individual cancellation policies on this page do not automatically apply to contracted groups.</li>
+            <li>An initial non-refundable deposit is required to secure group space and pricing. It is credited toward the final invoice. Additional deposits, finalized rooming lists, and final payment deadlines are outlined in the applicable group contract.</li>
+            <li>Any flexibility, credits, refunds, or application of amounts toward services is determined by the group contract.</li>
             <li>Rooms released or reduced after contractual deadlines may be subject to hotel cancellation or attrition penalties.</li>
             <li>Hotel-specific cancellation policies may also apply and will be incorporated into the group contract where applicable.</li>
             <li>Group organizers will receive a written agreement outlining all applicable payment schedules, cancellation policies, operational procedures, and responsibilities prior to confirmation.</li>
@@ -106,6 +116,7 @@ export default function TermsPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
             <li>We strongly recommend purchasing comprehensive travel insurance to protect against unforeseen travel disruptions, cancellations, medical expenses, and travel delays. Information on optional DiveAssure Travel Insurance is available below.</li>
             <li>Divers are also strongly encouraged to carry dive accident insurance and emergency medical evacuation coverage. Information on optional DAN Short-Term Dive Accident Insurance is available below.</li>
+            <li>Insurance carried by Sea Saba does not replace your own dive accident, travel, or medical evacuation insurance.</li>
           </ul>
           <div className="mt-4">
             <InsuranceCTAs />
@@ -124,8 +135,16 @@ export default function TermsPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
             <li>All participants are responsible for ensuring they are medically, physically, and mentally fit to participate in scuba diving and related activities.</li>
             <li>Divers must hold the appropriate certification level for the activities booked and may be required to provide proof of certification and logged dive experience.</li>
-            <li>Sea Saba reserves the right to deny participation to any guest who, in the judgment of our staff, presents a safety risk to themselves, other guests, or crew due to medical conditions, lack of experience, unsafe behavior, intoxication, or environmental conditions.</li>
-            <li>No refunds or credits will be issued for denied participation resulting from safety, medical, certification, fitness, or behavioral concerns.</li>
+            <li>Sea Saba may deny an individual guest&apos;s participation if, in the judgment of our staff, the guest does not meet eligibility, medical, fitness, certification, experience, or behavioral requirements, or presents a safety risk to themselves, other guests, or crew, including through unsafe behavior or intoxication.</li>
+            <li>No refunds or credits will be issued when an individual guest is denied participation for these reasons. This is separate from Sea Saba cancelling an activity because conditions are unsafe, which is covered under Safety Cancellations below.</li>
+          </ul>
+        </section>
+
+        <section id={termsAnchors.safetyCancellations} className="scroll-mt-40">
+          <h2 className="text-xl font-semibold text-foreground">Safety Cancellations</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
+            <li>If the captain or Sea Saba staff cancel an activity because it cannot be operated safely, guests may reschedule or receive a refund for the affected services. No administrative fee is deducted from these refunds.</li>
+            <li>This applies when Sea Saba cancels. It does not apply when an individual guest is denied participation (see Fitness to Dive), or when a guest&apos;s own travel plans change because of a delayed flight, ferry, or yacht passage. Those changes follow the cancellation terms for the activity booked.</li>
           </ul>
         </section>
 
@@ -159,6 +178,7 @@ export default function TermsPage() {
             <li>Such charges may include, but are not limited to, fuel surcharges, port and harbor fees, government-imposed fees, environmental or conservation charges, transportation-related fees, and other extraordinary or externally imposed operating expenses.</li>
             <li>These charges may be assessed per person, per reservation, per activity, or on another reasonable basis appropriate to the expense being recovered.</li>
             <li>Where permitted by applicable law and the terms of the reservation, additional fees or surcharges may apply to both new and existing reservations, including reservations made before the surcharge was introduced. Sea Saba will make reasonable efforts to notify affected customers of new or adjusted charges before the applicable service is provided.</li>
+            <li>Existing reservations keep their agreed base prices.</li>
             <li>Any applicable additional fees will be disclosed separately or otherwise clearly identified. Sea Saba may reduce or remove surcharges when the circumstances justifying them change.</li>
           </ul>
         </section>
@@ -167,7 +187,7 @@ export default function TermsPage() {
           <h2 className="text-xl font-semibold text-foreground">Refunds</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
             <li>Approved refunds will be issued to the original payment method whenever possible.</li>
-            <li>The 5% administrative fee, where applicable, is non-refundable and covers payment processing, booking administration, and associated transaction costs.</li>
+            <li>Where the 5% administrative fee applies, it is calculated on the amount being refunded. It covers payment processing, booking administration, and associated transaction costs.</li>
             <li>Refund processing times vary by financial institution and payment provider and may take 5–10 business days to appear.</li>
           </ul>
         </section>
@@ -176,7 +196,8 @@ export default function TermsPage() {
           <h2 className="text-xl font-semibold text-foreground">Force Majeure</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
             <li>Sea Saba shall not be held liable for delays, cancellations, itinerary changes, or the inability to provide services due to circumstances beyond our reasonable control, including but not limited to severe weather, hurricanes, sea conditions, natural disasters, port or harbor closures, government actions or restrictions, airline or ferry disruptions, labor disputes, pandemics, vessel or equipment failures, or other force majeure events.</li>
-            <li>Reasonable efforts will be made to reschedule affected services or apply credit where appropriate. However, refunds or compensation beyond amounts recoverable from suppliers or service providers cannot be guaranteed.</li>
+            <li>Force majeure circumstances may require rescheduling, credits, or cancellation. Except as stated under Safety Cancellations, refunds beyond amounts recoverable from suppliers or service providers cannot be guaranteed.</li>
+            <li>Nothing in this section overrides a guest&apos;s right to reschedule or receive a refund when Sea Saba cancels for safety.</li>
             <li>Sea Saba is not responsible for additional guest expenses including airfare, accommodations, transportation, meals, loss of vacation time, or other consequential costs resulting from travel disruptions or force majeure events.</li>
           </ul>
         </section>

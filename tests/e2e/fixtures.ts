@@ -61,11 +61,11 @@ export const test = base.extend<{ monitor: Monitor }>({
     // rejection from inside Next's router chunk (verified via CI trace:
     // request headers rsc:1 + next-router-prefetch:1 on the same origin).
     // Scoped to WebKit + this exact test origin + the router's _rsc marker, so
-    // it cannot mask a real failure: app requests never carry ?_rsc=, and real
+    // it cannot mask a real failure: app requests never carry _rsc=, and real
     // first-party errors still fail via pageerror/response/requestfailed.
     const host = baseURL ? new URL(baseURL).host.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : null;
     const abortedRscPrefetch = host
-      ? new RegExp(`${host}/\\S*\\?_rsc=\\S+ due to access control checks\\.?$`)
+      ? new RegExp(`${host}/\\S*[?&]_rsc=\\S+ due to access control checks\\.?$`)
       : null;
     const isAbortedRscPrefetch = (text: string) =>
       browserName === "webkit" && !!abortedRscPrefetch && abortedRscPrefetch.test(text);

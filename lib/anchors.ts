@@ -47,6 +47,7 @@ export const planYourTripAnchors = {
 
 export const coursesAnchors = {
   nitrox: "nitrox",
+  technical: "technical",
 } as const;
 
 export const visitingYachtsAnchors = {
@@ -73,5 +74,9 @@ export const partnersAnchors = {
 } as const;
 
 export const termsAnchors = {
+  privateCharters: "private-charters",
+  diveCourses: "dive-courses",
+  multiDayPackages: "multi-day-packages",
+  safetyCancellations: "safety-cancellations",
   scheduleChanges: "schedule-changes",
 } as const;

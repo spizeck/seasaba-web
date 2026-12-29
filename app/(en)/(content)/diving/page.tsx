@@ -12,7 +12,7 @@ import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { TrackedContactLink } from "@/components/tracked-contact-link";
 import { PageSectionNav } from "@/components/navigation/PageSectionNav";
 import { CONTACT, SITE_URL } from "@/lib/constants";
-import { divingAnchors, coursesAnchors, planYourTripAnchors } from "@/lib/anchors";
+import { divingAnchors, coursesAnchors, planYourTripAnchors, termsAnchors } from "@/lib/anchors";
 import { DIVE_PRODUCTS, OPERATIONS, bookingHref } from "@/data/operations";
 import { TEAM_MEMBER_BY_SLUG, teamMemberEntityId } from "@/data/team";
 
@@ -150,7 +150,7 @@ const DIVING_FAQS = [
       <>
         Yes. Scuba Diver-certified guests can book the {DIVE_PRODUCTS.classic.name} or{" "}
         {DIVE_PRODUCTS.afternoon.name} with no logged-dive minimum, and you&apos;ll dive with a
-        private guide. <Link href="/contact?interest=book-diving" className="font-medium text-primary hover:underline underline-offset-4">Contact us</Link> so we can arrange it.
+        private guide, which carries an additional daily charge. <Link href="/contact?interest=book-diving" className="font-medium text-primary hover:underline underline-offset-4">Contact us</Link> so we can arrange it.
       </>
     ),
   },
@@ -169,7 +169,8 @@ const DIVING_FAQS = [
       <>
         No. Nitrox certification is not required for most trips. Certified Nitrox divers get
         complimentary {OPERATIONS.nitroxBlend} Nitrox. Nitrox is required on Dive 1 of the{" "}
-        {DIVE_PRODUCTS.advanced.name}, so you&apos;ll need Nitrox certification for that trip.
+        {DIVE_PRODUCTS.advanced.name}, so for that trip you&apos;ll need to be Nitrox certified, or
+        already in Nitrox training and diving under instructor supervision.
       </>
     ),
   },
@@ -188,7 +189,10 @@ const DIVING_FAQS = [
     answer: (
       <>
         Sites are chosen each day for the actual weather and current, so the crew may swap a
-        planned site for a better one. You still get the same trip and the same number of dives.
+        planned site for a better one. A site change alone doesn&apos;t reduce your number of dives.
+        If we have to cancel because it isn&apos;t safe to go, our{" "}
+        <Link href={`/terms#${termsAnchors.safetyCancellations}`} className="font-medium text-primary hover:underline underline-offset-4">safety cancellation terms</Link>{" "}
+        apply.
       </>
     ),
   },
@@ -535,8 +539,9 @@ export default function DivingPage() {
               Scuba Diver is a supervised-level certification, so it doesn&apos;t qualify you to
               dive autonomously with a buddy the way Open Water does. You can still book the{" "}
               {DIVE_PRODUCTS.classic.name} or {DIVE_PRODUCTS.afternoon.name} with no logged-dive
-              minimum; you&apos;ll simply dive with a private guide. Contact us when booking so we
-              can arrange it.
+              minimum; you&apos;ll dive with a private guide, with up to{" "}
+              {OPERATIONS.maxScubaDiversPerPrivateGuide} Scuba Divers per guide. The private guide is an
+              additional daily charge and depends on staff availability, so contact us when booking.
             </p>
           </div>
           <div className="rounded-lg border border-border/40 bg-muted/20 p-5">
@@ -653,6 +658,11 @@ export default function DivingPage() {
           Diving with young divers is something we know personally. Our own two kids were
           certified at 10 and grew up diving Saba with us. Junior divers are welcome on our
           trips and dive within the depth, supervision, and other limits of their certification.
+          Minimum ages for training are listed with each course on our{" "}
+          <Link href="/courses" className="font-medium text-primary hover:underline underline-offset-4">
+            Courses page
+          </Link>
+          .
         </p>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           Families with younger divers often do best with their own guide. We especially
@@ -815,7 +825,8 @@ export default function DivingPage() {
             Saba National Marine Park and ${OPERATIONS.conservationFees.chamberContributionPerDiveUsd} to the
             island&apos;s hyperbaric chamber fund. Snorkeling is{" "}
             ${OPERATIONS.conservationFees.snorkelParkPerPersonUsd} per person. These fees are set by
-            the park and the chamber, not Sea Saba, and they support the conservation and emergency preparedness described above.
+            the park and the chamber, not Sea Saba. For dives that are part of a course, they are already
+          included in the course price. They support the conservation and emergency preparedness described above.
           </p>
         </div>
 
@@ -866,7 +877,7 @@ export default function DivingPage() {
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">✓</span>
             <div>
               <h3 className="text-sm font-medium text-foreground">Flexible Schedule</h3>
-              <p className="text-xs text-muted-foreground">One rest day is allowed without resetting package pricing.</p>
+              <p className="text-xs text-muted-foreground">Each multi-day package can include one non-diving day in total.</p>
             </div>
           </div>
           <div className="flex items-start gap-3 rounded-lg border border-border/40 bg-muted/20 p-3">
@@ -1003,15 +1014,14 @@ export default function DivingPage() {
           <div className="rounded-lg border border-border/40 bg-muted/20 p-5">
             <h3 className="text-sm font-semibold text-foreground">Technical Equipment Support</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Sea Saba provides cylinder and gas support for technical diving, including backmount doubles, sidemount cylinders, stage and decompression cylinders, and pure oxygen fills. Rebreather divers will also find small oxygen cylinders and a booster pump capable of filling oxygen to 3000 psi.
+              Sea Saba provides cylinder and gas support for technical diving, including backmount doubles, sidemount cylinders, stage cylinders, 32% Nitrox, pure oxygen, and Sofnolime scrubber absorbent. Cylinders, fills, and any charges are confirmed before booking.
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Four backmount doubles</span></li>
-              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Aluminum sidemount cylinders</span></li>
-              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Aluminum 40 cu ft stage/decompression cylinders</span></li>
-              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Oxygen fills up to 100% for decompression cylinders</span></li>
-              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Four small oxygen cylinders suitable for rebreathers</span></li>
-              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Oxygen booster capable of boosting oxygen to 3000 psi</span></li>
+              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Four sets of aluminum 80 cu ft backmount doubles with isolating manifolds</span></li>
+              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Four sets of aluminum 80 cu ft sidemount cylinders with left- and right-hand DIN valves</span></li>
+              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Eight aluminum 40 cu ft stage cylinders</span></li>
+              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>32% Nitrox and pure oxygen, subject to confirmation by qualified staff</span></li>
+              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Haskel oxygen booster capable of up to 3,000 psi, within equipment limits</span></li>
             </ul>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               Divers should bring their own BCD, harness, regulators, computers, and other personal technical diving equipment.
@@ -1050,7 +1060,15 @@ export default function DivingPage() {
         <div className="mt-5 rounded-lg border border-border/40 bg-muted/20 p-5">
           <h3 className="text-sm font-semibold text-foreground">Technical Diving Requirements</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Technical diving is available only to appropriately certified divers. Sea Saba does not provide technical training or rental technical BCDs and harness systems.
+            Technical diving is available only to appropriately certified divers. Technical BCDs and technical regulators are not available for rental.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Three TDI courses can be arranged in advance with a qualified freelance instructor: Intro
+            to Tech, Advanced Nitrox, and Decompression Procedures. See{" "}
+            <Link href={`/courses#${coursesAnchors.technical}`} className="font-medium text-primary hover:underline underline-offset-4">
+              TDI technical courses
+            </Link>
+            .
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Divers are expected to bring their own life-support equipment, including:
@@ -1149,8 +1167,8 @@ export default function DivingPage() {
           <p className="text-sm font-semibold text-foreground">Dive Accident Insurance Recommended</p>
           <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
             Sea Saba carries oxygen and first aid onboard, but we strongly recommend all divers carry
-            personal dive accident insurance. Short-term coverage through DAN covers a single trip and
-            is available right up until departure. Comprehensive travel insurance covering medical
+            personal dive accident insurance. Optional short-term coverage is available through DAN; check
+            its terms for what is covered and when it must be purchased. Comprehensive travel insurance covering medical
             evacuation is also strongly recommended.
           </p>
           <div className="mt-4">

@@ -10,22 +10,22 @@ informational pages are server-rendered HTML and readable without JavaScript.
 
 ## Core pages
 
-- [Diving with Sea Saba](https://www.seasaba.com/diving): dive products, schedule, certification requirements, free Nitrox, Marine Park rules
+- [Diving with Sea Saba](https://www.seasaba.com/diving): dive products, schedule, certification requirements, free Nitrox for certified divers, technical diving by arrangement, Marine Park rules
 - [Saba Dive Sites](https://www.seasaba.com/dive-sites): the island's dive areas and individual site guides (each at /dive-sites/<site-slug>), organized by region
-- [Scuba Courses & Certifications](https://www.seasaba.com/courses): SDI and TDI courses from Try Scuba to Divemaster
+- [Scuba Courses & Certifications](https://www.seasaba.com/courses): SDI courses from Try Scuba to Divemaster, minimum ages and instructor ratios, and three TDI technical courses by advance arrangement
 - [Plan Your Trip](https://www.seasaba.com/plan-your-trip): getting to Saba, accommodation, seasons, packing, restaurants, non-diving activities
 - [Visiting Saba by Yacht](https://www.seasaba.com/visiting-yachts): arrival, clearance, moorings, and diving from your own vessel
 - [About Sea Saba](https://www.seasaba.com/about): history, crew, and operation since 1985
 - [Contact](https://www.seasaba.com/contact): inquiries, bookings, WhatsApp, and location
 - [Newsletter](https://www.seasaba.com/newsletter): double opt-in email newsletter signup for divers and group/trade organizers
-- [Book](https://www.seasaba.com/book): online reservation for dives, courses, and trips
+- [Book](https://www.seasaba.com/book): online reservation for dives, snorkel trips, cruises, charters, and packages; courses are arranged by contacting Sea Saba
 - [Recommended Partners](https://www.seasaba.com/partners): accommodations, restaurants, transportation, and local services
 - [Support Saba](https://www.seasaba.com/donate): Sea Saba's community-giving page, covering ways for visitors to support island organizations directly and how Saba groups can request a donation or sponsorship from Sea Saba
 - [Sea Saba Dive Log](https://www.seasaba.com/dive-log): recent dives and sightings from Sea Saba boats
 
 ## Policies
 
-- [Terms & Conditions](https://www.seasaba.com/terms): booking, cancellation, rescheduling, and insurance policy
+- [Terms & Conditions](https://www.seasaba.com/terms): canonical deposit, cancellation, rescheduling, refund, private charter, course, multi-day package, and safety cancellation policies
 - [Privacy Policy](https://www.seasaba.com/privacy)
 - [Cookie Policy](https://www.seasaba.com/cookie-policy)
 - [Photography Credits](https://www.seasaba.com/photography-credits)

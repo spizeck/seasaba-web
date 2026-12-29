@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
 import { BookingWidget } from "@/components/booking-widget";
+import { termsAnchors } from "@/lib/anchors";
 import { CheckCircle2, Fuel, MessageSquare } from "lucide-react";
 
 interface BookPageProps {
@@ -15,7 +16,7 @@ export async function generateMetadata({
   return createMetadata({
     title: "Book Your Dive",
     description:
-      "Reserve your scuba diving experience in Saba. Check availability, book dives, courses, and packages online.",
+      "Reserve your scuba diving experience in Saba. Check availability and book dives, snorkel trips, cruises, charters, and packages online.",
     path: "/book",
     searchParams: params,
   });
@@ -23,9 +24,9 @@ export async function generateMetadata({
 
 const DISCOUNT_HIGHLIGHTS = [
   "Discounts apply automatically to consecutive Classic and Advanced 2-Tank Dive days",
-  "One rest day is allowed without resetting package pricing",
+  "Each package can include one non-diving day in total. Another rest day starts a new package",
   "Afternoon dives can be added to create triple-tank days",
-  "Single afternoon dives are not discounted",
+  "Single afternoon dives and night dives are not discounted",
 ];
 
 export default async function BookPage({ searchParams }: BookPageProps) {
@@ -36,8 +37,12 @@ export default async function BookPage({ searchParams }: BookPageProps) {
         Book Your Dive
       </h1>
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-        Check availability and reserve your dives, courses, or packages below.
-        All bookings are processed securely through Checkfront.
+        Check availability and reserve dives, snorkel trips, cruises, charters, or packages below.
+        All bookings are processed securely through Checkfront. To arrange a course,{" "}
+        <Link href="/contact?interest=course-inquiry" className="font-medium text-primary hover:underline underline-offset-4">
+          contact us
+        </Link>
+        .
       </p>
 
       {/* Multi-day discounts section */}
@@ -60,6 +65,17 @@ export default async function BookPage({ searchParams }: BookPageProps) {
             </li>
           ))}
         </ul>
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          Before you book, see the{" "}
+          <Link href={`/terms#${termsAnchors.multiDayPackages}`} className="font-medium text-primary hover:underline underline-offset-4">
+            package rules
+          </Link>{" "}
+          and{" "}
+          <Link href={`/terms#${termsAnchors.privateCharters}`} className="font-medium text-primary hover:underline underline-offset-4">
+            private charter deposit and cancellation terms
+          </Link>
+          .
+        </p>
 
         {/* Custom itinerary callout */}
         <div className="mt-4 rounded border border-border/50 bg-card px-4 py-3">
@@ -88,10 +104,10 @@ export default async function BookPage({ searchParams }: BookPageProps) {
                 Fuel surcharge
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                A $10 fuel surcharge currently applies per person, per
-                reservation, whether you dive for a single day or several, to
-                offset elevated fuel costs. The surcharge does not apply to
-                local residents. Additional fees and surcharges are covered in
+                A $10 fuel surcharge currently applies once per recreational
+                diver, per reservation, whether you dive for a single day or
+                several, to offset elevated fuel costs. The surcharge does not
+                apply to courses or to local residents. Additional fees and surcharges are covered in
                 our{" "}
                 <Link href="/terms" className="font-medium text-primary hover:underline underline-offset-4">
                   Terms &amp; Conditions

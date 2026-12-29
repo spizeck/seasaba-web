@@ -4,8 +4,9 @@ import { PageHero } from "@/components/page-hero";
 import { FeatureImage } from "@/components/feature-image";
 import { BookingCTA } from "@/components/booking-cta";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
+import Link from "next/link";
 import { Award, Users, CheckCircle, Ship, MapPin, Wrench, Car, ShieldCheck, Compass } from "lucide-react";
-import { coursesAnchors } from "@/lib/anchors";
+import { coursesAnchors, termsAnchors } from "@/lib/anchors";
 import { FACILITY_DIRECTORY_URL, OPERATIONS } from "@/data/operations";
 import { BUSINESS_ID, ImageObjectsJsonLd, JsonLd } from "@/components/structured-data";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
@@ -82,6 +83,8 @@ interface Course {
   duration: string;
   description: string;
   includes: string[];
+  /** Sea Saba age limits and open-water ratios (not agency standards). */
+  ageLimits?: string;
   cta: string;
   path: string;
   options?: string[];
@@ -97,7 +100,8 @@ const COURSES: Course[] = [
     duration: "Full day",
     description:
       "Your first breath underwater, taken on a real dive site. No certification required, just curiosity. A Sea Saba instructor guides you every step of the way, from a quick skills introduction in Fort Bay Harbor to a supervised boat dive on the reef.",
-    includes: ["All equipment provided", "Supervised boat dive", "2:1 instructor-to-student ratio max", "No experience needed"],
+    includes: ["All equipment provided", "Supervised boat dive", "Small instructor-led groups", "No experience needed"],
+    ageLimits: "Ages 10–11, one student per instructor. Ages 12 and older, two.",
     cta: "Request Try Scuba Info",
     path: "/contact?interest=try-scuba",
   },
@@ -108,7 +112,8 @@ const COURSES: Course[] = [
     duration: "3 days",
     description:
       "Required SDI eLearning is included in your course price. Sea Saba arranges access after booking, so you can complete your academics before arrival and spend your vacation diving rather than sitting in a classroom. Confined water sessions take place in the calm waters of Fort Bay Harbor, and your four certification dives are completed from Sea Saba's boats on actual sites within the Saba Marine Park.",
-    includes: ["Required eLearning included", "Confined water sessions in Fort Bay Harbor", "Four boat dives in the Saba Marine Park", "All equipment included", "3:1 instructor-to-student ratio max"],
+    includes: ["Required eLearning included", "Confined water sessions in Fort Bay Harbor", "Four boat dives in the Saba Marine Park", "All equipment included"],
+    ageLimits: "Ages 10–11, one student per instructor. Ages 12–14, two. Ages 15 and older, three.",
     cta: "Request Open Water Info",
     path: "/contact?interest=sdi-open-water",
   },
@@ -119,7 +124,8 @@ const COURSES: Course[] = [
     duration: "2 days",
     description:
       "Build confidence, sharpen your skills, and explore new areas of diving through adventure and specialty training conducted on Saba's diverse reef systems. Required eLearning is included, so you can complete the academics in advance and spend your time in the water.",
-    includes: ["Five boat dives", "Required eLearning included", "Deep Diver and Navigation mandatory", "Flexible course options", "3:1 instructor-to-student ratio max", "Equipment included"],
+    includes: ["Five boat dives", "Required eLearning included", "Deep Diver and Navigation mandatory", "Flexible course options", "Equipment included"],
+    ageLimits: "Minimum age 12. Ages 12–14, two students per instructor. Ages 15 and older, three.",
     cta: "Request Advanced Training Info",
     path: "/contact?interest=sdi-advanced-specialty",
     options: ["Navigation*", "Deep Diver*", "Drift Diving", "Boat Diving", "Computer Diving", "Marine Ecosystems Awareness", "Underwater Photography", "Advanced Buoyancy"],
@@ -130,8 +136,8 @@ const COURSES: Course[] = [
     level: "Specialty",
     duration: "1 day",
     description:
-      `Enriched air (Nitrox) is the most popular scuba specialty, and it fits Saba perfectly. Because Sea Saba includes complimentary ${OPERATIONS.nitroxBlend} Nitrox for certified divers, getting Nitrox certified is an easy way to get more from Saba's deeper pinnacles and multi-day dive schedules. Sea Saba arranges the required eLearning after booking, so you can complete the academics before you arrive and finish the certification during your trip.`,
-    includes: ["Required eLearning included", "Enriched air planning and analysis", "Can be combined with your dive days", `Free ${OPERATIONS.nitroxBlend} Nitrox afterward for certified divers`],
+      `Enriched air (Nitrox) is the most popular scuba specialty, and it fits Saba perfectly. Because Sea Saba includes complimentary ${OPERATIONS.nitroxBlend} Nitrox for certified divers, getting Nitrox certified is an easy way to get more from Saba's deeper pinnacles and multi-day dive schedules. Sea Saba arranges the required eLearning after booking, so you can complete the academics before you arrive and finish the certification during your trip. The course itself does not include any dives.`,
+    includes: ["Required eLearning included", "Non-diving course", "Enriched air planning and analysis", "Can be combined with your dive days", `Free ${OPERATIONS.nitroxBlend} Nitrox afterward for certified divers`],
     cta: "Request Nitrox Course Info",
     path: "/contact?interest=sdi-nitrox",
   },
@@ -143,6 +149,7 @@ const COURSES: Course[] = [
     description:
       "Become a more capable and confident diver by learning to recognize, prevent, and manage problems underwater. Rescue training makes you a stronger dive buddy and a more situationally aware diver in any environment. Sea Saba arranges the required eLearning after booking. Current First Aid/CPR certification is required.",
     includes: ["Required eLearning included", "Rescue scenarios and practical exercises", "Emergency management skills", "Current First Aid/CPR certification required"],
+    ageLimits: "Minimum age 15. Up to three students per instructor.",
     cta: "Request Rescue Diver Info",
     path: "/contact?interest=sdi-rescue",
   },
@@ -159,20 +166,20 @@ const COURSES: Course[] = [
     note: "Internship opportunities may be available for candidates who can spend an extended period on Saba. Contact us to discuss a custom internship plan.",
   },
   {
-    id: "technical",
+    id: coursesAnchors.technical,
     name: "TDI Technical Courses",
     level: "Technical",
     duration: "Varies",
     description:
-      "For experienced divers ready to push beyond recreational limits, TDI training at Sea Saba focuses on proper procedures, gas management, and equipment configurations suited to Saba's deeper pinnacles and walls. Sea Saba arranges the required technical eLearning after booking.",
+      "For experienced divers ready to push beyond recreational limits, TDI training at Sea Saba focuses on proper procedures, gas management, and equipment configurations suited to Saba's deeper pinnacles and walls. Courses are arranged in advance with a qualified freelance TDI instructor and are not routinely scheduled. Availability depends on the instructor, the course, your prerequisites, and TDI standards. Sea Saba arranges the required technical eLearning after booking.",
     includes: ["Required eLearning included", "Advanced dive planning", "Technical procedures and gas management", "Equipment configuration and streamlining"],
     cta: "Request Technical Diving Info",
     path: "/contact?interest=tdi-technical",
+    note: "Contact us before planning your trip to confirm availability and get a current quote. Technical BCDs and regulators are not available for rental.",
     subcourses: [
       { name: "Intro to Tech", level: "Introductory", duration: "2-3 days" },
       { name: "Advanced Nitrox", level: "Technical", duration: "2-3 days" },
       { name: "Decompression Procedures", level: "Technical", duration: "3 days" },
-      { name: "Advanced Nitrox & Deco Combo", level: "Technical", duration: "4-5 days" },
     ],
   },
 ];
@@ -272,9 +279,9 @@ export default function CoursesPage() {
           <div>
             <h2 className="text-xl font-semibold text-foreground">Modern Rental Equipment</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              All courses include full use of our modern Scubapro equipment: BCDs, regulators,
-              wetsuits, masks, fins, and wrist-mounted dive computers. XDeep backplate and wing
-              systems are also available for divers who prefer a streamlined technical setup.
+              Recreational in-water courses include full use of our modern Scubapro equipment: BCDs,
+              regulators, wetsuits, masks, fins, and wrist-mounted dive computers. XDeep backplate and
+              wing systems are also available for recreational divers who prefer a streamlined setup.
               Nitrox is complimentary for certified divers when appropriate.
             </p>
           </div>
@@ -290,6 +297,17 @@ export default function CoursesPage() {
         <p className="mt-3 rounded-lg border border-primary/15 bg-primary/5 p-3 text-sm leading-relaxed text-muted-foreground">
           Required eLearning materials are included in your course price. Sea Saba will arrange
           access to your online training after booking. There is no need to purchase eLearning separately.
+          Deposits and cancellations are covered in our{" "}
+          <Link href={`/terms#${termsAnchors.diveCourses}`} className="font-medium text-primary hover:underline underline-offset-4">
+            course terms
+          </Link>
+          .
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          The ages and instructor ratios below are Sea Saba&apos;s own limits for open-water training,
+          not SDI or TDI rules. Where an agency limit is stricter, it applies instead. Confined-water
+          sessions follow SDI/TDI standards for each course. Instructors reduce ratios further when
+          conditions or student needs call for it.
         </p>
 
         <div className="mt-6 space-y-6">
@@ -331,6 +349,13 @@ export default function CoursesPage() {
                   </span>
                 ))}
               </div>
+
+              {course.ageLimits && (
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                  <span className="font-medium text-foreground">Ages and open-water ratios:</span>{" "}
+                  {course.ageLimits}
+                </p>
+              )}
 
               {course.options && course.options.length > 0 && (
                 <div className="mt-4">
