@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { execSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NextConfig } from "next";
 import {
@@ -263,7 +263,10 @@ describe("auth-token secrecy", () => {
     return execSync("git ls-files", { encoding: "utf8" })
       .split("\n")
       .map((l) => l.trim())
-      .filter(Boolean);
+      .filter(Boolean)
+      // Symlinked entries (e.g. .claude/skills/*) have no content of their
+      // own and may resolve to directories — only scan regular files.
+      .filter((f) => lstatSync(f).isFile());
   }
 
   it("the public env-var form of the token name appears in no tracked file", () => {

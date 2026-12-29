@@ -40,7 +40,8 @@ Complete these setup steps before proceeding:
        [references/setup/other_agents.md](references/setup/other_agents.md)
 
 1. **Authentication:** Ensure you are logged in to Firebase so that commands
-   have the correct permissions. Run `npx -y firebase-tools@latest login`. For
+   have the correct permissions. Run `npx -y firebase-tools@latest login:list`
+   first; if not logged in, run `npx -y firebase-tools@latest login`. For
    environments without a browser (e.g., remote shells), use
    `npx -y firebase-tools@latest login --no-localhost`.
 
@@ -50,15 +51,16 @@ Complete these setup steps before proceeding:
 
 1. **Active Project:** Most Firebase tasks require an active project context.
 
-   > [!IMPORTANT] **For Agents:** Before proceeding with project configuration,
-   > you MUST pause and ask the developer if they prefer to:
+   > [!IMPORTANT] **For Agents:** If no Project ID was provided, you MUST pause
+   > and ask the developer if they prefer to:
    >
    > 1. **Provide an existing Firebase Project ID**, or
    > 1. **Create a new Firebase project**.
 
    - **If using an existing Project ID:**
 
-     1. Check the current project by running `npx -y firebase-tools@latest use`.
+     1. Check the current project with `npx -y firebase-tools@latest use` (if
+        `firebase.json` is missing at the project root, create `{}` first).
 
      1. If the command outputs `Active Project: <project-id>`, confirm with the
         user if this is the intended project.
@@ -89,8 +91,13 @@ Adhere to these principles:
    `npx -y firebase-tools@latest --version`. NEVER suggest the naked `firebase`
    command as an alternative.
 1. **Prioritize official knowledge:** For any Firebase-related knowledge,
-   consult the `developerknowledge_search_documents` MCP tool before falling
-   back to Google Search or your internal knowledge base. Including "Firebase"
+   consult the `developerknowledge_search_documents` MCP tool first. When the
+   MCP tool is unavailable, use your web-fetching or web-search tooling to read
+   the Firebase documentation index at `https://firebase.google.com/docs/llms.txt`
+   (or a product-specific index at
+   `https://firebase.google.com/docs/{product}/llms.txt`) and append `.md`
+   to any documentation page URL to retrieve clean Markdown before falling back
+   to general web search or your internal knowledge base. Including "Firebase"
    in your search query significantly improves relevance.
 1. **Follow Agent Skills for implementation guidance:** Skills provide
    opinionated workflows (CUJs), security rules, and best practices. Always
@@ -140,6 +147,9 @@ Adhere to these principles:
   - **Web**: See [references/web_setup.md](references/web_setup.md)
   - **Android**: See [references/android_setup.md](references/android_setup.md)
   - **iOS**: See [references/ios_setup.md](references/ios_setup.md)
+- **Firebase Official Documentation**
+  - **Documentation index (`llms.txt`)**: Use your web-fetching tooling to read [https://firebase.google.com/docs/llms.txt](https://firebase.google.com/docs/llms.txt) (or product-specific indexes at `https://firebase.google.com/docs/{product}/llms.txt`).
+  - **Markdown versions of each page (`*.md`)**: Append `.md` to any documentation page URL to retrieve clean Markdown (for example, [https://firebase.google.com/docs/web/setup.md](https://firebase.google.com/docs/web/setup.md)).
 
 # Common Issues
 
