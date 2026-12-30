@@ -159,8 +159,9 @@ const DIVING_FAQS = [
     question: "Do I need my own dive computer?",
     answer: (
       <>
-        Yes. A dive computer is required on every dive, and rental computers are available if
-        you don&apos;t own one.
+        No. Every diver needs a dive computer on every dive, but you can use one of ours. Full
+        rental gear includes a computer, or you can rent just the computer for{" "}
+        ${OPERATIONS.rentalGear.computerPerDayUsd} per day.
       </>
     ),
   },
@@ -201,8 +202,8 @@ const DIVING_FAQS = [
     question: "What should I bring?",
     answer: (
       <>
-        Certification card, dive computer, logbook, swimwear, and a towel; everything else can be
-        rented. Full list:{" "}
+        Certification card, logbook, swimwear, a towel, and any dive gear you own. If you need
+        gear, we rent full sets that include a dive computer. Full list:{" "}
         <Link href={`/plan-your-trip#${planYourTripAnchors.whatToBring}`} className="font-medium text-primary hover:underline underline-offset-4">What to Bring</Link>.
       </>
     ),
@@ -722,8 +723,8 @@ export default function DivingPage() {
           <div className="rounded-lg border border-border/40 bg-muted/20 p-5">
             <h3 className="text-sm font-semibold text-foreground">Rental Equipment</h3>
             <ul className="mt-3 space-y-2.5 text-sm text-muted-foreground">
-              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Full rental packages: BCD, regulator, wetsuit, mask, fins</span></li>
-              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Dive computer rentals available</span></li>
+              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Full rental gear: {OPERATIONS.rentalGear.fullSet}</span></li>
+              <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Only need a computer? Rent one on its own for ${OPERATIONS.rentalGear.computerPerDayUsd} per day</span></li>
               <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Let us know your sizes when booking so gear is ready on arrival</span></li>
             </ul>
           </div>
@@ -896,7 +897,7 @@ export default function DivingPage() {
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">✓</span>
             <div>
               <h3 className="text-sm font-medium text-foreground">Rental Equipment Available</h3>
-              <p className="text-xs text-muted-foreground">Full rental packages are available if needed.</p>
+              <p className="text-xs text-muted-foreground">Full rental gear, including a dive computer, is available if needed.</p>
             </div>
           </div>
           <div className="flex items-start gap-3 rounded-lg border border-border/40 bg-muted/20 p-3">

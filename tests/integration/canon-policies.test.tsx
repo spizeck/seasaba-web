@@ -160,6 +160,29 @@ describe("training facts", () => {
   });
 });
 
+describe("rental equipment", () => {
+  it.each([
+    ["diving", <DivingPage key="d" />],
+    ["visiting-yachts", <VisitingYachtsPage key="v" />],
+    ["plan-your-trip", <PlanYourTripPage key="p" />],
+  ])("/%s includes a dive computer in full rental gear and still offers one on its own", (_, page) => {
+    const text = textOf(page);
+    expect(text).toContain("BCD, regulator, 3mm wetsuit, mask, fins, and dive computer");
+    expect(text).toMatch(/\$15 per day/);
+    expect(text).not.toMatch(/wetsuit, mask,? (and )?fins(?!, and dive computer)/i);
+  });
+
+  it("does not suggest guests must bring their own computer", () => {
+    const text = textOf(<DivingPage />);
+    expect(text).toMatch(/Do I need my own dive computer\?\s*No\..*rent just the computer for \$15 per day\./);
+    expect(text).not.toMatch(/dive computer, logbook, swimwear, and a towel; everything else can be rented/);
+  });
+
+  it("describes full rental gear on the homepage", async () => {
+    expect(textOf(await HomePage())).toMatch(/Full rental gear, including a dive computer, is available to rent/);
+  });
+});
+
 it("llms.txt does not claim courses are booked online", () => {
   const text = readFileSync("public/llms.txt", "utf8");
   expect(text).not.toMatch(/reservation for dives, courses/i);
