@@ -158,6 +158,17 @@ describe("specific-purpose links carry canonical fragments", () => {
     );
   });
 
+  it("plan-your-trip introduction routes researchers into the diving journey", () => {
+    render(<PlanYourTripPage />);
+    expect(hrefOf(/diving with sea saba/i)).toBe("/diving");
+    expect(hrefOf(/saba's dive sites/i)).toBe("/dive-sites");
+    expect(hrefOf(/certification courses/i)).toBe("/courses");
+    expect(
+      screen.getAllByRole("link", { name: /afternoon snorkel trip/i })[0].getAttribute("href")
+    ).toBe(`#${planYourTripAnchors.snorkeling}`);
+    expect(hrefOf(/check diving availability/i)).toBe("/book");
+  });
+
   it("the yacht guide's booking-terms link lands on the safety-cancellation terms", () => {
     render(<VisitingYachtsPage />);
     expect(hrefOf(/booking terms/i)).toBe(`/terms#${termsAnchors.safetyCancellations}`);

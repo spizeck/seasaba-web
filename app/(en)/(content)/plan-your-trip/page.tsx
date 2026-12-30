@@ -106,9 +106,19 @@ export default function PlanYourTripPage() {
       />
 
       {/* Introduction */}
-      <p className="text-base leading-relaxed text-muted-foreground">
-        Saba is a five-square-mile volcanic island in the Caribbean Netherlands. With no cruise ships and no large resorts, Saba offers a quiet and authentic Caribbean experience that divers consistently describe as one of their favorite destinations.
-      </p>
+      <div className="space-y-3">
+        <p className="text-base leading-relaxed text-muted-foreground">
+          Saba is a five-square-mile volcanic island in the Caribbean Netherlands. With no cruise ships and no large resorts, Saba offers a quiet and authentic Caribbean experience that divers consistently describe as one of their favorite destinations.
+        </p>
+        <p className="text-base leading-relaxed text-muted-foreground">
+          For the diving side of the trip, explore{" "}
+          <Link href="/diving" className="font-medium text-primary hover:underline underline-offset-4">diving with Sea Saba</Link>, browse{" "}
+          <Link href="/dive-sites" className="font-medium text-primary hover:underline underline-offset-4">Saba&apos;s dive sites</Link>, or review{" "}
+          <Link href="/courses" className="font-medium text-primary hover:underline underline-offset-4">certification courses</Link>. Snorkelers can join the{" "}
+          <Link href={`#${planYourTripAnchors.snorkeling}`} className="font-medium text-primary hover:underline underline-offset-4">afternoon snorkel trip</Link>, and when your dates are set you can{" "}
+          <Link href="/book" className="font-medium text-primary hover:underline underline-offset-4">check diving availability</Link>.
+        </p>
+      </div>
 
       {/* On This Page */}
       <PageSectionNav
