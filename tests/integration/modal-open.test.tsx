@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { HotelModal, type Hotel } from "@/components/hotel-modal";
+import { HotelModal } from "@/components/hotel-modal";
+import type { Hotel } from "@/data/hotels";
 
 const HOTEL: Hotel = {
   name: "Test Hotel",

@@ -7,21 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { trackLinkClick } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { useModalOpenAttribute } from "@/lib/use-modal-open";
-
-export interface HotelSpec {
-  icon: string;
-  label: string;
-}
-
-export interface Hotel {
-  name: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-  website: string;
-  specs: [HotelSpec, HotelSpec, HotelSpec, HotelSpec, HotelSpec, HotelSpec];
-  recommendation: string;
-}
+import type { Hotel } from "@/data/hotels";
 
 interface HotelModalProps {
   hotel: Hotel;
@@ -141,7 +127,7 @@ export function HotelModal({ hotel, onClose }: HotelModalProps) {
               onClick={() => trackLinkClick("social_click", hotel.website, `Visit ${hotel.name}`)}
               className={cn(buttonVariants(), "flex-1 gap-1.5 font-semibold")}
             >
-              Visit Hotel Website
+              {hotel.websiteLabel ?? "Visit Hotel Website"}
               <ExternalLink className="size-3.5" />
             </a>
             <button

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import PlanYourTripPage from "@/app/(en)/(content)/plan-your-trip/page";
-import { planYourTripAnchors, termsAnchors } from "@/lib/anchors";
+import { partnersAnchors, planYourTripAnchors, termsAnchors } from "@/lib/anchors";
 import { inquiryFor } from "@/data/operations";
 
 // Guards the Plan Your Trip → Visiting Yachts journey (issue #143): the
@@ -93,6 +93,25 @@ describe("plan your trip page", () => {
     expect(scoped.getByRole("link", { name: /terms page/i }).getAttribute("href")).toBe(
       `/terms#${termsAnchors.safetyCancellations}`
     );
+  });
+
+  it("renders substantive accommodation comparisons without opening the modal", () => {
+    const { container } = render(<PlanYourTripPage />);
+    const whereToStay = container.querySelector(`#${planYourTripAnchors.whereToStay}`);
+    expect(whereToStay).not.toBeNull();
+    const scoped = within(whereToStay as HTMLElement);
+
+    for (const text of [
+      /A Saba favorite for more than 30 years/i,
+      /27 rooms/i,
+      /7 private wooden cottages/i,
+      /Infinity-edge pool/i,
+    ]) {
+      expect(scoped.getAllByText(text).length).toBeGreaterThan(0);
+    }
+    expect(
+      scoped.getByRole("link", { name: /broader partner directory/i }).getAttribute("href")
+    ).toBe(`/partners#${partnersAnchors.whereToStay}`);
   });
 
   it("keeps the existing transport options and page sections intact", () => {
