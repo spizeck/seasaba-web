@@ -9,7 +9,7 @@ import DivingPage from "@/app/(en)/(content)/diving/page";
 import PlanYourTripPage from "@/app/(en)/(content)/plan-your-trip/page";
 import TermsPage from "@/app/(en)/(content)/terms/page";
 import VisitingYachtsPage from "@/app/(en)/(content)/visiting-yachts/page";
-import { DIVE_PRODUCTS } from "@/data/operations";
+import { DIVE_PRODUCTS, OPERATIONS } from "@/data/operations";
 import { coursesAnchors, planYourTripAnchors, termsAnchors } from "@/lib/anchors";
 
 // Guards the owner-approved policies against contradictions returning on any
@@ -120,6 +120,11 @@ describe("other pages agree with the terms", () => {
       expect(text).not.toMatch(/maximum 8|max 8|maintain a maximum/i);
       expect(text).not.toMatch(/exceptional arrangement|by exception/i);
     }
+  });
+
+  it("keeps the numeric guide limit and its approved sentence in step", () => {
+    expect(OPERATIONS.maxRecreationalDiversPerGuide).toBe(8);
+    expect(OPERATIONS.guideRatioStatement).toMatch(/maximum of eight certified divers/);
   });
 
   it("presents eight charter guests as a recommendation", () => {
