@@ -378,11 +378,12 @@ export default function PlanYourTripPage() {
             as soon as you know.
           </p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            If sea conditions require us to change a trip, we&apos;ll work with you to
-            reschedule or refund the affected portion. Travel insurance covering trip
-            delays is strongly recommended (see When to Visit), and our cancellation and
-            rescheduling policies are on the{" "}
-            <Link href={`/terms#${termsAnchors.scheduleChanges}`} className="font-medium text-primary hover:underline underline-offset-4">
+            If we cancel a trip because it isn&apos;t safe to go, you can reschedule or
+            receive a refund for the affected services. Changes to your own travel plans,
+            including delays caused by weather, follow the cancellation terms for what you
+            booked, so travel insurance covering trip delays is strongly recommended (see
+            When to Visit). Our cancellation and rescheduling policies are on the{" "}
+            <Link href={`/terms#${termsAnchors.safetyCancellations}`} className="font-medium text-primary hover:underline underline-offset-4">
               Terms page
             </Link>
             .
@@ -726,7 +727,10 @@ export default function PlanYourTripPage() {
             <div>
               <h3 className="text-lg font-semibold text-foreground">Sunset Cruise</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Sea Saba offers both shared and private sunset cruises along Saba&apos;s dramatic coastline. Relax with a drink in hand as the sun sets over the Caribbean, enjoy spectacular views from the water, and experience the island from a completely different perspective.
+                Sea Saba offers both shared and private sunset cruises along Saba&apos;s dramatic coastline. Relax with a drink in hand as the sun sets over the Caribbean, enjoy spectacular views from the water, and experience the island from a completely different perspective. If you&apos;re bringing children under {OPERATIONS.surfaceTripConsultUnderAge}, please{" "}
+                <Link href="/contact?interest=sunset-cruise" className="font-medium text-primary hover:underline underline-offset-4">check with us</Link>{" "}
+                before booking. Private cruises follow our{" "}
+                <Link href={`/terms#${termsAnchors.privateCharters}`} className="font-medium text-primary hover:underline underline-offset-4">private charter terms</Link>.
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <TrackedInternalButton
@@ -783,7 +787,12 @@ export default function PlanYourTripPage() {
             <div>
               <h3 className="text-lg font-semibold text-foreground">Snorkeling</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Saba&apos;s shallow reefs are excellent for snorkeling. The afternoon snorkel trip runs alongside the dive boats, so snorkelers stay at the surface while divers go deeper. No certification required.
+                Saba&apos;s shallow reefs are excellent for snorkeling. The afternoon snorkel trip shares the boat with the afternoon dive, so snorkelers stay at the surface while divers go deeper. No certification required.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                The trip is unguided. You need to be able to swim in ocean conditions, including waves, and be comfortable using an inflatable snorkel vest. If you&apos;re bringing children under {OPERATIONS.surfaceTripConsultUnderAge}, please{" "}
+                <Link href="/contact?interest=general" className="font-medium text-primary hover:underline underline-offset-4">check with us</Link>{" "}
+                before booking. Young children must bring their own properly fitted life jackets; we don&apos;t carry infant sizes.
               </p>
               <TrackedInternalButton
                 className="mt-4"

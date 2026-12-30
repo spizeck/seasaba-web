@@ -158,9 +158,9 @@ describe("specific-purpose links carry canonical fragments", () => {
     );
   });
 
-  it("the yacht guide's booking-terms link lands on the schedule-changes terms", () => {
+  it("the yacht guide's booking-terms link lands on the safety-cancellation terms", () => {
     render(<VisitingYachtsPage />);
-    expect(hrefOf(/booking terms/i)).toBe(`/terms#${termsAnchors.scheduleChanges}`);
+    expect(hrefOf(/booking terms/i)).toBe(`/terms#${termsAnchors.safetyCancellations}`);
   });
 
   it("footer deep links use the canonical plan-your-trip anchors", () => {

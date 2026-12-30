@@ -158,7 +158,8 @@ const HOMEPAGE_FAQS = [
     answer: (
       <>
         Yes. Scuba Diver-certified guests can join our Classic 2-tank and
-        afternoon trips with a private guide, and divers who aren&apos;t
+        afternoon trips with a private guide, for an additional daily charge.
+        Divers who aren&apos;t
         certified yet can start with a Try Scuba or Open Water{" "}
         <Link href="/courses" className="font-medium text-primary hover:underline underline-offset-4">course</Link>.
       </>
@@ -169,8 +170,7 @@ const HOMEPAGE_FAQS = [
     answer: (
       <>
         Complimentary taxi pickup anywhere on Saba, tanks, weights, and an
-        experienced dive guide are included. Recreational groups have a maximum of{" "}
-        {OPERATIONS.maxRecreationalDiversPerGuide} divers per guide. Rental equipment
+        experienced dive guide are included. {OPERATIONS.guideRatioStatement} Rental equipment
         and dive computers are available. A conservation contribution of{" "}
         ${OPERATIONS.conservationFees.marineParkPerDiveUsd + OPERATIONS.conservationFees.chamberContributionPerDiveUsd}{" "}
         per diver, per dive applies. See our{" "}

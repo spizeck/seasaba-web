@@ -19,7 +19,7 @@ keeps its own wording and context.
 | `lib/support-request.ts` | Support-request field limits and client-side validation, plus the email/WhatsApp handoff builders (`mailto:` / `wa.me`) used as the explicit fallback when the Community Support backend can't be reached. The form's primary path is the server boundary below; do not reintroduce a shared-sender server endpoint (see issue #104) |
 | `lib/community-support/` | Wire contract shared with sea-saba-ops#148 (`contract.ts` — pure, client-safe) and the server-only backend client (`server.ts` — env-gated submit; no recipient reads — donation content stays in `data/donations.ts`). See docs/COMMUNITY_SUPPORT.md |
 | `app/api/support-requests/route.ts` | First-party submission boundary for the `/donate` request form: validates, rejects honeypot/oversize bodies, sanitizes the idempotency key, forwards to the backend with the server-only ingest key, and maps failures onto a safe `validation`/`rate_limited`/`unavailable` vocabulary. Never logs request bodies or applicant PII |
-| `app/(en)/(content)/terms/page.tsx` | Cancellation, reschedule, refund, weather, and charter policy — the canonical legal terms |
+| `app/(en)/(content)/terms/page.tsx` | Deposit, cancellation, reschedule, refund, safety-cancellation, private charter, course, and multi-day package policy — the canonical legal terms. Reconciled against approved public Sea Saba Canon; other pages link to its `termsAnchors` sections |
 | Checkfront | Live availability, bookable inventory, transactional pricing. The site intentionally shows no prices; `/book` links into Checkfront |
 
 ## Updating a fact
@@ -45,8 +45,9 @@ keeps its own wording and context.
 - Per-dive depth chips on `/diving` (single location — wording varies by card).
 - Try Scuba session times in `ExperienceSelector` (a course schedule, not a
   bookable boat product; its afternoon dive shares the Afternoon product's times).
-- Course ratios (`2:1` Try Scuba, `3:1` Open Water, `1:1`/`2:1` typical
-  classes) — context-specific, not one universal ratio.
+- Course minimum ages and open-water ratios (`ageLimits` in `/courses`) —
+  Sea Saba's own limits, never presented as SDI/TDI rules. Confined-water
+  training follows agency standards.
 - Terms/policy prose on `/terms`. Marketing pages link to it rather than
   duplicating policy rules.
 - Biographical and historical details (e.g. an individual's certification
@@ -60,6 +61,30 @@ wording needs owner sign-off — the code change is one line, the decision is no
 
 ### Owner-confirmed rules
 
+- **Safety cancellations** — when Sea Saba cancels for safety, no 5%
+  administrative fee is deducted from the refund (owner-confirmed
+  2026-12-29). Individual denial of participation and guest itinerary
+  changes are separate cases, and force majeure wording must not override
+  the safety-cancellation refund right.
+- **Private charter terms** — apply to new reservations made from January 1,
+  2027 where published and disclosed at booking, whatever the guest count,
+  unless a separate group contract is explicitly agreed (owner-confirmed
+  2026-12-29).
+- **Course refunds** — deduct delivered eLearning once, then calculate the 5%
+  fee on the remaining refundable balance (owner-confirmed 2026-12-29).
+- **Surcharges** — the $10 fuel surcharge applies once per eligible
+  recreational diver per reservation; local residents and courses are
+  exempt. Existing reservations keep their base price, and may only take an
+  added surcharge where law and their terms permit, with notice and
+  disclosure (owner-confirmed 2026-12-29).
+- **Guide ratio wording** — use `OPERATIONS.guideRatioStatement`. Exceptions
+  are at management's discretion and are never advertised
+  (owner-confirmed 2026-12-29).
+- **Private charter capacity** — eight guests is a recommendation, not a
+  limit. Keep `DIVE_PRODUCTS.private.capacity` worded that way.
+- **Technical diving** — guided technical dives and three TDI courses
+  (Intro to Tech, Advanced Nitrox, Decompression Procedures) are by advance
+  arrangement (owner-confirmed 2026-12-29). Do not list other TDI courses.
 - **Classic / Afternoon certification rule** — Scuba Diver-certified guests
   may book either product with no logged-dive minimum, but they are not
   autonomous Open Water-level divers: they require a private guide. This is
@@ -92,8 +117,9 @@ wording needs owner sign-off — the code change is one line, the decision is no
   Sea Saba particularly recommends a private guide for families diving with
   children under 12 (owner-confirmed). It is a recommendation, not a
   universal requirement — junior divers dive within the depth, supervision,
-  and other limits of their certification. There is deliberately no
-  Sea Saba-wide minimum age or depth rule.
+  and other limits of their certification. There is no Sea Saba-wide minimum
+  age or depth rule for certified divers; training courses do have minimum
+  ages (12 for advanced courses, 15 for Rescue Diver).
 - **Conservation fees** — `OPERATIONS.conservationFees` (owner-confirmed
   amounts): $3/diver/dive Saba Marine Park fee + $1/diver/dive hyperbaric
   chamber contribution, presented to divers as a combined $4 per dive;

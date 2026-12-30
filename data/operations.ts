@@ -21,6 +21,18 @@ export const OPERATIONS = {
    * scope). Course ratios are course-specific and live on the courses page.
    */
   maxRecreationalDiversPerGuide: 8,
+  /**
+   * Owner-approved public wording for the ratio above. Management may approve
+   * exceptional arrangements, but never advertise that as a bookable option.
+   */
+  guideRatioStatement:
+    "We normally operate with a maximum of eight certified divers per guide.",
+  /** Maximum Scuba Diver-certified guests per private guide. */
+  maxScubaDiversPerPrivateGuide: 3,
+  /** Maximum certified divers per dive professional on private charters. */
+  maxCertifiedDiversPerCharterProfessional: 4,
+  /** Guests with children under this age consult us before snorkeling or cruises. */
+  surfaceTripConsultUnderAge: 8,
   /** Complimentary enriched-air blend for certified Nitrox divers. */
   nitroxBlend: "32%",
   /** Every dive trip departs from and returns to Fort Bay Harbor. */
@@ -153,7 +165,7 @@ export const DIVE_PRODUCTS = {
     slug: "classic",
     name: "Classic 2-Tank Dive",
     checkfrontItemId: "244",
-    schedule: { taxiPickup: "10:00 AM", departure: "10:30 AM", returns: "3:00 PM" },
+    schedule: { taxiPickup: "10:15 AM", departure: "11:00 AM", returns: "3:00 PM" },
     dives: 2,
     diveSlots: [2, 3],
     // Eligibility is deliberately NOT a `requirement`: Scuba
@@ -196,7 +208,8 @@ export const DIVE_PRODUCTS = {
     name: "Private Charter",
     checkfrontItemId: "254",
     checkfrontCategoryId: "49",
-    capacity: "Up to 8 guests",
+    // A service-quality recommendation, not an absolute limit.
+    capacity: "Recommended for up to 8 guests",
   },
 } as const satisfies Record<string, BookableProduct>;
 

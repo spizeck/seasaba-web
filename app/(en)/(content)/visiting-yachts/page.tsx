@@ -388,8 +388,8 @@ export default function VisitingYachtsPage() {
           you trouble. Our trips depart from and return to{" "}
           {OPERATIONS.harbor}, so there&apos;s no hotel pickup to coordinate. Just be at the dive
           center about 30 minutes before the boat leaves. Rental equipment is available, a dive
-          computer is required on every dive (rentals available), and groups stay small at a
-          maximum of {OPERATIONS.maxRecreationalDiversPerGuide} divers per guide.
+          computer is required on every dive (rentals available), and groups stay small.{" "}
+          {OPERATIONS.guideRatioStatement}
         </p>
 
         <div className="mt-5 rounded-lg border border-primary/20 bg-primary/5 px-5 py-4">
@@ -504,7 +504,10 @@ export default function VisitingYachtsPage() {
               {DIVE_PRODUCTS.private.capacity.toLowerCase()}). Mixed experience levels stay
               together, and the schedule and dive profile shape around your visit. Routes and
               sites still follow the Marine Park&apos;s rules and the day&apos;s conditions,
-              but the boat and the pace are yours.
+              but the boat and the pace are yours. We staff charters with at least one dive
+              professional for every {OPERATIONS.maxCertifiedDiversPerCharterProfessional} certified
+              divers, and groups of more than four guests pay a supplement for an additional
+              crew member.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Charter pricing is inclusive: the Sea Saba boat, crew and guide, the diving,
@@ -535,12 +538,19 @@ export default function VisitingYachtsPage() {
               We&apos;ll confirm the tender and its safety equipment are appropriate before the
               diving plan is finalized: a suitable dive platform and ladder, first-aid kit,
               oxygen, ship-to-shore radio, and a dive flag. If anything is missing we can supply
-              first-aid and oxygen equipment, including DAN combination kits. Pricing and
-              arrangements are tailored, so tell us what you have aboard and what you&apos;re
+              first-aid and oxygen equipment, including DAN combination kits. Tender charters
+              run for a half or full day. Tell us what you have aboard and what you&apos;re
               planning.
             </p>
           </div>
         </div>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          Boat and tender charters share the same deposit and cancellation policy. See the{" "}
+          <Link href={`/terms#${termsAnchors.privateCharters}`} className="font-medium text-primary hover:underline underline-offset-4">
+            private charter terms
+          </Link>{" "}
+          before you book.
+        </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <TrackedInternalButton
             variant="default"
@@ -620,10 +630,11 @@ export default function VisitingYachtsPage() {
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           Build a weather buffer into your stay if diving is a priority, and check marine
           forecasts before and during your passage. Yacht itineraries already have enough moving
-          parts. If weather changes your plans, contact us. We try to be flexible with
-          rescheduling whenever we can, and we&apos;d rather help reduce the stress than add to
-          it. Our{" "}
-          <Link href={`/terms#${termsAnchors.scheduleChanges}`} className="font-medium text-primary hover:underline underline-offset-4">
+          parts. If weather changes your plans, contact us as early as you can. We&apos;ll help
+          with rescheduling where availability allows, but a change to your own itinerary, even
+          one caused by weather, doesn&apos;t by itself qualify for a safety-related refund. If we cancel because
+          it isn&apos;t safe to go, you can reschedule or be refunded. Our{" "}
+          <Link href={`/terms#${termsAnchors.safetyCancellations}`} className="font-medium text-primary hover:underline underline-offset-4">
             booking terms
           </Link>{" "}
           cover the details.

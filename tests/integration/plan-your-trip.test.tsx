@@ -69,7 +69,7 @@ describe("plan your trip page", () => {
   // Issue #99: arrival disruptions happen on a small island; the guidance must
   // lead with contacting Sea Saba and route policy detail to Terms rather than
   // duplicating it.
-  it("guides disrupted travelers to contact Sea Saba and the schedule-change terms", () => {
+  it("guides disrupted travelers to contact Sea Saba and the safety-cancellation terms", () => {
     const { container } = render(<PlanYourTripPage />);
     const gettingHere = container.querySelector(`#${planYourTripAnchors.gettingHere}`);
     expect(gettingHere).not.toBeNull();
@@ -91,7 +91,7 @@ describe("plan your trip page", () => {
     expect(scoped.getByRole("link", { name: /whatsapp/i }).getAttribute("href")).toContain("wa.me");
     // Policy detail lives on Terms; deep-link to the canonical section.
     expect(scoped.getByRole("link", { name: /terms page/i }).getAttribute("href")).toBe(
-      `/terms#${termsAnchors.scheduleChanges}`
+      `/terms#${termsAnchors.safetyCancellations}`
     );
   });
 
