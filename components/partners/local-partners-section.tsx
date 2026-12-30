@@ -82,7 +82,7 @@ function RestaurantCard({ partner }: { partner: Partner }) {
               href={partner.website}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackLinkClick("social_click", partner.website, `${linkLabel} for ${partner.name}`)}
+              onClick={() => trackLinkClick("outbound_referral_click", partner.website, `${linkLabel} for ${partner.name}`, { referral_type: "restaurant", partner_name: partner.name, button_location: "local_partners" })}
               aria-label={`${linkLabel} for ${partner.name}, opens in a new tab`}
               className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-primary transition-colors hover:text-primary/80"
             >
@@ -120,9 +120,10 @@ function TransportationCard({ partner }: { partner: Partner }) {
               rel="noopener noreferrer"
               onClick={() =>
                 trackLinkClick(
-                  type === "ferry" ? "ferry_link_click" : "social_click",
+                  type === "ferry" ? "ferry_link_click" : "outbound_referral_click",
                   partner.website,
-                  `Visit ${partner.name}`
+                  `Visit ${partner.name}`,
+                  { referral_type: "transportation", partner_name: partner.name, button_location: "local_partners" }
                 )
               }
               aria-label={`Visit ${partner.name} website, opens in a new tab`}

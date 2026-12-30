@@ -42,7 +42,7 @@ export function InsuranceCTAs({
           href={DIVE_ASSURE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackLinkClick("social_click", DIVE_ASSURE_URL, "Get Travel Insurance")}
+          onClick={() => trackLinkClick("outbound_referral_click", DIVE_ASSURE_URL, "Get Travel Insurance", { referral_type: "insurance", partner_name: "DiveAssure" })}
           aria-label="Get Travel Insurance through DiveAssure, opens in a new tab"
           className={
             equalWeight
@@ -75,7 +75,7 @@ export function InsuranceCTAs({
           href={DAN_SHORT_TERM_URL}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackLinkClick("social_click", DAN_SHORT_TERM_URL, "Get Short-Term Dive Insurance")}
+          onClick={() => trackLinkClick("outbound_referral_click", DAN_SHORT_TERM_URL, "Get Short-Term Dive Insurance", { referral_type: "insurance", partner_name: "Divers Alert Network" })}
           aria-label="Get Short-Term Dive Insurance through DAN, opens in a new tab"
           className={`${btnOutline} no-underline border-primary/60 text-primary hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-primary`}
         >

@@ -131,7 +131,7 @@ export function HotelModal({ hotel, open = true, onClose }: HotelModalProps) {
               href={hotel.website}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackLinkClick("social_click", hotel.website, `Visit ${hotel.name}`)}
+              onClick={() => trackLinkClick("outbound_referral_click", hotel.website, hotel.websiteLabel ?? `Visit ${hotel.name}`, { referral_type: "accommodation", partner_name: hotel.name, button_location: "hotel_modal" })}
               className={cn(buttonVariants(), "flex-1 gap-1.5 font-semibold")}
             >
               {hotel.websiteLabel ?? "Visit Hotel Website"}

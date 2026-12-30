@@ -138,7 +138,7 @@ export function Hero() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => item.href && trackLinkClick("social_click", item.href, item.label)}
+                  onClick={() => item.href && trackLinkClick("outbound_referral_click", item.href, item.label, { referral_type: item.label.includes("Review") ? "review_profile" : "training_directory", partner_name: item.label, button_location: "homepage_hero_trust" })}
                   className="rounded-md text-center transition-opacity hover:opacity-80 focus-ring-light"
                 >
                   {inner}

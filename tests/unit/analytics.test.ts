@@ -19,6 +19,16 @@ it("records booking item, placement and internal-link status", () => {
   trackBookingClick("/book?item=classic", "Book", "header");
   expect(layer()[0]).toMatchObject({ event: "book_now_click", booking_item: "classic", button_location: "header", outbound: false });
 });
+it("records section, accommodation and referral taxonomy parameters without personal data", () => {
+  trackEvent("section_nav_click", { section_id: "where-to-stay", section_label: "Where to Stay", button_location: "page_section_nav" });
+  trackEvent("accommodation_view", { content_type: "accommodation", interaction_type: "modal_open", partner_name: "Juliana's Hotel" });
+  trackLinkClick("outbound_referral_click", "https://www.example.com/partner", "Visit Partner", { referral_type: "accommodation", partner_name: "Example Hotel" });
+
+  expect(layer()[0]).toMatchObject({ event: "section_nav_click", section_id: "where-to-stay", section_label: "Where to Stay" });
+  expect(layer()[1]).toMatchObject({ event: "accommodation_view", content_type: "accommodation", partner_name: "Juliana's Hotel" });
+  expect(layer()[2]).toMatchObject({ event: "outbound_referral_click", referral_type: "accommodation", partner_name: "Example Hotel", outbound: true });
+});
+
 it("strips query strings and fragments from page_location so URLs cannot leak PII", () => {
   window.history.replaceState({}, "", "/diving?email=alice@example.com&name=Alice#booking-ref");
   trackEvent("chat_open");

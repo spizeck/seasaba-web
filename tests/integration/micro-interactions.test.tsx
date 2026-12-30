@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { act, render } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Pill } from "@/components/ui/pill";
@@ -113,6 +113,22 @@ describe("controls", () => {
       expect(pill.className).toContain("pressable");
       expect(pill.className).toContain("focus-ring");
     }
+  });
+
+
+  it("tracks accommodation modal interest with the selected hotel only", () => {
+    (window as unknown as { dataLayer: unknown[] }).dataLayer = [];
+    render(<HotelPills />);
+    fireEvent.click(screen.getByRole("button", { name: /photos and details for juliana's hotel/i }));
+    const dataLayer = (window as unknown as { dataLayer: Record<string, unknown>[] }).dataLayer;
+    expect(dataLayer.at(-1)).toMatchObject({
+      event: "accommodation_view",
+      content_type: "accommodation",
+      interaction_type: "modal_open",
+      partner_name: "Juliana's Hotel",
+      button_location: "plan_your_trip_accommodations",
+    });
+    expect(JSON.stringify(dataLayer.at(-1))).not.toMatch(/email|name=|booking-reference/i);
   });
 });
 

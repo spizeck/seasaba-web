@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { PageSectionNav } from "@/components/navigation/PageSectionNav";
 
 const ITEMS = Array.from({ length: 10 }, (_, i) => ({
@@ -31,6 +31,37 @@ function setScrollMetrics(
 }
 
 describe("PageSectionNav edge treatment", () => {
+  it("tracks intentional section navigation with the target section only", () => {
+    (window as unknown as { dataLayer: unknown[] }).dataLayer = [];
+    window.HTMLElement.prototype.scrollIntoView = () => {};
+    vi.stubGlobal("matchMedia", () => ({
+      matches: false,
+      media: "",
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      onchange: null,
+      dispatchEvent: () => false,
+    }));
+    render(
+      <>
+        <PageSectionNav items={[{ id: "where-to-stay", label: "Where to Stay" }]} offset={0} />
+        <section id="where-to-stay" />
+      </>
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Where to Stay" }));
+    const dataLayer = (window as unknown as { dataLayer: Record<string, unknown>[] }).dataLayer;
+    expect(dataLayer.at(-1)).toMatchObject({
+      event: "section_nav_click",
+      section_id: "where-to-stay",
+      section_label: "Where to Stay",
+      button_location: "page_section_nav",
+    });
+    expect(JSON.stringify(dataLayer.at(-1))).not.toContain("email");
+  });
+
   it("stays a single scrollable row and keeps pills readable at rest", () => {
     render(<PageSectionNav items={ITEMS} />);
     const el = strip();

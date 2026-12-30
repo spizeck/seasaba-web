@@ -87,7 +87,8 @@ export default function AboutPage() {
             <TrackedOutboundLink
               key={fact.label}
               href={fact.href}
-              eventName="social_click"
+              eventName="outbound_referral_click"
+              eventParams={{ referral_type: "review_profile", partner_name: "Google Reviews", button_location: "about_trust_facts" }}
               buttonText="Google Reviews"
               className={`${cls} block no-underline transition-opacity hover:opacity-80`}
             >
@@ -132,7 +133,8 @@ export default function AboutPage() {
           Sea Saba is listed in the{" "}
           <TrackedOutboundLink
             href={FACILITY_DIRECTORY_URL}
-            eventName="social_click"
+            eventName="outbound_referral_click"
+            eventParams={{ referral_type: "training_directory", partner_name: "SDI/TDI", button_location: "about_accreditations" }}
             buttonText="Official SDI/TDI facility directory"
             className="rounded-md font-medium text-primary underline-offset-4 hover:underline focus-ring"
           >

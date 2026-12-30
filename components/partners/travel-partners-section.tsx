@@ -35,10 +35,10 @@ export function TravelPartnersSection({ partners }: TravelPartnersSectionProps) 
                 className="mt-4 w-full sm:w-auto"
                 onClick={() =>
                   trackLinkClick(
-                    isInternal ? "contact_click" : "social_click",
+                    isInternal ? "contact_click" : "outbound_referral_click",
                     partner.website,
                     isInternal ? "Contact Us" : "Visit Website",
-                    { button_location: "travel_partner_card", partner_name: partner.name }
+                    { referral_type: "travel_partner", button_location: "travel_partner_card", partner_name: partner.name }
                   )
                 }
               >

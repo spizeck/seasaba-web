@@ -32,7 +32,7 @@ export function ConservationPartnersSection({ partners }: ConservationPartnersSe
                   href={partner.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackLinkClick("social_click", partner.website, `Visit ${partner.name}`)}
+                  onClick={() => trackLinkClick("outbound_referral_click", partner.website, `Visit ${partner.name}`, { referral_type: "conservation_partner", partner_name: partner.name, button_location: "conservation_partners" })}
                   aria-label={`Visit ${partner.name} website, opens in a new tab`}
                   className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-primary transition-colors hover:text-primary/80"
                 >
