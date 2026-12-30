@@ -68,10 +68,11 @@ const globalsCss = readFileSync("app/globals.css", "utf8");
 
 it("hides only the closed widget launcher while the homepage hero is in view", () => {
   const rule = globalsCss.match(
-    /html\[data-hero-in-view\]\s*iframe\[title="Webchat Widget"\]\[state="widgetClose"\]\s*{([^}]+)}/
+    /html\[data-hero-in-view\]\s*iframe\[title="Webchat Widget"\]\[state="widgetClose"\]\s*,\s*html\[data-modal-open\]\s*iframe\[title="Webchat Widget"\]\[state="widgetClose"\]\s*{([^}]+)}/
   );
   expect(rule).not.toBeNull();
   expect(rule![1]).toContain("visibility: hidden");
+  expect(rule![1]).toContain("pointer-events: none");
   // No transform lift or !important overrides fighting the vendor styles.
   expect(rule![1]).not.toContain("transform");
   expect(rule![1]).not.toContain("!important");
