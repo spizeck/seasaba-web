@@ -362,16 +362,21 @@
  * injecting. `visibility` (not `display`) keeps the iframe mounted and
  * out of the tab order without touching the vendor's inline-positioned
  * styles; on interior routes and after scrolling past the hero the
- * launcher keeps its normal bottom-right position.
+ * launcher keeps its normal bottom-right position. The same closed-state
+ * suppression applies while any site modal is open (`data-modal-open`) so
+ * the floating launcher cannot intercept dialog controls; an already-open
+ * conversation (`widgetOpen`) remains visible in both cases.
  */
 @media (prefers-reduced-motion: no-preference) {
   iframe[title="Webchat Widget"][state="widgetClose"] {
     transition: opacity 0.2s ease-out, visibility 0.2s;
   }
 }
-html[data-hero-in-view] iframe[title="Webchat Widget"][state="widgetClose"] {
+html[data-hero-in-view] iframe[title="Webchat Widget"][state="widgetClose"],
+html[data-modal-open] iframe[title="Webchat Widget"][state="widgetClose"] {
   visibility: hidden;
   opacity: 0;
+  pointer-events: none;
 }
 
 /*

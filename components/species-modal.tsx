@@ -3,6 +3,7 @@
 import { useEffect, useRef, useCallback } from "react";
 import { X } from "lucide-react";
 import type { SpeciesInfo } from "@/data/species";
+import { useModalOpenAttribute } from "@/lib/use-modal-open";
 
 type Props = {
   species: SpeciesInfo;
@@ -10,6 +11,7 @@ type Props = {
 };
 
 export function SpeciesModal({ species, onClose }: Props) {
+  useModalOpenAttribute();
   const overlayRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);

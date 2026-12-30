@@ -6,6 +6,7 @@ import { X, ExternalLink, Star } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { trackLinkClick } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
+import { useModalOpenAttribute } from "@/lib/use-modal-open";
 
 export interface HotelSpec {
   icon: string;
@@ -28,8 +29,10 @@ interface HotelModalProps {
 }
 
 export function HotelModal({ hotel, onClose }: HotelModalProps) {
+  useModalOpenAttribute();
   const modalRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const titleId = `hotel-modal-title-${hotel.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
   // Focus close button on open; restore focus to the trigger on close.
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -76,13 +79,13 @@ export function HotelModal({ hotel, onClose }: HotelModalProps) {
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm animate-overlay-in motion-reduce:animate-none"
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-      role="dialog"
-      aria-modal="true"
-      aria-label={hotel.name}
     >
       <div
         ref={modalRef}
-        className="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-y-auto rounded-2xl bg-card shadow-2xl animate-rise-in motion-reduce:animate-none sm:max-h-[calc(100dvh-3rem)]"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-y-auto overscroll-contain rounded-2xl bg-card shadow-2xl animate-rise-in motion-reduce:animate-none sm:max-h-[calc(100dvh-3rem)]"
       >
         {/* Close button */}
         <button
@@ -107,15 +110,15 @@ export function HotelModal({ hotel, onClose }: HotelModalProps) {
 
         {/* Content */}
         <div className="flex flex-col gap-4 p-5 sm:p-6">
-          <h2 className="text-lg font-semibold text-foreground">{hotel.name}</h2>
+          <h2 id={titleId} className="text-lg font-semibold text-foreground">{hotel.name}</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">{hotel.description}</p>
 
           {/* Specs grid */}
           <div className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg border border-border/40 bg-muted/20 p-4 text-xs">
             {hotel.specs.map((spec) => (
-              <div key={spec.label} className="flex items-center gap-2 text-muted-foreground">
-                <span className="shrink-0 text-sm leading-none">{spec.icon}</span>
-                <span className="truncate">{spec.label}</span>
+              <div key={spec.label} className="flex min-w-0 items-start gap-2 text-muted-foreground">
+                <span aria-hidden="true" className="shrink-0 text-sm leading-none">{spec.icon}</span>
+                <span className="min-w-0 break-words">{spec.label}</span>
               </div>
             ))}
           </div>
@@ -143,7 +146,7 @@ export function HotelModal({ hotel, onClose }: HotelModalProps) {
             </a>
             <button
               onClick={onClose}
-              className="inline-flex items-center justify-center rounded-md border border-border/60 px-4 py-2 text-sm font-medium text-muted-foreground pressable hover:bg-muted focus-ring"
+              className="inline-flex min-h-10 items-center justify-center rounded-md border border-border/60 px-4 py-2 text-sm font-medium text-muted-foreground pressable hover:bg-muted focus-ring"
             >
               Close
             </button>

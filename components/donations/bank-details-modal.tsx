@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Check, Copy, X } from "lucide-react";
 import type { DonationRecipient } from "@/data/donations";
+import { useModalOpenAttribute } from "@/lib/use-modal-open";
 
 /**
  * Dialog showing a donation recipient's own bank-transfer details (#195).
@@ -19,6 +20,7 @@ export function BankDetailsModal({
   recipient: DonationRecipient;
   onClose: () => void;
 }) {
+  useModalOpenAttribute();
   const modalRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
