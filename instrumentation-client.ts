@@ -2,6 +2,7 @@ import * as Sentry from "@sentry/nextjs";
 import {
   isSentryActive,
   sanitizeSentryEvent,
+  sentryDataCollection,
   sentryDeploymentEnv,
   sentryDsn,
 } from "@/lib/sentry";
@@ -26,14 +27,8 @@ Sentry.init({
   environment: sentryDeploymentEnv() ?? "unknown",
 
   // Privacy baseline: never collect user info, cookies, headers, request/
-  // response bodies or URL query parameters.
-  dataCollection: {
-    userInfo: false,
-    cookies: false,
-    httpHeaders: { request: false, response: false },
-    httpBodies: [],
-    urlQueryParams: false,
-  },
+  // response bodies, URL query parameters, hostnames or integration payloads.
+  dataCollection: sentryDataCollection,
 
   // Error events only — no performance tracing, no Session Replay.
   tracesSampleRate: 0,

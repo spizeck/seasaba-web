@@ -2,6 +2,7 @@ import * as Sentry from "@sentry/nextjs";
 import {
   isSentryActive,
   sanitizeSentryEvent,
+  sentryDataCollection,
   sentryDeploymentEnv,
   sentryDsn,
 } from "@/lib/sentry";
@@ -19,13 +20,7 @@ Sentry.init({
   dsn: sentryDsn(),
   environment: sentryDeploymentEnv() ?? "unknown",
 
-  dataCollection: {
-    userInfo: false,
-    cookies: false,
-    httpHeaders: { request: false, response: false },
-    httpBodies: [],
-    urlQueryParams: false,
-  },
+  dataCollection: sentryDataCollection,
 
   // Error monitoring baseline — no performance tracing.
   tracesSampleRate: 0,

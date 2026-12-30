@@ -1,18 +1,17 @@
 import { test, expect } from "./fixtures";
 
 /**
- * Upstream defect coverage — vercel/next.js E789 (PR #97568, unmerged at
- * next@16.4.6): a POST carrying `Next-Action` + `RSC: 1` headers against an
+ * Upstream defect coverage — vercel/next.js E789 (PR #97568, still unmerged
+ * at next@16.5.3): a POST carrying `Next-Action` + `RSC: 1` headers against an
  * app with zero server actions made the app-page runtime throw
  * `InvariantError: Expected RSC response, got text/plain` and answer 500
  * instead of serving the action handler's own deliberate error. Internet
  * scanner traffic hits this shape in production (POST /index.rsc), and each
  * hit was a server-side Sentry event.
  *
- * `patches/next+16.4.6+002.action-not-found-rsc-404.patch` plus
- * `patches/next+16.4.6+003.preserve-action-status.patch` mirror the
- * upstream fix: serve the `x-nextjs-action-not-found` early return instead
- * of asserting on the content type, while preserving whatever status the
+ * `patches/next+16.5.3.patch` carries the upstream fix: serve the
+ * `x-nextjs-action-not-found` early return instead of asserting on the
+ * content type, while preserving whatever status the
  * action handler set — 400 for a malformed action ID, 409 for a
  * well-formed ID that names no action. When Next.js ships the real fix the
  * patches can be dropped — these tests must keep passing either way.

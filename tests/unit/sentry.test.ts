@@ -12,6 +12,7 @@ import {
   isSentryActive,
   isTranslateStackOverflow,
   sanitizeSentryEvent,
+  sentryDataCollection,
   sentryDeploymentEnv,
   sentryDsn,
   stripUrlSensitiveParts,
@@ -809,13 +810,26 @@ describe("Sentry init files stay an error-only, no-PII baseline", () => {
     }
   });
 
-  it("disables every dataCollection category without default PII", () => {
+  it("uses the shared exhaustive no-PII dataCollection baseline", () => {
+    expect(sentryDataCollection).toEqual({
+      userInfo: false,
+      cookies: false,
+      httpHeaders: { request: false, response: false },
+      httpBodies: [],
+      urlQueryParams: false,
+      graphQL: { document: false, variables: false },
+      genAI: { inputs: false, outputs: false },
+      mcp: { inputs: false, outputs: false },
+      databaseQueryData: false,
+      queues: false,
+      hostName: false,
+      stackFrameVariables: false,
+      frameContextLines: 5,
+    });
+
     for (const [file, text] of initFiles) {
       expect(text, file).not.toContain("sendDefaultPii");
-      expect(text, file).toContain("userInfo: false");
-      expect(text, file).toContain("cookies: false");
-      expect(text, file).toContain("httpBodies: []");
-      expect(text, file).toContain("urlQueryParams: false");
+      expect(text, file).toContain("dataCollection: sentryDataCollection");
       expect(text, file).toContain("beforeSend: sanitizeSentryEvent");
       expect(text, file).toContain("enabled: isSentryActive()");
     }

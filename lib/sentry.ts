@@ -1,4 +1,8 @@
-import type { Breadcrumb, ErrorEvent } from "@sentry/nextjs";
+import type {
+  Breadcrumb,
+  ErrorEvent,
+  ExhaustiveDataCollection,
+} from "@sentry/nextjs";
 
 /**
  * Centralized Sentry activation + privacy decisions (#129).
@@ -39,6 +43,32 @@ export function sentryDsn(): string | undefined {
 export function isSentryActive(): boolean {
   return sentryDeploymentEnv() === "production" && sentryDsn() !== undefined;
 }
+
+/**
+ * Shared no-PII collection baseline for browser and server init.
+ *
+ * `ExhaustiveDataCollection` is deliberate: Sentry adds collection categories
+ * in minor releases, and this type makes the build fail until each new
+ * category is consciously accepted or disabled. Server-only categories are
+ * inert in the browser but kept here so both surfaces share one posture.
+ * `frameContextLines` preserves the SDK's existing five-line debugging
+ * context; the data categories themselves stay off.
+ */
+export const sentryDataCollection = {
+  userInfo: false,
+  cookies: false,
+  httpHeaders: { request: false, response: false },
+  httpBodies: [],
+  urlQueryParams: false,
+  graphQL: { document: false, variables: false },
+  genAI: { inputs: false, outputs: false },
+  mcp: { inputs: false, outputs: false },
+  databaseQueryData: false,
+  queues: false,
+  hostName: false,
+  stackFrameVariables: false,
+  frameContextLines: 5,
+} satisfies ExhaustiveDataCollection;
 
 /**
  * Drop the query string and fragment from a URL while keeping origin + path.

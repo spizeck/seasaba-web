@@ -15,7 +15,7 @@ import { test, expect, waitForHydration } from "./fixtures";
 // the chunks the runtime awaits so its `TURBOPACK.push` fires from a
 // setTimeout task (still eagerly capturing `document.currentScript`, exactly
 // like the real push does) instead of synchronously during script evaluation.
-// With the patched `getAssetPrefix` (patches/next+16.3.5.patch, the upstream
+// With the patched `getAssetPrefix` (patches/next+16.5.3.patch, the upstream
 // PR #91452 fallback), bootstrap recovers via the last `/_next/` script and
 // hydration completes; unpatched, the invariant throws and this test fails on
 // both the hydration wait and the fixture's pageerror teardown.
