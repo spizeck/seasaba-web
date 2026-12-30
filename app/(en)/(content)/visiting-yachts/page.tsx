@@ -575,9 +575,9 @@ export default function VisitingYachtsPage() {
           <h2 className="text-xl font-semibold text-foreground">Tanks, Fills &amp; Equipment</h2>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          For dives with us, equipment is easy: tanks and weights are part of the diving, full
-          rental packages cover BCD, regulator, wetsuit, mask, and fins, and rental dive
-          computers are available. Sea Saba fills its own cylinders for our trips, both air and{" "}
+          For dives with us, equipment is easy: tanks and weights are part of the diving. Full
+          rental gear includes a {OPERATIONS.rentalGear.fullSet}. On scheduled trips, if you
+          only need a computer, you can rent one for ${OPERATIONS.rentalGear.computerPerDayUsd} per day. Sea Saba fills its own cylinders for our trips, both air and{" "}
           {OPERATIONS.nitroxBlend} Nitrox. Certified Nitrox divers get complimentary Nitrox on
           qualifying dives.
         </p>

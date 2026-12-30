@@ -37,6 +37,12 @@ export const OPERATIONS = {
   nitroxBlend: "32%",
   /** Every dive trip departs from and returns to Fort Bay Harbor. */
   harbor: "Fort Bay Harbor",
+  /** Rental gear facts from approved Canon. Full gear includes a dive computer. */
+  rentalGear: {
+    fullSet: "BCD, regulator, 3mm wetsuit, mask, fins, and dive computer",
+    /** Standalone dive computer rental, for guests using their own other gear. */
+    computerPerDayUsd: 15,
+  },
   /**
    * Refresher guidance (owner-confirmed): a refresher is recommended once a
    * guest has been out of the water more than `recommendedAfterYears` year(s)

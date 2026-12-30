@@ -9,7 +9,7 @@ keeps its own wording and context.
 
 | Source | Owns |
 | --- | --- |
-| `data/operations.ts` | `OPERATIONS` (founding year, recreational guide ratio, nitrox blend, harbor, refresher thresholds, junior-diver private-guide guidance, conservation fees), `DIVE_PRODUCTS` and `CRUISE_PRODUCTS` (slugs, Checkfront ids, schedules, `diveSlots`, requirements, nitrox policy, capacity), `BOOKABLE_PRODUCTS` (combined `/book?item=` registry), `CHECKFRONT_EXTRA_ITEMS`, `CHECKFRONT_ALL_ITEM_IDS`, `INQUIRY_TYPES` (`/contact?interest=` routing plus per-inquiry `fields`/`partyLabel` driving the contact form's progressive contextual fields), `resolveBookingItem` (`/book?item=` validation) |
+| `data/operations.ts` | `OPERATIONS` (founding year, recreational guide ratio, nitrox blend, harbor, refresher thresholds, junior-diver private-guide guidance, conservation fees, rental gear), `DIVE_PRODUCTS` and `CRUISE_PRODUCTS` (slugs, Checkfront ids, schedules, `diveSlots`, requirements, nitrox policy, capacity), `BOOKABLE_PRODUCTS` (combined `/book?item=` registry), `CHECKFRONT_EXTRA_ITEMS`, `CHECKFRONT_ALL_ITEM_IDS`, `INQUIRY_TYPES` (`/contact?interest=` routing plus per-inquiry `fields`/`partyLabel` driving the contact form's progressive contextual fields), `resolveBookingItem` (`/book?item=` validation) |
 | `lib/constants.ts` | `SITE_*`, `BOOKING_URL`, `CONTACT` (phone/WhatsApp/email/address), `SOCIAL_LINKS`, `OG_IMAGE`, `NAV_ITEMS` |
 | `lib/contact.ts` | Contact-form field limits and the inquiry email builders (subject, structured body, `mailto:` URI). The form opens the visitor's own email app addressed to `CONTACT.email` — server-side sending was removed because a common `From` address collapsed all visitors into one Respond.io contact. Direct Respond.io ingestion is deferred pending a plan upgrade; see issue #104. WhatsApp stays a client-side handoff |
 | `lib/respond-io.ts` + `components/respond-io-widget.tsx` | Website Chat channel — the native Respond.io launcher (channel `451154`, public widget cId via `NEXT_PUBLIC_RESPOND_IO_CID`) injected after window load. Widget appearance, pre-chat fields, popup message, workflow routing, and launcher position are Respond.io dashboard settings (Alignment / Vertical / Horizontal Spacing), not website code — no JS writes `transform`, `right`, or `bottom` on the widget iframe; the only stylesheet positioning touch is one fixed `translate(18px, 18px) !important` nudge toward the corner (skipped for `state="widgetOpen"` at viewport widths ≤600px, where the vendor renders the panel edge-to-edge). Per-visitor identity is handled inside the widget's own iframe. `app/globals.css` also clips the launcher's transparent hit area — scoped to `data-launcher-only`, which the `lib/respond-io.ts` watcher (started by `respond-io-widget.tsx`) sets while the iframe measures launcher-sized (~90x90); the promotional prompt reuses the same `state="widgetClose"` iframe at ~330x178, so keying off `state` alone would clip the prompt. On the homepage the closed launcher (and greeting popup, same iframe) is hidden while the `[data-hero]` hero region is in view — `respond-io-widget.tsx` toggles `data-hero-in-view` on `<html>` via IntersectionObserver and `app/globals.css` hides `iframe[state="widgetClose"]`; an open conversation (`widgetOpen`) is never hidden, and other routes show the launcher normally |
@@ -20,7 +20,7 @@ keeps its own wording and context.
 | `lib/community-support/` | Wire contract shared with sea-saba-ops#148 (`contract.ts` — pure, client-safe) and the server-only backend client (`server.ts` — env-gated submit; no recipient reads — donation content stays in `data/donations.ts`). See docs/COMMUNITY_SUPPORT.md |
 | `app/api/support-requests/route.ts` | First-party submission boundary for the `/donate` request form: validates, rejects honeypot/oversize bodies, sanitizes the idempotency key, forwards to the backend with the server-only ingest key, and maps failures onto a safe `validation`/`rate_limited`/`unavailable` vocabulary. Never logs request bodies or applicant PII |
 | `app/(en)/(content)/terms/page.tsx` | Deposit, cancellation, reschedule, refund, safety-cancellation, private charter, course, and multi-day package policy — the canonical legal terms. Reconciled against approved public Sea Saba Canon; other pages link to its `termsAnchors` sections |
-| Checkfront | Live availability, bookable inventory, transactional pricing. The site intentionally shows no prices; `/book` links into Checkfront |
+| Checkfront | Live availability, bookable inventory, transactional pricing. The site intentionally shows no package or trip prices; `/book` links into Checkfront. The one rental rate shown is the standalone dive computer (see the dive-computer rule below) |
 
 ## Updating a fact
 
@@ -95,8 +95,10 @@ wording needs owner sign-off — the code change is one line, the decision is no
 - **`OPERATIONS.maxRecreationalDiversPerGuide`** applies to recreational
   guided dives only (owner-confirmed). Course ratios on `/courses` are
   separate, course-specific facts.
-- **Dive computers are required** for diving with Sea Saba; rental computers
-  are available (owner-confirmed — `/plan-your-trip` wording reflects this).
+- **Dive computers are required** for diving with Sea Saba. Full rental gear
+  includes one, and a computer can be rented on its own (approved Canon). Use
+  `OPERATIONS.rentalGear`; its daily rate is a deliberate exception to the
+  no-prices rule. Dive package prices stay off the site.
 - **Taxi pickup times** — `DIVE_PRODUCTS.*.schedule.taxiPickup` is the time
   pickups BEGIN, not a guaranteed per-guest pickup time. Guests must be
   ready by that time; actual taxi arrival varies with the route and pickup

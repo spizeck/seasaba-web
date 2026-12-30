@@ -618,7 +618,10 @@ export default function PlanYourTripPage() {
                 Motion sickness medication if needed
               </li>
             </ul>
-            <p className="mt-4 text-xs text-muted-foreground">Rental equipment is available, including BCD, regulator, wetsuit, mask, fins, and dive computer.</p>
+            <p className="mt-4 text-xs text-muted-foreground">
+              Full rental gear includes a {OPERATIONS.rentalGear.fullSet}. You can also rent a dive
+              computer on its own for ${OPERATIONS.rentalGear.computerPerDayUsd} per day.
+            </p>
           </div>
         </div>
       </section>

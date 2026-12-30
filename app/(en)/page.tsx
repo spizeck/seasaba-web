@@ -170,8 +170,8 @@ const HOMEPAGE_FAQS = [
     answer: (
       <>
         Complimentary taxi pickup anywhere on Saba, tanks, weights, and an
-        experienced dive guide are included. {OPERATIONS.guideRatioStatement} Rental equipment
-        and dive computers are available. A conservation contribution of{" "}
+        experienced dive guide are included. {OPERATIONS.guideRatioStatement} Full rental gear,
+        including a dive computer, is available to rent. A conservation contribution of{" "}
         ${OPERATIONS.conservationFees.marineParkPerDiveUsd + OPERATIONS.conservationFees.chamberContributionPerDiveUsd}{" "}
         per diver, per dive applies. See our{" "}
         <Link href="/diving" className="font-medium text-primary hover:underline underline-offset-4">diving page</Link>{" "}
