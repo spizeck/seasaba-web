@@ -38,22 +38,17 @@ Cookiebot script itself is deployed through GTM, not through Next.js.
 > Repository-side, `connect-src` must also permit `https://bat.bing.net` —
 > UET posts its consent default/update there (`/actionp`) — added in #169.
 >
-> **Residual issue (audit-verified):** `bat.js` still loads its
-> **UET-Insights Clarity sidecar** — `clarity.ms/tag/uet/187264257` →
-> `clarity.js` → `*.clarity.ms/collect` + `CLID`/`MUID` — in every consent
-> state (blocking `bat.bing.com` removes all `clarity.ms` traffic; the gated
-> Clarity GTM tag itself is correctly suppressed). No first-party
-> `_clck`/`_clsk` are written and `consentv2` reports denied/denied, but
-> session telemetry still flows pre-consent. The UET-Insights toggle must
-> be disabled at its source (Microsoft Ads / Clarity integration settings)
-> and the dashboard state re-verified — `scripts/consent-audit.mjs` fails
-> until `clarity.ms/tag/uet` stops loading in denied states.
+> **UET Clarity sidecar resolved (2026-12-12).** In **Microsoft Advertising →
+> UET tags → tag 187264257 → Edit UET tag**, keep **Enable Microsoft Clarity**
+> off. The separate **Insights** setting was already disabled and did not
+> control the sidecar. See §2.5 for the root cause and §2.6 for the
+> independent GTM Clarity path.
 >
-> Verified behavior: denied/no-choice → Clarity denied/denied, no
-> `_clck`/`_clsk`, no Meta requests; Allow All → Clarity granted/granted
-> and normal cookies appear. Re-verify any change with
-> `node scripts/consent-audit.mjs` (three consent states, fresh contexts —
-> it distinguishes denied-state signaling from consented tracking).
+> Production Chromium: `none: PASS`, `decline: PASS`. **Allow All** granted
+> Statistics and Marketing and produced Microsoft Ads cookies; no Clarity
+> requests or `_clck`/`_clsk` were observed even after acceptance. Re-run
+> `node scripts/consent-audit.mjs` after any change (three fresh contexts;
+> the accept result is informational, so inspect requests and cookies).
 
 ---
 
@@ -234,14 +229,14 @@ Likewise the UET custom-event and purchase tags carry no additional
 consent check — they push through `uetq`, which already carries the denied
 state, so their events are sent denied (`asc=D`) rather than suppressed.
 
-**UET Insights sidecar — residual issue.** `bat.js` still requests
-`clarity.ms/tag/uet/187264257?conversions=1` in every consent state
-(verified: blocking `bat.bing.com` removes *all* `clarity.ms` traffic),
-which pulls `clarity.js`, `*.clarity.ms/collect` telemetry and `CLID`/`MUID`
-cookies. The UET-Insights toggle was switched off in the dashboard but the
-sidecar still loads — re-verify the toggle location (Microsoft Ads ⇄
-Clarity integration settings) and propagation. `scripts/consent-audit.mjs`
-fails denied states until this request disappears.
+**UET Clarity sidecar — resolved.** The vendor response at
+`bat.bing.com/p/action/187264257.js` previously injected
+`clarity.ms/tag/uet/187264257?conversions=1` in every consent state.
+Turning off **Enable Microsoft Clarity** on the **Edit UET tag** page
+removed that block by 15:57 UTC on 2026-12-12. Keep this setting off;
+do not disable the UET base tag or rely on the separate **Insights**
+setting. After changes, verify that denied states pass and that the
+UET Clarity loader is absent even on Allow All.
 
 **Existing Microsoft purchase tag:** fires with `EventAction: purchase`,
 Checkfront revenue, `USD`, booking transaction ID — unchanged; its events
@@ -256,9 +251,10 @@ container, #167):
 (`__cvt_MQDKZ`, project `xq4re63wsc`) has no Consent Mode awareness — it
 injects `clarity.ms/tag/xq4re63wsc` whenever it fires — so it carries the
 `analytics_storage` Additional Consent Check from §2.4. Denied → the tag
-never executes: no `clarity.js`, no `_clck`/`_clsk`, no
-`*.clarity.ms/collect`, no cookie-sync pixels, and no
-`clarity.ms/tag/uet/…` loader. Granted → the tag fires normally.
+should not execute: no `clarity.js`, no `_clck`/`_clsk`, and no
+`*.clarity.ms/collect` from this tag. Granted → the tag is eligible to
+fire if configured and published. The UET Clarity loader is controlled
+separately (see §2.5).
 
 **B. Clarity Consent API v2 tags.** Even with the tag gated, explicit
 `consentv2` commands keep Clarity's own consent model aligned with
@@ -278,14 +274,16 @@ loads Clarity outside the gated tag):
   so an Allow-All maps to granted/granted and a withdrawal maps back to
   denied/denied.
 
-**C. Project-level settings.** In the Clarity dashboard: **Cookies OFF**
-(so even a loaded `clarity.js` cannot persist identifiers without consent)
-and **UET Insights disabled** — intended to remove the
-`clarity.ms/tag/uet` sidecar, though the audit still observes it loading
-via `bat.js` (see §2.5 residual issue).
+**C. Project-level settings.** The Clarity dashboard previously showed
+**Cookies OFF** and **UET Insights disabled**. Neither replaces the
+GTM gate or the Microsoft Advertising toggle in §2.5.
 
-Verified: denied → Clarity reports denied/denied and `_clck`/`_clsk` stay
-absent; Allow All → granted/granted and normal cookies appear.
+On 2026-12-12, production Chromium observed no Clarity requests and no
+`_clck`/`_clsk` in any state, including after verified Allow All.
+The probe did not establish why the separate GTM tag did not load.
+If standalone Clarity is wanted, inspect the published GTM tag and its
+trigger; verify it loads only with the required consent. Do not
+re-enable the UET Clarity linkage to restore it.
 
 ### 2.7 Meta Pixel Consent
 
@@ -412,7 +410,7 @@ running each case against the live GTM Preview + production deployment.
 | A | No interaction with banner | Necessary functions work; all four consent signals denied; UET reports denied; no Meta marketing cookies; no persistent Clarity cookies; no non-essential analytics cookies | ☐ |
 | B | Reject all | Denied state persists; GA4/ad tags behave as denied; Microsoft consent denied; Meta revoked; Clarity denied/no-cookie; booking still works | ☐ |
 | C | Accept statistics only | `analytics_storage` granted; `ad_storage`/`ad_user_data`/`ad_personalization` denied; GA4 permitted; ad tags denied; Clarity matches chosen category; Meta denied | ☐ |
-| D | Accept all | All four signals granted; UET granted; Meta receives consent; Clarity granted; GA4/ad tags operate normally | ☐ |
+| D | Accept all | All four signals granted; UET granted without the Clarity sidecar; verify consented traffic for each enabled GTM tag, including standalone Clarity only if enabled | ☐ |
 | E | Withdraw consent (via Cookie Settings button) | Update fires immediately; future behavior denied; no duplicate PageView/conversion; Cookiebot records new choice | ☐ |
 | F | Returning visitor (saved consent) | Saved consent applies before tags execute; banner does not reappear unnecessarily; no race condition creates marketing cookies before restore | ☐ |
 
