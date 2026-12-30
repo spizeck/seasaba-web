@@ -80,3 +80,10 @@ test("PageHero on /about keeps title and subtitle inside the viewport at narrow 
     expect(g.subRight).toBeLessThanOrEqual(width + 0.5);
   }
 });
+
+test("Plan Your Trip hero preload carries high fetch priority", async ({ request }) => {
+  const html = await (await request.get("/plan-your-trip")).text();
+  const preload = html.match(/<link[^>]+rel="preload"[^>]+juancho-airport-approach-saba[^>]*>/i)?.[0];
+  expect(preload, "missing hero image preload").toBeTruthy();
+  expect(preload).toContain('fetchPriority="high"');
+});
