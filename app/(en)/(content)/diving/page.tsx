@@ -26,7 +26,7 @@ export const metadata = createMetadata({
 const CHAD_NUTTALL = TEAM_MEMBER_BY_SLUG["chad-nuttall"];
 
 const TRUST_SIGNALS = [
-  { icon: Users, label: "Small Groups", sublabel: `Recreational dives: max ${OPERATIONS.maxRecreationalDiversPerGuide} per guide` },
+  { icon: Users, label: "Small Groups", sublabel: `Normally up to ${OPERATIONS.maxRecreationalDiversPerGuide} certified divers per guide` },
   { icon: Bus, label: "Complimentary Taxi Shuttle", sublabel: "Anywhere on Saba" },
   { icon: Droplets, label: `Free ${OPERATIONS.nitroxBlend} Nitrox`, sublabel: "For Nitrox-certified divers" },
   { icon: Award, label: `Since ${OPERATIONS.establishedYear}`, sublabel: "Saba's only continuously operating dive center" },
@@ -306,7 +306,7 @@ export default function DivingPage() {
           <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Complimentary taxi pickup anywhere on Saba</span></li>
           <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Free {OPERATIONS.nitroxBlend} Nitrox for certified divers</span></li>
           <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Saba&apos;s only continuously operating dive center since {OPERATIONS.establishedYear}</span></li>
-          <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Maximum {OPERATIONS.maxRecreationalDiversPerGuide} divers per guide on recreational dives</span></li>
+          <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>{OPERATIONS.guideRatioStatement}</span></li>
           <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Large stable catamarans with shade and marine heads</span></li>
           <li className="flex items-start gap-2"><span className="text-primary">✓</span><span>Equipment rinsed and delivered back to your accommodation</span></li>
         </ul>

@@ -108,8 +108,8 @@ export default async function BookPage({ searchParams }: BookPageProps) {
                 Fuel surcharge
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                A $10 fuel surcharge currently applies once per recreational
-                diver, per reservation, whether you dive for a single day or
+                A $10 fuel surcharge currently applies once per eligible
+                recreational diver, per reservation, whether you dive for a single day or
                 several, to offset elevated fuel costs. The surcharge does not
                 apply to courses or to local residents. Additional fees and surcharges are covered in
                 our{" "}

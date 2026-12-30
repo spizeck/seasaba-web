@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
+import HomePage from "@/app/(en)/page";
 import BookPage from "@/app/(en)/book/page";
+import AboutPage from "@/app/(en)/(content)/about/page";
 import CoursesPage from "@/app/(en)/(content)/courses/page";
 import DivingPage from "@/app/(en)/(content)/diving/page";
 import PlanYourTripPage from "@/app/(en)/(content)/plan-your-trip/page";
@@ -32,7 +34,9 @@ describe("canonical terms", () => {
     expect(text).toMatch(/balance is due 14 days before/);
     expect(text).toMatch(/more than 14 days before departure, the 50% deposit is forfeited/);
     expect(text).toMatch(/14 days or less before departure.*non-refundable/);
-    expect(text).toMatch(/Charters already confirmed keep the terms agreed at booking/);
+    expect(text).toMatch(/new charter reservations made from January 1, 2027, where it was published and disclosed at booking/);
+    expect(text).toMatch(/Existing charter reservations keep the terms agreed at booking/);
+    expect(text).toMatch(/whatever the number of guests, unless a separate group contract has been explicitly agreed/);
     expect(text).not.toMatch(/25%|30 days/);
   });
 
@@ -41,6 +45,7 @@ describe("canonical terms", () => {
     expect(text).toMatch(/deposit equals the retail cost of the required eLearning and never exceeds the total course price/);
     expect(text).toMatch(/courses without eLearning, the deposit is 25%/);
     expect(text).toMatch(/considered delivered and the corresponding deposit is non-refundable/);
+    expect(text).toMatch(/delivered eLearning is deducted once, and the 5% administrative fee is then calculated on the remaining refundable balance/);
   });
 
   it("allows one non-diving day in total per multi-day package", () => {
@@ -58,6 +63,21 @@ describe("canonical terms", () => {
     expect(text).toMatch(/own travel plans change/);
   });
 
+  it("applies charter terms to large charters without a group contract", () => {
+    expect(textOf(<TermsPage />)).toMatch(/Private charters follow the Private Charters terms above, even with eight or more guests, unless a separate group contract/);
+  });
+
+  it("limits new surcharges on existing reservations and protects base prices", () => {
+    const text = textOf(<TermsPage />);
+    expect(text).toMatch(/existing reservation only where permitted by applicable law and the terms of that reservation/);
+    expect(text).toMatch(/notify affected customers and disclose the charge/);
+    expect(text).toMatch(/base price agreed for an existing reservation does not change/);
+  });
+
+  it("exempts safety cancellations from the 5% fee under Refunds", () => {
+    expect(textOf(<TermsPage />)).toMatch(/It does not apply when Sea Saba cancels for safety/);
+  });
+
   it("keeps force majeure from overriding safety-cancellation refunds", () => {
     expect(textOf(<TermsPage />)).toMatch(/Nothing in this section overrides a guest's right to reschedule or receive a refund when Sea Saba cancels for safety/);
   });
@@ -67,8 +87,8 @@ describe("other pages agree with the terms", () => {
   it("describes the package rest day as a total on the booking page", async () => {
     const text = textOf(await bookPage());
     expect(text).toMatch(/reservations made from January 1, 2027, each package can include one non-diving day in total/);
-    expect(text).toMatch(/\$10 fuel surcharge currently applies once per recreational diver, per reservation/);
-    expect(text).toMatch(/does not apply to courses/);
+    expect(text).toMatch(/\$10 fuel surcharge currently applies once per eligible recreational diver, per reservation/);
+    expect(text).toMatch(/does not apply to courses or to local residents/);
   });
 
   it("links to the canonical policy sections instead of restating them", async () => {
@@ -90,6 +110,16 @@ describe("other pages agree with the terms", () => {
         `/terms#${termsAnchors.multiDayPackages}`,
       ])
     );
+  });
+
+  it("uses the approved guide-ratio wording everywhere and never an absolute limit", async () => {
+    const pages = [<AboutPage key="a" />, <DivingPage key="d" />, <VisitingYachtsPage key="v" />, await HomePage()];
+    for (const page of pages) {
+      const text = textOf(page);
+      expect(text).toContain("We normally operate with a maximum of eight certified divers per guide.");
+      expect(text).not.toMatch(/maximum 8|max 8|maintain a maximum/i);
+      expect(text).not.toMatch(/exceptional arrangement|by exception/i);
+    }
   });
 
   it("presents eight charter guests as a recommendation", () => {

@@ -54,13 +54,13 @@ export default function TermsPage() {
         <section id={termsAnchors.privateCharters} className="scroll-mt-40">
           <h2 className="text-xl font-semibold text-foreground">Private Charters</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
-            <li>One policy covers all private charters: private diving charters, private sunset cruises, Sea Saba vessel charters for visiting yachts, and yacht tender charters.</li>
+            <li>One policy covers all private charters: private diving charters, private sunset cruises, Sea Saba vessel charters for visiting yachts, and yacht tender charters. It applies whatever the number of guests, unless a separate group contract has been explicitly agreed.</li>
             <li>A 50% non-refundable deposit is required to confirm your reservation. The remaining balance is due 14 days before the scheduled departure.</li>
             <li>If you cancel more than 14 days before departure, the 50% deposit is forfeited. Any amount paid above the deposit is refundable, less the 5% administrative fee described under Refunds.</li>
             <li>Cancellations made 14 days or less before departure, no-shows, and missed departures are non-refundable.</li>
             <li>Rescheduling and itinerary changes are subject to availability and Sea Saba&apos;s discretion. A change to your own travel or yacht itinerary, including one caused by weather, does not by itself qualify for a safety-related refund.</li>
             <li>If Sea Saba determines that it cannot safely operate, guests may reschedule or receive a refund of amounts paid for the affected services.</li>
-            <li>This policy applies to new charter reservations made after it was published here. Charters already confirmed keep the terms agreed at booking.</li>
+            <li>This policy applies to new charter reservations made from January 1, 2027, where it was published and disclosed at booking. Existing charter reservations keep the terms agreed at booking.</li>
           </ul>
         </section>
 
@@ -79,7 +79,7 @@ export default function TermsPage() {
             <li>For courses that require eLearning, the deposit equals the retail cost of the required eLearning and never exceeds the total course price. For courses without eLearning, the deposit is 25%.</li>
             <li>The remaining balance is due 14 days before the course start date.</li>
             <li>Required digital eLearning materials are included in the course price and issued by Sea Saba after booking. They are non-transferable. Once eLearning access has been assigned, it is considered delivered and the corresponding deposit is non-refundable.</li>
-            <li>Cancellations made more than 30 days before the course start date are refundable, less any delivered digital materials and the applicable 5% administrative fee.</li>
+            <li>Cancellations made more than 30 days before the course start date are refundable. The cost of any delivered eLearning is deducted once, and the 5% administrative fee is then calculated on the remaining refundable balance.</li>
             <li>Cancellations made within 30 days of the course start date will result in forfeiture of the deposit.</li>
             <li>Cancellations made within 7 days of the course start date are non-refundable.</li>
             <li>Rescheduling is subject to instructor availability and training agency requirements. Training affected by weather is normally rescheduled rather than cancelled.</li>
@@ -101,7 +101,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-xl font-semibold text-foreground">Group Travel & Group Contracts</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
-            <li>Group bookings include reservations for eight (8) or more guests and any reservation receiving contracted group pricing, held inventory, or group-specific discounts.</li>
+            <li>Group bookings include reservations for eight (8) or more guests and any reservation receiving contracted group pricing, held inventory, or group-specific discounts. Private charters follow the Private Charters terms above, even with eight or more guests, unless a separate group contract has been explicitly agreed.</li>
             <li>Because group travel requires Sea Saba and our hotel partners to reserve accommodations, transportation, staffing, and diving capacity well in advance, each group booking is governed by its own group contract. The standard individual cancellation policies on this page do not automatically apply to contracted groups.</li>
             <li>An initial non-refundable deposit is required to secure group space and pricing. It is credited toward the final invoice. Additional deposits, finalized rooming lists, and final payment deadlines are outlined in the applicable group contract.</li>
             <li>Any flexibility, credits, refunds, or application of amounts toward services is determined by the group contract.</li>
@@ -177,8 +177,8 @@ export default function TermsPage() {
             <li>Sea Saba reserves the right to introduce, adjust, or discontinue additional fees and surcharges when necessary to address changes in operating costs, regulatory requirements, or fees imposed by third parties.</li>
             <li>Such charges may include, but are not limited to, fuel surcharges, port and harbor fees, government-imposed fees, environmental or conservation charges, transportation-related fees, and other extraordinary or externally imposed operating expenses.</li>
             <li>These charges may be assessed per person, per reservation, per activity, or on another reasonable basis appropriate to the expense being recovered.</li>
-            <li>Where permitted by applicable law and the terms of the reservation, additional fees or surcharges may apply to both new and existing reservations, including reservations made before the surcharge was introduced. Sea Saba will make reasonable efforts to notify affected customers of new or adjusted charges before the applicable service is provided.</li>
-            <li>Existing reservations keep their agreed base prices.</li>
+            <li>Additional fees or surcharges may apply to an existing reservation only where permitted by applicable law and the terms of that reservation. Sea Saba will notify affected customers and disclose the charge before the applicable service is provided.</li>
+            <li>The base price agreed for an existing reservation does not change.</li>
             <li>Any applicable additional fees will be disclosed separately or otherwise clearly identified. Sea Saba may reduce or remove surcharges when the circumstances justifying them change.</li>
           </ul>
         </section>
@@ -187,7 +187,7 @@ export default function TermsPage() {
           <h2 className="text-xl font-semibold text-foreground">Refunds</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
             <li>Approved refunds will be issued to the original payment method whenever possible.</li>
-            <li>Where the 5% administrative fee applies, it is calculated on the amount being refunded. It covers payment processing, booking administration, and associated transaction costs.</li>
+            <li>Where the 5% administrative fee applies, it is calculated on the amount being refunded. It covers payment processing, booking administration, and associated transaction costs. It does not apply when Sea Saba cancels for safety.</li>
             <li>Refund processing times vary by financial institution and payment provider and may take 5–10 business days to appear.</li>
           </ul>
         </section>

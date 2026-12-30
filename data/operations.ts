@@ -21,6 +21,12 @@ export const OPERATIONS = {
    * scope). Course ratios are course-specific and live on the courses page.
    */
   maxRecreationalDiversPerGuide: 8,
+  /**
+   * Owner-approved public wording for the ratio above. Management may approve
+   * exceptional arrangements, but never advertise that as a bookable option.
+   */
+  guideRatioStatement:
+    "We normally operate with a maximum of eight certified divers per guide.",
   /** Maximum Scuba Diver-certified guests per private guide. */
   maxScubaDiversPerPrivateGuide: 3,
   /** Maximum certified divers per dive professional on private charters. */

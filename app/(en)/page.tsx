@@ -170,8 +170,7 @@ const HOMEPAGE_FAQS = [
     answer: (
       <>
         Complimentary taxi pickup anywhere on Saba, tanks, weights, and an
-        experienced dive guide are included. Recreational groups have a maximum of{" "}
-        {OPERATIONS.maxRecreationalDiversPerGuide} divers per guide. Rental equipment
+        experienced dive guide are included. {OPERATIONS.guideRatioStatement} Rental equipment
         and dive computers are available. A conservation contribution of{" "}
         ${OPERATIONS.conservationFees.marineParkPerDiveUsd + OPERATIONS.conservationFees.chamberContributionPerDiveUsd}{" "}
         per diver, per dive applies. See our{" "}

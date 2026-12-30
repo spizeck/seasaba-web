@@ -388,8 +388,8 @@ export default function VisitingYachtsPage() {
           you trouble. Our trips depart from and return to{" "}
           {OPERATIONS.harbor}, so there&apos;s no hotel pickup to coordinate. Just be at the dive
           center about 30 minutes before the boat leaves. Rental equipment is available, a dive
-          computer is required on every dive (rentals available), and groups stay small at a
-          maximum of {OPERATIONS.maxRecreationalDiversPerGuide} divers per guide.
+          computer is required on every dive (rentals available), and groups stay small.{" "}
+          {OPERATIONS.guideRatioStatement}
         </p>
 
         <div className="mt-5 rounded-lg border border-primary/20 bg-primary/5 px-5 py-4">

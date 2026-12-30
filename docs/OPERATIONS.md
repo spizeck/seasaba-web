@@ -66,6 +66,20 @@ wording needs owner sign-off — the code change is one line, the decision is no
   2026-12-29). Individual denial of participation and guest itinerary
   changes are separate cases, and force majeure wording must not override
   the safety-cancellation refund right.
+- **Private charter terms** — apply to new reservations made from January 1,
+  2027 where published and disclosed at booking, whatever the guest count,
+  unless a separate group contract is explicitly agreed (owner-confirmed
+  2026-12-29).
+- **Course refunds** — deduct delivered eLearning once, then calculate the 5%
+  fee on the remaining refundable balance (owner-confirmed 2026-12-29).
+- **Surcharges** — the $10 fuel surcharge applies once per eligible
+  recreational diver per reservation; local residents and courses are
+  exempt. Existing reservations keep their base price, and may only take an
+  added surcharge where law and their terms permit, with notice and
+  disclosure (owner-confirmed 2026-12-29).
+- **Guide ratio wording** — use `OPERATIONS.guideRatioStatement`. Exceptions
+  are at management's discretion and are never advertised
+  (owner-confirmed 2026-12-29).
 - **Private charter capacity** — eight guests is a recommendation, not a
   limit. Keep `DIVE_PRODUCTS.private.capacity` worded that way.
 - **Technical diving** — guided technical dives and three TDI courses
