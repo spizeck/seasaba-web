@@ -8,6 +8,7 @@ import { DIVE_SITES, diveSitePath } from "@/data/dive-site-videos";
 import { PROFILE_MEMBERS, teamMemberProfilePath } from "@/data/team";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
+import { metadata as planYourTripMetadata } from "@/app/(en)/(content)/plan-your-trip/page";
 
 const CANONICAL_ROUTES = [
   "/",
@@ -35,6 +36,14 @@ it("creates canonical website metadata without query parameters", () => {
   expect(result.robots).toEqual({ index: false, follow: true });
   expect(result.openGraph).toMatchObject({ url: "https://www.seasaba.com/book", title: "Book", siteName: "Sea Saba" });
 });
+it("positions plan-your-trip metadata for high-intent diving travel without dropping trip-planning intent", () => {
+  expect(planYourTripMetadata.title).toBe("Plan a Saba Diving Trip: Flights, Ferries & Hotels");
+  expect(planYourTripMetadata.description).toContain("flights and ferries");
+  expect(planYourTripMetadata.description).toContain("where to stay");
+  expect(planYourTripMetadata.description).toContain("when to visit");
+  expect(planYourTripMetadata.description).toContain("diving trip");
+});
+
 it("indexes clean pages but honors explicit noindex", () => {
   expect(createMetadata({ title: "Home" }).robots).toBeUndefined();
   expect(createMetadata({ title: "Page", searchParams: {} }).robots).toBeUndefined();

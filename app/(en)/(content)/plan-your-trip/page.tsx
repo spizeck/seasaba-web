@@ -17,9 +17,9 @@ import { CONTACT } from "@/lib/constants";
 import { OPERATIONS, bookingHref } from "@/data/operations";
 
 export const metadata = createMetadata({
-  title: "Plan Your Trip to Saba",
+  title: "Plan a Saba Diving Trip: Flights, Ferries & Hotels",
   description:
-    "How to get to Saba, where to stay, when to visit, and what to expect. Everything you need to plan your diving trip to the Caribbean's best-kept secret.",
+    "Plan a Saba diving trip: flights and ferries from St. Maarten, where to stay, when to visit, arrival logistics and what to bring — local guidance from Sea Saba.",
   path: "/plan-your-trip",
 });
 
