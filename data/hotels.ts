@@ -57,7 +57,8 @@ export const HOTELS: Hotel[] = [
       "Perched on the lush slopes of Booby Hill, El Momo Cottages is a peaceful retreat surrounded by tropical gardens and sweeping Caribbean views. These charming private cottages offer an authentic island experience where nature, tranquility, and warm Saban hospitality take center stage.",
     image: "/images/optimized/el-momo-cottages.webp",
     imageAlt: "El Momo Cottages on the slopes of Booby Hill, Saba",
-    website: "https://elmomocottages.com/",
+    website: "https://www.sabatourism.com/lodging/hotels/el-momo-cottages/",
+    websiteLabel: "View on Saba Tourism",
     specs: [
       { icon: "📍", label: "Booby Hill, Windwardside" },
       { icon: "⏱", label: "15 min to Fort Bay Harbor" },

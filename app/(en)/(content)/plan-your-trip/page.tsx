@@ -283,7 +283,7 @@ export default function PlanYourTripPage() {
                 <h3 className="text-lg font-semibold text-foreground">SXM Airways</h3>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                SXM Airways operates scheduled flights between St. Maarten and Saba aboard the iconic Britten-Norman Islander, offering a classic Caribbean island-hopper experience with reliable regional service.
+                SXM Airways is a St. Maarten-based charter airline offering private and shared charter flights to Saba aboard the iconic Britten-Norman Islander, a classic Caribbean island-hopper aircraft.
               </p>
               <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
                 <span aria-hidden="true">👥</span>
@@ -296,7 +296,7 @@ export default function PlanYourTripPage() {
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-3.5 w-3.5 text-primary" />
-                  Scheduled flights between St. Maarten and Saba
+                  Private and shared charter flights between St. Maarten and Saba
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-3.5 w-3.5 text-primary" />
