@@ -125,6 +125,29 @@ test("homepage: closed launcher hides on hero, appears past it, hides again", as
   await expect.poll(async () => (await launcherState(page))?.visibility).toBe("hidden");
 });
 
+
+test("closed launcher is suppressed while a site modal is open, including mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await hydratedGoto(page, "/plan-your-trip");
+  await page.getByRole("button", { name: /photos and details for juliana's hotel/i }).click();
+  await expect(page.getByRole("dialog", { name: "Juliana's Hotel" })).toBeVisible();
+  await expect.poll(() =>
+    page.evaluate(() => document.documentElement.hasAttribute("data-modal-open"))
+  ).toBe(true);
+
+  await injectLauncher(page);
+  await expect.poll(async () => (await launcherState(page))?.visibility).toBe("hidden");
+
+  // An already-open conversation remains available rather than being hidden.
+  await injectLauncher(page, { state: "widgetOpen", width: 390, height: 700 });
+  await expect.poll(async () => (await launcherState(page))?.visibility).toBe("visible");
+
+  await page.getByRole("button", { name: /close hotel details/i }).click();
+  await expect(page.getByRole("dialog", { name: "Juliana's Hotel" })).toHaveCount(0);
+  await injectLauncher(page);
+  await expect.poll(async () => (await launcherState(page))?.visibility).toBe("visible");
+});
+
 test("an open conversation is never forcibly hidden on the hero", async ({ page }) => {
   await hydratedGoto(page, "/");
   await page.waitForFunction(() => document.documentElement.hasAttribute("data-hero-in-view"));
