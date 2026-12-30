@@ -20,7 +20,7 @@ keeps its own wording and context.
 | `lib/community-support/` | Wire contract shared with sea-saba-ops#148 (`contract.ts` — pure, client-safe) and the server-only backend client (`server.ts` — env-gated submit; no recipient reads — donation content stays in `data/donations.ts`). See docs/COMMUNITY_SUPPORT.md |
 | `app/api/support-requests/route.ts` | First-party submission boundary for the `/donate` request form: validates, rejects honeypot/oversize bodies, sanitizes the idempotency key, forwards to the backend with the server-only ingest key, and maps failures onto a safe `validation`/`rate_limited`/`unavailable` vocabulary. Never logs request bodies or applicant PII |
 | `app/(en)/(content)/terms/page.tsx` | Deposit, cancellation, reschedule, refund, safety-cancellation, private charter, course, and multi-day package policy — the canonical legal terms. Reconciled against approved public Sea Saba Canon; other pages link to its `termsAnchors` sections |
-| Checkfront | Live availability, bookable inventory, transactional pricing. The site intentionally shows no prices; `/book` links into Checkfront |
+| Checkfront | Live availability, bookable inventory, transactional pricing. The site intentionally shows no package or trip prices; `/book` links into Checkfront. The one rental rate shown is the standalone dive computer (see the dive-computer rule below) |
 
 ## Updating a fact
 

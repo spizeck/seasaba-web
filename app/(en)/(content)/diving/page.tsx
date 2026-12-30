@@ -159,9 +159,10 @@ const DIVING_FAQS = [
     question: "Do I need my own dive computer?",
     answer: (
       <>
-        No. Every diver needs a dive computer on every dive, but you can use one of ours. Full
+        Not for recreational diving. Every diver needs a dive computer on every dive, but you can
+        use one of ours. Full
         rental gear includes a computer, or you can rent just the computer for{" "}
-        ${OPERATIONS.rentalGear.computerPerDayUsd} per day.
+        ${OPERATIONS.rentalGear.computerPerDayUsd} per day. Technical divers bring their own.
       </>
     ),
   },
@@ -700,7 +701,7 @@ export default function DivingPage() {
         </div>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           Bring your own kit or rent everything on-island. Both are normal here. The crew handles
-          setup and tank changes; you handle your certification card and your computer.
+          setup and tank changes; you bring your certification card and logbook.
         </p>
 
         <div className="mt-6 grid gap-5 lg:grid-cols-3">

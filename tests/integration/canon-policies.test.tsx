@@ -174,8 +174,13 @@ describe("rental equipment", () => {
 
   it("does not suggest guests must bring their own computer", () => {
     const text = textOf(<DivingPage />);
-    expect(text).toMatch(/Do I need my own dive computer\?\s*No\..*rent just the computer for \$15 per day\./);
+    expect(text).toMatch(/Do I need my own dive computer\?\s*Not for recreational diving\..*rent just the computer for \$15 per day\. Technical divers bring their own\./);
+    expect(text).not.toMatch(/you handle your certification card and your computer/);
     expect(text).not.toMatch(/dive computer, logbook, swimwear, and a towel; everything else can be rented/);
+  });
+
+  it("limits the computer-only rate to scheduled trips, since charters include rental gear", () => {
+    expect(textOf(<VisitingYachtsPage />)).toMatch(/On scheduled trips, if you only need a computer, you can rent one for \$15 per day/);
   });
 
   it("describes full rental gear on the homepage", async () => {
