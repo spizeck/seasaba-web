@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { createMetadata } from "@/lib/metadata";
 import { ImageObjectsJsonLd } from "@/components/structured-data";
+import { partnersAnchors } from "@/lib/anchors";
 
 import { PARTNERS_PAGE_IMAGES } from "@/data/image-attribution";
 import { PageHero } from "@/components/page-hero";
@@ -50,9 +51,11 @@ export default function PartnersPage() {
 
       <OnThisPageNav />
 
-      <Suspense fallback={<div className="mt-14 h-64 motion-safe:animate-pulse rounded-xl bg-muted/40" aria-label="Loading accommodations" />}>
-        <AccommodationsSection accommodations={ACCOMMODATIONS} />
-      </Suspense>
+      <div id={partnersAnchors.whereToStay} className="scroll-mt-40">
+        <Suspense fallback={<div className="mt-14 h-64 motion-safe:animate-pulse rounded-xl bg-muted/40" aria-label="Loading accommodations" />}>
+          <AccommodationsSection accommodations={ACCOMMODATIONS} />
+        </Suspense>
+      </div>
       <LocalPartnersSection partners={localPartners} subcategories={LOCAL_PARTNER_SUBCATEGORIES} />
       <DivePartnersSection partners={divePartners} />
       <TrainingAgenciesSection partners={trainingAgencies} />
