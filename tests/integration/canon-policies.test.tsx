@@ -86,7 +86,7 @@ describe("canonical terms", () => {
 describe("other pages agree with the terms", () => {
   it("describes the package rest day as a total on the booking page", async () => {
     const text = textOf(await bookPage());
-    expect(text).toMatch(/reservations made from January 1, 2027, each package can include one non-diving day in total/);
+    expect(text).toMatch(/reservations made from January 1, 2027, each package can include one non-diving day in total\. Another non-diving day ends the package, and later dive days are priced as a new package or single day/);
     expect(text).toMatch(/\$10 fuel surcharge currently applies once per eligible recreational diver, per reservation/);
     expect(text).toMatch(/does not apply to courses or to local residents/);
   });

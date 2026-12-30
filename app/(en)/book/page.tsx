@@ -24,7 +24,7 @@ export async function generateMetadata({
 
 const DISCOUNT_HIGHLIGHTS = [
   "Discounts apply automatically to consecutive Classic and Advanced 2-Tank Dive days",
-  "For reservations made from January 1, 2027, each package can include one non-diving day in total. Another rest day starts a new package",
+  "For reservations made from January 1, 2027, each package can include one non-diving day in total. Another non-diving day ends the package, and later dive days are priced as a new package or single day",
   "Afternoon dives can be added to create triple-tank days",
   "Single afternoon dives and night dives are not discounted",
 ];
