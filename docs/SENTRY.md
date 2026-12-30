@@ -131,9 +131,13 @@ The site handles customer inquiries, booking hand-offs (Checkfront),
 WhatsApp links and Respond.io chat. Sentry must not become a customer-data
 collection system. Three layers enforce that:
 
-1. **Init options** (browser + server): a `dataCollection` block that
-   disables `userInfo`, `cookies`, request and response `httpHeaders`, all
-   `httpBodies`, and `urlQueryParams`.
+1. **Init options** (browser + server): the shared `sentryDataCollection`
+   baseline in `lib/sentry.ts` disables `userInfo`, `cookies`, request and
+   response `httpHeaders`, all `httpBodies`, `urlQueryParams`, GraphQL/AI/MCP
+   payloads, database and queue argument data, `hostName`, and stack-frame
+   local variables. It uses Sentry's `ExhaustiveDataCollection` type so a
+   future SDK minor release that adds a collection category fails typecheck
+   until the category is deliberately accepted or disabled.
 2. **Centralized sanitizer** — `sanitizeSentryEvent` in `lib/sentry.ts` runs
    as `beforeSend` on both SDKs for every event regardless of source: it
    strips query strings and fragments from request URLs, breadcrumb URLs and
@@ -273,9 +277,12 @@ immediately after — same pattern as #129's `/sentry-check`.
 
 ## Vendored Next.js patch — E789 `Expected RSC response` (PR #262)
 
-`patches/next+16.3.8+002.action-not-found-rsc-404.patch` mirrors the unmerged
-upstream fix [vercel/next.js#97568](https://github.com/vercel/next.js/pull/97568)
-in both the CJS and ESM `app-page-runtime` dist templates.
+`patches/next+16.5.3.patch` carries the unmerged upstream fix
+[vercel/next.js#97568](https://github.com/vercel/next.js/pull/97568)
+in both the CJS and ESM `app-page-runtime` dist templates. The same
+versioned patch file also carries the still-unmerged `getAssetPrefix`
+fallback from
+[vercel/next.js#91452](https://github.com/vercel/next.js/pull/91452).
 
 **The defect**: this app defines no server actions, so the action handler
 answers any `POST` with an unrecognized `Next-Action` header with a
@@ -287,55 +294,56 @@ actions — and the shape internet scanners replay, observed in production as
 404 into a 500 + server Sentry event.
 
 **The patch**: when the response already carries
-`x-nextjs-action-not-found: 1`, serve the 404 instead of throwing. The
-invariant still fires for any other unexpected content type.
+`x-nextjs-action-not-found: 1`, serve the action handler's response instead of
+throwing, preserving whatever status the handler set (400 for a malformed
+action ID, 409 for a well-formed unknown action). The invariant still fires
+for any other unexpected content type.
 
-**Why a separate patch file**: patch-package records applied patches per
-package in `node_modules/<pkg>/.patch-package.json`. Adding hunks to an
-existing patch file makes it fail to apply on top of a partially patched
-`node_modules` — exactly what Vercel's restored build cache contains. A new
-sequence-numbered patch file (`next+16.3.8+002.*.patch`) applies cleanly on
-both fresh installs and stale caches; the already-applied older patch is
-detected and skipped.
+**Why one patch file on upgrades**: sequence-numbered patch files are needed
+when adding a hunk to an unchanged `next` version because patch-package
+records applied patches per package in
+`node_modules/<pkg>/.patch-package.json`; editing an already-applied patch can
+fail on Vercel's partially patched restored build cache. A `next` version
+upgrade installs a fresh upstream package and uses a new versioned patch
+filename, so the still-needed hunks are consolidated into
+`next+<new-version>.patch` instead.
 
-**Removal condition**: when upgrading `next` past 16.3.8, check whether the
-release includes the upstream fix (PR #97568 merged, or a changelog entry
-for the action-not-found RSC invariant). If it does, delete
-`next+<old-version>+002.action-not-found-rsc-404.patch` and regenerate
-`next+<new-version>.patch` for the asset-prefix fix via
-`npx patch-package next`. If the new release does not include it, the hunk
-must be re-rolled forward onto the new version's dist files — preserving
-whatever status the action handler sets for `x-nextjs-action-not-found`
-rather than hardcoding 404 if a future release changes it. Either way,
-`tests/e2e/rsc-action-probe.spec.ts` is the arbiter: it must keep returning
-the action-not-found response (never E789/500) for the probe shape,
-patched or not.
+**Removal condition**: on every `next` upgrade, check whether upstream PRs
+#91452 and #97568 have merged or equivalent fixes appear in the release. The
+16.5.3 package was checked directly and contains neither fix. If a future
+release fixes only one, remove that hunk and re-roll the other; if both are
+fixed, delete the patch entirely. When re-rolling the action-not-found hunk,
+preserve whatever status the action handler sets rather than hardcoding 404.
+Either way, `tests/e2e/rsc-action-probe.spec.ts` and
+`tests/e2e/bootstrap-chunk-registration.spec.ts` are the arbiters: they must
+keep passing patched or unpatched.
 
-## Dependency licensing note — `@sentry/cli` (reviewed 2026-09-23, activated by #130)
+## Dependency licensing note — Sentry CLI package (reviewed 2026-09-23, updated for `@sentry/nextjs@11.30.0`)
 
-`@sentry/nextjs@10.74.0` pulls in `@sentry/cli@2.58.6` (plus eight optional
-platform-binary packages, same version) as a **regular transitive dependency**
-of `@sentry/bundler-plugin-core` / `@sentry/bundler-plugins`, which power
-`withSentryConfig`. As of #130 it is invoked at build time for its intended
-purpose — release creation and source-map upload inside production `next
-build` runs only.
+`@sentry/nextjs@11.30.0` no longer pulls in the legacy `@sentry/cli` package.
+Its `@sentry/bundler-plugins` dependency instead pulls in `sentry@0.50.0` —
+the current Sentry CLI distribution — as a **regular transitive dependency**.
+That plugin powers `withSentryConfig`. As of #130 the CLI is invoked at build
+time for its intended purpose: release creation and source-map upload inside
+production `next build` runs only.
 
-License: **FSL-1.1-MIT** (Functional Source License v1.1, MIT future license),
-per the `LICENSE` shipped in the package and `getsentry/sentry-cli`. It grants
-use, copy, modification and redistribution for any purpose other than a
+License: **FSL-1.1-Apache-2.0** (Functional Source License v1.1, Apache 2.0
+future license), per the `LICENSE.md` shipped in the `sentry` package. It
+grants use, copy, modification and redistribution for any purpose other than a
 "Competing Use" (offering the software itself, or substantially similar
-functionality, as a commercial product/service), and converts to plain MIT two
-years after each release. Sentry explains the model at
+functionality, as a commercial product/service), and converts to Apache 2.0
+two years after each release. Sentry explains the model at
 `https://open.sentry.io/licensing/` and in its "Introducing the Functional
 Source License" blog post.
 
 Our use — Sentry's own build tooling inside the vendor-supported SDK
 integration, on a commercial marketing site — is a Permitted Purpose: Sea Saba
-does not sell, redistribute, or host the CLI or anything like it. Trivy flags
-`FSL-1.1-MIT` only because its license database does not classify it; the
-license was manually reviewed and accepted here rather than suppressed in
-scanner config. The #130 activation does not change the usage class — no
-re-review needed unless `@sentry/cli` changes version or licensing upstream.
+does not sell, redistribute, or host the CLI or anything like it. Trivy may
+flag `FSL-1.1-Apache-2.0` because its license database does not classify it;
+the license was manually reviewed and accepted here rather than suppressed in
+scanner config. The #130 activation does not change the usage class — re-review
+is needed if the package's license or our usage changes, not for ordinary
+version-only dependency maintenance.
 
 ## Deferred work
 
