@@ -53,6 +53,7 @@ export function PageHero({
           className={`object-cover ${imageClassName ?? ""}`}
           style={imageClassName ? undefined : { objectPosition }}
           priority
+          fetchPriority="high"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/30 to-black/10" />
