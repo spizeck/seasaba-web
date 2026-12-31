@@ -141,7 +141,8 @@ function DonationCard({ recipient }: { recipient: DonationRecipient }) {
           {recipient.website && (
             <TrackedOutboundLink
               href={recipient.website}
-              eventName="social_click"
+              eventName="outbound_referral_click"
+              eventParams={{ referral_type: "donation_organization", partner_name: recipient.name, button_location: "donations" }}
               buttonText={`Visit ${recipient.name}`}
               ariaLabel={
                 recipient.donationUrl

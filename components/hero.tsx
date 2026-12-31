@@ -8,10 +8,10 @@ import { FACILITY_DIRECTORY_URL, OPERATIONS } from "@/data/operations";
 // A/B test toggle: "A" = Sea Saba red CTA, "B" = white CTA with red text
 const HERO_CTA_VARIANT: "A" | "B" = "A";
 
-const TRUST_INDICATORS: { stat: string; statMobile?: string; label: string; labelMobile?: string; href?: string }[] = [
+const TRUST_INDICATORS: { stat: string; statMobile?: string; label: string; labelMobile?: string; href?: string; referralType?: "review_profile" | "training_directory" }[] = [
   { stat: `Since ${OPERATIONS.establishedYear}`, label: "Established" },
-  { stat: "SDI/TDI 5-Star", statMobile: "5-Star", label: "Dive Center", href: FACILITY_DIRECTORY_URL },
-  { stat: "\u2605\u2605\u2605\u2605\u2605 4.8/5", statMobile: "\u2605 4.8/5", label: "Google & TripAdvisor", labelMobile: "Reviews", href: "https://www.google.com/maps/search/?api=1&query=Sea+Saba+Dive+Center+Fort+Bay+Saba&query_place_id=ChIJX0c19WkgDowRn2l3bKbFrRU" },
+  { stat: "SDI/TDI 5-Star", statMobile: "5-Star", label: "Dive Center", href: FACILITY_DIRECTORY_URL, referralType: "training_directory" },
+  { stat: "\u2605\u2605\u2605\u2605\u2605 4.8/5", statMobile: "\u2605 4.8/5", label: "Google & TripAdvisor", labelMobile: "Reviews", href: "https://www.google.com/maps/search/?api=1&query=Sea+Saba+Dive+Center+Fort+Bay+Saba&query_place_id=ChIJX0c19WkgDowRn2l3bKbFrRU", referralType: "review_profile" },
 ];
 
 // focus-ring-light: every hero control sits on photography, where the blue
@@ -138,7 +138,7 @@ export function Hero() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => item.href && trackLinkClick("social_click", item.href, item.label)}
+                  onClick={() => item.href && trackLinkClick("outbound_referral_click", item.href, item.label, { referral_type: item.referralType ?? "training_directory", partner_name: item.label, button_location: "homepage_hero_trust" })}
                   className="rounded-md text-center transition-opacity hover:opacity-80 focus-ring-light"
                 >
                   {inner}

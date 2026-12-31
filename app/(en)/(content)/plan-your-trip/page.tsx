@@ -181,7 +181,8 @@ export default function PlanYourTripPage() {
               variant="outline"
               className="mt-6 w-full border-primary/60 text-primary hover:border-primary hover:bg-primary hover:text-white"
               href="https://www.winair.sx/"
-              eventName="social_click"
+              eventName="outbound_referral_click"
+              eventParams={{ referral_type: "transportation", partner_name: "Winair", button_location: "plan_your_trip_getting_here" }}
               buttonText="Check Flight Schedule"
               aria-label="Check Flight Schedule ↗: Winair, opens in a new tab"
             >
@@ -229,6 +230,7 @@ export default function PlanYourTripPage() {
               className="mt-6 w-full border-primary/60 text-primary hover:border-primary hover:bg-primary hover:text-white"
               href="https://makanaferryservice.com/"
               eventName="ferry_link_click"
+              eventParams={{ referral_type: "transportation", partner_name: "Makana Ferry", button_location: "plan_your_trip_getting_here" }}
               buttonText="View Ferry Schedule"
               aria-label="View Ferry Schedule ↗: Makana, opens in a new tab"
             >
@@ -275,7 +277,8 @@ export default function PlanYourTripPage() {
               variant="outline"
               className="mt-6 w-full border-primary/60 text-primary hover:border-primary hover:bg-primary hover:text-white"
               href="https://westindieshelicopters.com/"
-              eventName="social_click"
+              eventName="outbound_referral_click"
+              eventParams={{ referral_type: "transportation", partner_name: "West Indies Helicopters", button_location: "plan_your_trip_getting_here" }}
               buttonText="Request Helicopter Charter"
               aria-label="Request Helicopter Charter ↗: West Indies Helicopters, opens in a new tab"
             >
@@ -322,7 +325,8 @@ export default function PlanYourTripPage() {
               variant="outline"
               className="mt-6 w-full border-primary/60 text-primary hover:border-primary hover:bg-primary hover:text-white"
               href="https://fly-sxmairways.com/"
-              eventName="social_click"
+              eventName="outbound_referral_click"
+              eventParams={{ referral_type: "transportation", partner_name: "SXM Airways", button_location: "plan_your_trip_getting_here" }}
               buttonText="Book SXM Airways"
               aria-label="Book SXM Airways ↗, opens in a new tab"
             >

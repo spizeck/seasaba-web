@@ -41,8 +41,11 @@
 | `donation_request_submitted` | `/donate` "Request Support" form — a completed form sent to the Sea Saba server boundary (`method: "server"`), which persists it in the Community Support system. Fired on the submit attempt, not a confirmed persistence | Page parameters, `method`, `button_location` only — **never** request details |
 | `donation_request_succeeded` | `/donate` "Request Support" form — the backend confirmed the request was persisted and returned a reference | Page parameters and `button_location` only — **never** request details or the reference |
 | `donation_request_failed` | `/donate` "Request Support" form — the submission failed (`reason`: `validation`, `rate_limited`, or `unavailable`); the form keeps the entries and offers email/WhatsApp fallback | Page parameters, `reason`, `button_location` only — **never** request details |
-| `ferry_link_click` | Plan-your-trip and local partner ferry links | Page parameters, link parameters, and legacy aliases |
-| `social_click` | Social, partner, accommodation, and outbound resource links | Page parameters, link parameters, `partner_name` where applicable, and legacy aliases |
+| `ferry_link_click` | Plan-your-trip and local partner ferry links | Page parameters, link parameters, `referral_type: "transportation"`, `partner_name`, `button_location`, and legacy aliases |
+| `outbound_referral_click` | Non-social outbound business/resource referrals: accommodation, transportation, insurance, partner, review-profile, training-directory, conservation and donation-organization links | Page parameters, sanitized link parameters, `referral_type`, `partner_name`, `button_location` where applicable, and legacy aliases |
+| `accommodation_view` | Plan Your Trip hotel pill modal opens | Page parameters, `content_type: "accommodation"`, `interaction_type: "modal_open"`, `partner_name`, `button_text`, `button_location` |
+| `section_nav_click` | Sticky "On this page" section-navigation pills | Page parameters, `section_id`, `section_label`, `button_text`, `button_location: "page_section_nav"` |
+| `social_click` | Social-profile links only (currently footer social links) | Page parameters, link parameters, and legacy aliases |
 | `pdf_download` | Dive-log PDF export | Page parameters, `dive_count`, `unit_system` |
 | `chat_open` | Respond.io Website Chat `chat:opened` event (visitor intentionally opened the native widget) | Page parameters only — no widget or contact data |
 | `chat_conversation_started` | First Respond.io `chat:sent` event per page session (first visitor message; `chat:sent` exists in the shipped widget API but is undocumented — it fires per message, so only the first is counted) | Page parameters only — no widget or contact data |
@@ -50,6 +53,10 @@
 | `newsletter_signup_submit` | `/newsletter` form submit attempt, and the footer band's handoff to the page (`placement: "footer"`) | Page parameters + attribution params, `button_location` — never the email |
 | `newsletter_signup_success` | `/newsletter` signup accepted by the backend (double opt-in email on its way — NOT a confirmed subscription; confirmed counts live in the backend) | Page parameters + attribution params |
 | `newsletter_signup_error` | `/newsletter` submission failed (`reason`: `validation`, `rate_limited`, `unavailable`, `network`, `unknown`) | Page parameters + attribution params, `reason` |
+
+### Referral taxonomy migration
+
+`outbound_referral_click` is the current non-social referral event. Before this taxonomy change, transportation, accommodation, insurance, partner, review-profile and resource referrals were mixed into `social_click`; preserve reporting continuity by comparing new `outbound_referral_click` rows with historical non-social `social_click` rows rather than treating the volumes as a traffic loss. `ferry_link_click` remains unchanged for continuity. New events are emitted to the GTM data layer only; before production release, the corresponding GTM/GA4 event trigger/tag mapping must be reviewed in the container. No live GTM configuration is changed by application code.
 
 ## Environment Variables
 

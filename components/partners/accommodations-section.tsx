@@ -335,7 +335,7 @@ function AccommodationCard({ accommodation }: { accommodation: Accommodation }) 
             href={accommodation.website}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackLinkClick("social_click", accommodation.website, `Visit ${accommodation.name}`)}
+            onClick={() => trackLinkClick("outbound_referral_click", accommodation.website, `Visit ${accommodation.name}`, { referral_type: "accommodation", partner_name: accommodation.name, button_location: "partners_accommodations" })}
             aria-label={`Visit ${accommodation.name} website, opens in a new tab`}
             className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-primary transition-colors hover:text-primary/80"
           >
@@ -347,7 +347,7 @@ function AccommodationCard({ accommodation }: { accommodation: Accommodation }) 
               href={accommodation.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => accommodation.bookingUrl && trackLinkClick("social_click", accommodation.bookingUrl, `Book ${accommodation.name}`, { content_type: "accommodation_booking", partner_name: accommodation.name })}
+              onClick={() => accommodation.bookingUrl && trackLinkClick("outbound_referral_click", accommodation.bookingUrl, `Book ${accommodation.name}`, { referral_type: "accommodation_booking", content_type: "accommodation_booking", partner_name: accommodation.name, button_location: "partners_accommodations" })}
               aria-label={`Book ${accommodation.name} directly, opens in a new tab`}
               className={cn(
                 buttonVariants(),

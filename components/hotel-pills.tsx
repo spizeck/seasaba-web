@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Pill } from "@/components/ui/pill";
 import { HotelModal } from "@/components/hotel-modal";
 import { HOTELS } from "@/data/hotels";
+import { trackEvent } from "@/lib/analytics";
 
 export function HotelPills() {
   const [activeHotel, setActiveHotel] = useState<string | null>(null);
@@ -14,7 +15,19 @@ export function HotelPills() {
           for every pill-shaped control on the site. */}
       <div className="mt-4 flex flex-wrap gap-2">
         {HOTELS.map((hotel) => (
-          <Pill key={hotel.name} onClick={() => setActiveHotel(hotel.name)}>
+          <Pill
+            key={hotel.name}
+            onClick={() => {
+              trackEvent("accommodation_view", {
+                content_type: "accommodation",
+                interaction_type: "modal_open",
+                partner_name: hotel.name,
+                button_text: hotel.name,
+                button_location: "plan_your_trip_accommodations",
+              });
+              setActiveHotel(hotel.name);
+            }}
+          >
             {hotel.name}
           </Pill>
         ))}

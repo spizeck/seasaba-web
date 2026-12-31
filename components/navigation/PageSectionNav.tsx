@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Pill } from "@/components/ui/pill";
+import { trackEvent } from "@/lib/analytics";
 
 // Stuck position: the 72px floating-header chrome (16px pad + 56px compact
 // bar) plus a 12px breathing gap, so the secondary strip reads as a
@@ -134,7 +135,7 @@ export function PageSectionNav({ items, className, offset = 96 }: PageSectionNav
     }
   }, [activeId]);
 
-  const handleClick = (id: string) => {
+  const handleClick = (id: string, label: string) => {
     const el = document.getElementById(id);
     if (!el) return;
 
@@ -146,6 +147,12 @@ export function PageSectionNav({ items, className, offset = 96 }: PageSectionNav
     // while the programmatic scroll is in motion to avoid flicker.
     suppressObserverRef.current = true;
     setActiveId(id);
+    trackEvent("section_nav_click", {
+      section_id: id,
+      section_label: label,
+      button_text: label,
+      button_location: "page_section_nav",
+    });
     history.replaceState(null, "", `#${id}`);
 
     if (offset === 0) {
@@ -216,7 +223,7 @@ export function PageSectionNav({ items, className, offset = 96 }: PageSectionNav
                   buttonRefs.current[id] = node;
                 }}
                 active={isActive}
-                onClick={() => handleClick(id)}
+                onClick={() => handleClick(id, label)}
               >
                 {label}
               </Pill>

@@ -135,7 +135,8 @@ export default async function DiveSitePage({
           Every Sea Saba dive trip visits sites inside the{" "}
           <TrackedOutboundLink
             href="https://sabapark.org/saba-national-marine-park/"
-            eventName="social_click"
+            eventName="outbound_referral_click"
+            eventParams={{ referral_type: "conservation_resource", partner_name: "Saba National Marine Park", button_location: "dive_site_detail" }}
             buttonText="Saba National Marine Park"
             className="font-medium text-primary hover:underline underline-offset-4"
           >
