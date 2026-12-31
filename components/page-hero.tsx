@@ -98,13 +98,13 @@ export function PageHero({
             )}
           </div>
         </div>
-
-        {caption && (
-          <p className="absolute bottom-2 right-2 z-10 max-w-[calc(100%-1rem)] rounded-md bg-black/45 px-2 py-1 text-right text-xs leading-snug text-white/85 backdrop-blur-sm sm:bottom-3 sm:right-3">
-            {caption}
-          </p>
-        )}
       </div>
+
+      {caption && (
+        <p className="absolute bottom-2 right-2 z-10 max-w-[calc(100%-1rem)] rounded-md bg-black/45 px-2 py-1 text-right text-xs leading-snug text-white/85 backdrop-blur-sm sm:bottom-3 sm:right-3">
+          {caption}
+        </p>
+      )}
     </div>
   );
 }
