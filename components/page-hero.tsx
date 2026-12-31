@@ -17,6 +17,8 @@ interface PageHeroProps {
   breadcrumbs?: Crumb[];
   /** Optional absolutely-positioned overlay content rendered inside the image container */
   overlay?: React.ReactNode;
+  /** Concise visible photo credit for meaningful hero photography. */
+  caption?: string;
 }
 
 /**
@@ -36,6 +38,7 @@ export function PageHero({
   imageClassName,
   breadcrumbs,
   overlay,
+  caption,
 }: PageHeroProps) {
   return (
     <div
@@ -95,6 +98,12 @@ export function PageHero({
             )}
           </div>
         </div>
+
+        {caption && (
+          <p className="absolute bottom-2 right-2 z-10 max-w-[calc(100%-1rem)] rounded-md bg-black/45 px-2 py-1 text-right text-xs leading-snug text-white/85 backdrop-blur-sm sm:bottom-3 sm:right-3">
+            {caption}
+          </p>
+        )}
       </div>
     </div>
   );

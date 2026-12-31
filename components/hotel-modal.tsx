@@ -8,6 +8,7 @@ import { trackLinkClick } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { useModalOpenAttribute } from "@/lib/use-modal-open";
 import type { Hotel } from "@/data/hotels";
+import { formatImageCaption, imageAttributionByUrl } from "@/data/image-attribution";
 
 interface HotelModalProps {
   hotel: Hotel;
@@ -17,6 +18,8 @@ interface HotelModalProps {
 
 export function HotelModal({ hotel, open = true, onClose }: HotelModalProps) {
   useModalOpenAttribute(open);
+  const imageAttribution = imageAttributionByUrl(hotel.image);
+  const imageCaption = imageAttribution ? formatImageCaption(imageAttribution) : undefined;
   const modalRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = `hotel-modal-title-${hotel.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
@@ -91,7 +94,7 @@ export function HotelModal({ hotel, open = true, onClose }: HotelModalProps) {
         </button>
 
         {/* 16:9 hero image */}
-        <div className="relative aspect-video w-full shrink-0 overflow-hidden">
+        <figure className="relative aspect-video w-full shrink-0 overflow-hidden">
           <Image
             src={hotel.image}
             alt={hotel.imageAlt}
@@ -99,7 +102,12 @@ export function HotelModal({ hotel, open = true, onClose }: HotelModalProps) {
             className="object-cover"
             sizes="(max-width: 640px) 100vw, 512px"
           />
-        </div>
+          {imageCaption && (
+            <figcaption className="absolute inset-x-0 bottom-0 break-words bg-gradient-to-t from-black/75 via-black/40 to-transparent px-3 pb-2 pt-8 text-left text-xs leading-snug text-white/90">
+              {imageCaption}
+            </figcaption>
+          )}
+        </figure>
 
         {/* Content */}
         <div className="flex flex-col gap-4 p-5 sm:p-6">

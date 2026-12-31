@@ -766,8 +766,20 @@ export function formatImageCaption(image: ImageAttribution): string {
   return credit ? `${image.description} - ${credit}` : image.description;
 }
 
+/** Short visible credit for high-impact hero images where the alt text and
+ * adjacent copy already describe the photograph. */
+export function compactImageCredit(image: ImageAttribution): string | undefined {
+  const credit = imageCreditText(image);
+  return credit ? `Photo: ${credit}` : undefined;
+}
+
 export function imageAttributionByUrl(imageUrl: string): ImageAttribution | undefined {
   return (Object.values(IMAGE_ATTRIBUTIONS) as ImageAttribution[]).find(
     (image) => image.imageUrl === imageUrl
   );
+}
+
+export function imageCaptionByUrl(imageUrl: string): string | undefined {
+  const image = imageAttributionByUrl(imageUrl);
+  return image ? formatImageCaption(image) : undefined;
 }

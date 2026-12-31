@@ -129,13 +129,17 @@ entity (`@id: <site>/#business`) sits in the root layout — the single Sea
 Saba entity declaration. Content pages add: `BreadcrumbList` (emitted inside
 `components/breadcrumbs.tsx` so schema mirrors the visible crumbs),
 `Course` `ItemList` on `/courses` (derived from the `COURSES` table), and
-`FAQPage` on `/plan-your-trip` (derived from the `FAQS` array) and `/diving`
-(derived from `DIVING_FAQS` via `jsxToText`, so the JSON-LD answers are the
-same copy the visitor reads — Google's FAQ rich result is now limited to
-government/health sites, but the markup is accurate machine-readable content
-for AI retrieval). The homepage emits a `WebPage` node and page-appropriate
-`ImageObject` nodes derived from `data/image-attribution.ts`; interior pages emit
-ImageObject nodes only for photographs they actually render.
+separate `WebPage` plus `FAQPage` nodes on `/plan-your-trip` and `/diving`.
+The `WebPage` node carries the canonical page identity, verified author or
+organization reference, and `dateModified` from `data/content-revisions.ts`;
+the FAQ node uses a distinct `#faq` fragment and links back with `isPartOf`.
+FAQ answers derive from the same visible copy (`jsxToText` on `/diving`), so
+the JSON-LD is machine-readable evidence rather than duplicated text. Google's
+FAQ rich result is now limited to government/health sites, but accurate FAQ
+markup remains useful for AI retrieval. The homepage emits a `WebPage` node
+and page-appropriate `ImageObject` nodes derived from
+`data/image-attribution.ts`; interior pages emit ImageObject nodes only for
+photographs they actually render.
 `acquireLicensePage` uses the anchored
 `/photography-credits#photography-usage-and-permissions` destination. Verified
 original Chad Nuttall photographs use

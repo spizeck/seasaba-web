@@ -1,8 +1,15 @@
 import { createMetadata } from "@/lib/metadata";
-import { PLAN_YOUR_TRIP_PAGE_IMAGES } from "@/data/image-attribution";
+import {
+  compactImageCredit,
+  IMAGE_ATTRIBUTIONS,
+  imageCaptionByUrl,
+  PLAN_YOUR_TRIP_PAGE_IMAGES,
+} from "@/data/image-attribution";
+import { CONTENT_REVISIONS } from "@/data/content-revisions";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { FeatureImage } from "@/components/feature-image";
+import { ContentAttribution } from "@/components/content-attribution";
 import { Button } from "@/components/ui/button";
 import { Plane, PlaneTakeoff, Ship, Helicopter, Anchor, Check, Droplets, Eye, Sun, Thermometer, Home, HelpCircle, Fish, Calendar, AlertTriangle, Bus, Ban, DollarSign, MessageCircle, Plug, Wifi, Timer, Utensils, Compass, Clock, CloudSun, Users } from "lucide-react";
 import { HotelPills } from "@/components/hotel-pills";
@@ -11,15 +18,18 @@ import { TrackedOutboundButton } from "@/components/tracked-outbound-button";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { TrackedContactLink } from "@/components/tracked-contact-link";
 import { PageSectionNav } from "@/components/navigation/PageSectionNav";
-import { ImageObjectsJsonLd, JsonLd } from "@/components/structured-data";
-import { partnersAnchors, planYourTripAnchors, termsAnchors } from "@/lib/anchors";
-import { CONTACT } from "@/lib/constants";
-import { OPERATIONS, bookingHref } from "@/data/operations";
+import { BUSINESS_ID, ImageObjectsJsonLd, JsonLd, webPageJsonLd } from "@/components/structured-data";
+import { divingAnchors, partnersAnchors, planYourTripAnchors, termsAnchors } from "@/lib/anchors";
+import { CONTACT, SITE_URL } from "@/lib/constants";
+import { DIVE_PRODUCTS, OPERATIONS, bookingHref } from "@/data/operations";
+
+const PLAN_PAGE_TITLE = "Plan Your Trip to Saba: Flights, Ferries & Hotels";
+const PLAN_PAGE_DESCRIPTION =
+  "Plan a Saba dive trip with local guidance from Sea Saba: flights and ferries, where to stay, when to visit, what to bring, and practical arrival advice.";
 
 export const metadata = createMetadata({
-  title: "Plan Your Trip to Saba: Flights, Ferries & Hotels",
-  description:
-    "Discover Saba in the Dutch Caribbean. Local advice on flights, ferries, where to stay, when to visit, scuba diving and things to do.",
+  title: PLAN_PAGE_TITLE,
+  description: PLAN_PAGE_DESCRIPTION,
   path: "/plan-your-trip",
 });
 
@@ -103,12 +113,16 @@ export default function PlanYourTripPage() {
         alt="Aerial view of Saba showing the dramatic approach to Juancho Airport"
         title="Plan Your Trip to Saba"
         subtitle="Everything you need to know before you arrive"
+        caption={compactImageCredit(IMAGE_ATTRIBUTIONS["juancho-airport-approach-saba.webp"])}
       />
 
       {/* Introduction */}
       <div className="space-y-3">
         <p className="text-base leading-relaxed text-muted-foreground">
           Saba is a five-square-mile volcanic island in the Caribbean Netherlands. With no cruise ships and no large resorts, Saba offers a quiet and authentic Caribbean experience that divers consistently describe as one of their favorite destinations.
+        </p>
+        <p className="text-base leading-relaxed text-muted-foreground">
+          As the dive operator at {OPERATIONS.harbor}, we plan guests&apos; diving around these same flight and ferry connections. This guide focuses on the practical decisions that make a Saba dive trip work, rather than generic tourism copy.
         </p>
         <p className="text-base leading-relaxed text-muted-foreground">
           Whether you&apos;re planning a week of{" "}
@@ -118,6 +132,13 @@ export default function PlanYourTripPage() {
           <Link href={`#${planYourTripAnchors.snorkeling}`} className="font-medium text-primary hover:underline underline-offset-4">snorkeling</Link>, we&apos;re here to help. Once you have your travel dates, you can{" "}
           <Link href="/book" className="font-medium text-primary hover:underline underline-offset-4">check diving availability</Link>.
         </p>
+        <ContentAttribution
+          label="Maintained by"
+          name="Sea Saba"
+          href="/about"
+          role={`Local dive operator at ${OPERATIONS.harbor} since ${OPERATIONS.establishedYear}`}
+          updated={CONTENT_REVISIONS.planYourTrip}
+        />
       </div>
 
       {/* On This Page */}
@@ -395,12 +416,50 @@ export default function PlanYourTripPage() {
             If we cancel a trip because it isn&apos;t safe to go, you can reschedule or
             receive a refund for the affected services. Changes to your own travel plans,
             including delays caused by weather, follow the cancellation terms for what you
-            booked, so travel insurance covering trip delays is strongly recommended (see
-            When to Visit). Our cancellation and rescheduling policies are on the{" "}
+            booked, so travel insurance covering trip delays is strongly recommended (see{" "}
+            <Link href={`#${planYourTripAnchors.whenToVisit}`} className="font-medium text-primary hover:underline underline-offset-4">
+              When to Visit
+            </Link>
+            ). Our cancellation and rescheduling policies are on the{" "}
             <Link href={`/terms#${termsAnchors.safetyCancellations}`} className="font-medium text-primary hover:underline underline-offset-4">
               Terms page
             </Link>
             .
+          </p>
+        </div>
+
+        {/* Dive-day travel timing */}
+        <div className="mt-6 rounded-lg border border-border/40 bg-muted/20 p-5">
+          <div className="flex items-center gap-2">
+            <Timer className="h-4 w-4 shrink-0 text-primary" />
+            <h3 className="text-sm font-semibold text-foreground">Diving on Arrival or Departure Days?</h3>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            The standard boat schedule is:
+          </p>
+          <ul className="mt-3 grid gap-2 text-sm text-muted-foreground sm:grid-cols-3">
+            <li className="rounded-md bg-background/60 px-3 py-2">
+              <strong className="font-medium text-foreground">Advanced 2-Tank:</strong> taxi pickup begins {DIVE_PRODUCTS.advanced.schedule.taxiPickup}, boat departs {DIVE_PRODUCTS.advanced.schedule.departure}, returns about {DIVE_PRODUCTS.advanced.schedule.returns}
+            </li>
+            <li className="rounded-md bg-background/60 px-3 py-2">
+              <strong className="font-medium text-foreground">Classic 2-Tank:</strong> taxi pickup begins {DIVE_PRODUCTS.classic.schedule.taxiPickup}, boat departs {DIVE_PRODUCTS.classic.schedule.departure}, returns about {DIVE_PRODUCTS.classic.schedule.returns}
+            </li>
+            <li className="rounded-md bg-background/60 px-3 py-2">
+              <strong className="font-medium text-foreground">Afternoon 1-Tank:</strong> taxi pickup begins {DIVE_PRODUCTS.afternoon.schedule.taxiPickup}, boat departs {DIVE_PRODUCTS.afternoon.schedule.departure}, returns about {DIVE_PRODUCTS.afternoon.schedule.returns}
+            </li>
+          </ul>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Pickup times are when the taxi route begins, not the exact time at every accommodation. If your travel timing is tight,{" "}
+            <Link href="/contact?interest=book-diving" className="font-medium text-primary hover:underline underline-offset-4">send us your arrival and departure details</Link>{" "}
+            before booking. Even the short Winair hop counts as flying after diving, so review our{" "}
+            <Link href={`/diving#${divingAnchors.altitudeFlying}`} className="font-medium text-primary hover:underline underline-offset-4">altitude and flying guidance</Link>{" "}
+            before planning a same-day departure.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            For broader island visitor information, use{" "}
+            <a href="https://www.sabatourism.com/getting-here/" target="_blank" rel="noopener noreferrer" className="rounded-md font-medium text-primary underline-offset-4 hover:underline focus-ring">
+              Saba Tourism&apos;s official getting-here guide
+            </a>.
           </p>
         </div>
       </section>
@@ -530,6 +589,7 @@ export default function PlanYourTripPage() {
 
         <FeatureImage
           src="/images/optimized/windwardside-village-saba.webp"
+          caption={imageCaptionByUrl("/images/optimized/windwardside-village-saba.webp")}
           alt="Windwardside village on Saba showing traditional cottages and lush greenery"
           imageRight
           centerText
@@ -669,6 +729,7 @@ export default function PlanYourTripPage() {
         <div className="mt-8 flex flex-col gap-16 lg:gap-20">
           <FeatureImage
             src="/images/optimized/colibri-cafe-saba.webp"
+            caption={imageCaptionByUrl("/images/optimized/colibri-cafe-saba.webp")}
             alt="Colibri Café on Saba serving fresh food and drinks with island views"
             imageRight
             centerText
@@ -683,6 +744,7 @@ export default function PlanYourTripPage() {
           <FeatureImage
             id={planYourTripAnchors.recommendedPartners}
             src="/images/optimized/island-paradise-cafe-saba.webp"
+            caption={imageCaptionByUrl("/images/optimized/island-paradise-cafe-saba.webp")}
             alt="Island Paradise Cafe on Saba with Caribbean views"
             objectPosition="center 30%"
             centerText
@@ -723,7 +785,7 @@ export default function PlanYourTripPage() {
             your companion can join the{" "}
             <Link href={`#${planYourTripAnchors.snorkeling}`} className="font-medium text-primary hover:underline underline-offset-4">
               afternoon snorkel trip
-            </Link>{" "}
+            </Link>.
             It shares the boat with the afternoon dive, so you can still spend the day on
             the water together. On land, the{" "}
             <Link href={`#${planYourTripAnchors.hiking}`} className="font-medium text-primary hover:underline underline-offset-4">
@@ -741,6 +803,7 @@ export default function PlanYourTripPage() {
         <div className="mt-8 flex flex-col gap-16 lg:gap-20 object-cover brightness-110 contrast-105 saturate-110">
           <FeatureImage
             src="/images/optimized/saba-sunset-cruise.webp"
+            caption={imageCaptionByUrl("/images/optimized/saba-sunset-cruise.webp")}
             alt="Guests watching the sunset from the deck of a Sea Saba boat off Saba's coast"
             centerText
             imageRight
@@ -779,6 +842,7 @@ export default function PlanYourTripPage() {
 
           <FeatureImage
             src="/images/optimized/saba-hiking-signs.webp"
+            caption={imageCaptionByUrl("/images/optimized/saba-hiking-signs.webp")}
             alt="Trail signs marking hiking routes across Saba's rainforest and cloud forest"
             centerText
           >
@@ -801,6 +865,7 @@ export default function PlanYourTripPage() {
           <FeatureImage
             id={planYourTripAnchors.snorkeling}
             src="/images/optimized/saba-snorkeling.webp"
+            caption={imageCaptionByUrl("/images/optimized/saba-snorkeling.webp")}
             alt="Sea turtle swimming at the surface while snorkeling on Saba"
             imageRight
             centerText
@@ -837,6 +902,7 @@ export default function PlanYourTripPage() {
 
           <FeatureImage
             src="/images/optimized/saba-lace.webp"
+            caption={imageCaptionByUrl("/images/optimized/saba-lace.webp")}
             alt="Traditional Saba Lace, a delicate handcrafted island tradition"
             centerText
           >
@@ -860,6 +926,7 @@ export default function PlanYourTripPage() {
 
           <FeatureImage
             src="/images/optimized/saba-beads-jewelry.webp"
+            caption={imageCaptionByUrl("/images/optimized/saba-beads-jewelry.webp")}
             alt="Locally crafted jewelry inspired by Saba"
             imageRight
             centerText
@@ -884,6 +951,7 @@ export default function PlanYourTripPage() {
 
           <FeatureImage
             src="/images/optimized/saba-glass-art.webp"
+            caption={imageCaptionByUrl("/images/optimized/saba-glass-art.webp")}
             alt="Glass artist shaping molten glass into handmade art"
             centerText
           >
@@ -916,6 +984,7 @@ export default function PlanYourTripPage() {
         <div className="mt-8 flex flex-col gap-16 lg:gap-20">
           <FeatureImage
             src="/images/optimized/saba-ladder-bay.webp"
+            caption={imageCaptionByUrl("/images/optimized/saba-ladder-bay.webp")}
             alt="The historic stone ladder carved into Saba's cliffs at Ladder Bay"
             imageRight
             centerText
@@ -934,6 +1003,7 @@ export default function PlanYourTripPage() {
           </FeatureImage>
           <FeatureImage
             src="/images/optimized/saba-the-road.webp"
+            caption={imageCaptionByUrl("/images/optimized/saba-the-road.webp")}
             alt="The winding road through Saba's lush green hills and traditional cottages"
             centerText
           >
@@ -983,9 +1053,21 @@ export default function PlanYourTripPage() {
       {/* FAQ */}
       <section id={planYourTripAnchors.faq} className="mt-12 scroll-mt-40">
         <JsonLd
+          data={webPageJsonLd({
+            path: "/plan-your-trip",
+            name: PLAN_PAGE_TITLE,
+            description: PLAN_PAGE_DESCRIPTION,
+            author: { "@id": BUSINESS_ID },
+            dateModified: CONTENT_REVISIONS.planYourTrip,
+            mainEntityId: `${SITE_URL}/plan-your-trip#faq`,
+          })}
+        />
+        <JsonLd
           data={{
             "@context": "https://schema.org",
             "@type": "FAQPage",
+            "@id": `${SITE_URL}/plan-your-trip#faq`,
+            isPartOf: { "@id": `${SITE_URL}/plan-your-trip#webpage` },
             mainEntity: FAQS.map((faq) => ({
               "@type": "Question",
               name: faq.question,

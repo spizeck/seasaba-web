@@ -159,6 +159,12 @@ describe("team profile pages", () => {
     expect(screen.getByText("FAA Airframe and Powerplant certification")).toBeInTheDocument();
 
     const person = jsonLdBlocks(container).find((block) => block["@type"] === "Person")!;
+    expect(person.knowsAbout).toEqual([
+      "Scuba diving in Saba",
+      "Scuba instruction",
+      "Technical diving",
+      "Underwater photography",
+    ]);
     const credentials = person.hasCredential as Record<string, unknown>[];
     expect(credentials).toHaveLength(16);
     expect(credentials.map((credential) => credential.name)).toContain("Open Water Scuba Diver Instructor");

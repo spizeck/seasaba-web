@@ -61,6 +61,8 @@ export interface TeamMember {
   /** Approved long-form biography paragraphs. Falls back to `bio`. */
   biography?: string[];
   qualifications?: string[];
+  /** Topics demonstrably supported by the visible biography, role, or credentials. */
+  knowsAbout?: string[];
   experience?: string[];
   interests?: string[];
   /** Dive-site names exactly as catalogued in data/dive-site-videos.ts. */
@@ -99,6 +101,12 @@ export const STAFF_MEMBERS: TeamMember[] = [
     ],
     qualifications: [
       "FAA Airframe and Powerplant certification",
+    ],
+    knowsAbout: [
+      "Scuba diving in Saba",
+      "Scuba instruction",
+      "Technical diving",
+      "Underwater photography",
     ],
     credentials: [
       { title: "Open Water Scuba Diver Instructor", issuingOrganization: "SDI", category: "professional", featured: true, verificationUrl: "/documents/credentials/chad-nuttall/open-water-scuba-diver-instructor.pdf", verificationType: "verification-letter", completionDate: "2022-09-12" },
@@ -216,6 +224,12 @@ export const STAFF_MEMBERS: TeamMember[] = [
       "For Otto, diving isn't simply a profession. It's a lifelong connection to the ocean and the island he calls home. Whether sharing stories of Saba's diving history or introducing visitors to the underwater world he's explored for decades, Otto brings an extraordinary depth of local knowledge and experience to Sea Saba.",
       "Airport Drift holds a special place in Otto's heart. Weather conditions mean it isn't a site divers get to visit very often, which makes every opportunity that much more memorable. Its remarkable underwater topography and healthy marine environment are a reminder of what makes diving around Saba so extraordinary.",
       "When Otto isn't underwater, there's a good chance he's still somewhere out on the ocean! An avid offshore fisherman, he has a particular passion for trolling for wahoo and even enjoys designing his own fishing tackle. And when the boats are back in harbor, he's always up for a good game of chess. Whether it's chasing wahoo offshore or planning his next move on the chessboard, Otto appreciates a good challenge.",
+    ],
+    knowsAbout: [
+      "Saba dive sites",
+      "Saba's marine environment",
+      "Scuba instruction",
+      "Dive boat operation",
     ],
     experience: [
       "Began diving in 1978",
