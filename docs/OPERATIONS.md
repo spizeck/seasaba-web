@@ -5,6 +5,8 @@ ratios, contact details). Those facts must not drift between pages. The rule:
 **centralize facts, not prose.** Typed data lives in TypeScript; each page
 keeps its own wording and context.
 
+Approved Sea Saba Canon is the authority for business policy and public facts; the website owns their presentation, not the transactional truth. During the Checkfront transition, preserve the existing booking handoff. See [the suite boundary](../AI_INSTRUCTIONS.md#suite-boundary) for Web, Booking and Ops ownership and the prohibition on administrative commands from the public website.
+
 ## Where facts live
 
 | Source | Owns |
