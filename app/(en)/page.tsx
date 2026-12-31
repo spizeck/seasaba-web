@@ -261,17 +261,14 @@ export default async function Home() {
               Saba is just different.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              The island feels different from anywhere else in the Caribbean, both above and
-              below the surface. Volcanic terrain, protected reefs, and welcoming communities
-              create a distinctive diving experience. Sea Saba has operated here since{" "}
-              {OPERATIONS.establishedYear};{" "}
-              <Link
-                href="/about/otto-de-vries"
-                className="rounded-md font-medium text-primary underline-offset-4 hover:underline focus-ring"
-              >
-                Otto de Vries
-              </Link>
-              , our first employee, became Saba&apos;s first local dive instructor in 1988.
+              From dramatic volcanic landscapes to pristine underwater pinnacles, Saba offers a
+              Caribbean experience unlike anywhere else. There are no sprawling resorts or crowded
+              dive sites, just spectacular diving, welcoming communities and a refreshingly relaxed
+              pace of island life.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              We&apos;ve been exploring these waters since 1985, and we&apos;d love to share them
+              with you.
             </p>
           </div>
 
