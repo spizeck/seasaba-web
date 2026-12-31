@@ -63,8 +63,7 @@ export const ACCOMMODATIONS: Accommodation[] = [
     village: "Booby Hill",
     description:
       "Private wooden cottages perched on Booby Hill slopes, surrounded by tropical gardens and sweeping Caribbean views.",
-    website: "http://elmomocottages.com/",
-    bookingUrl: "http://elmomocottages.com/",
+    website: "https://www.sabatourism.com/lodging/hotels/el-momo-cottages/",
     image: "/images/optimized/el-momo-cottages.webp",
     filters: ["ocean-view"],
     amenities: ["Tropical Gardens", "Private Cottages"],

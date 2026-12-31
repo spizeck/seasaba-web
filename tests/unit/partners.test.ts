@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
-import { PARTNERS } from "@/data/partners";
+import { ACCOMMODATIONS, PARTNERS } from "@/data/partners";
+import { HOTELS } from "@/data/hotels";
 
 // Registry sanity + the issue #184 maintenance contract: renamed/closed
 // businesses must not linger, current additions must be present, and
@@ -45,6 +46,14 @@ it("adds Windward Express to transportation", () => {
   // windwardexpress.com serves HTTP only — the verified HTTPS destination
   // is the tourism board's getting-here page (dedicated WE section).
   expect(we?.website).toBe("https://www.sabatourism.com/getting-here/");
+});
+
+it("uses the verified HTTPS tourism listing for El Momo instead of its mismatched certificate domain", () => {
+  const verified = "https://www.sabatourism.com/lodging/hotels/el-momo-cottages/";
+  const accommodation = ACCOMMODATIONS.find((a) => a.name === "El Momo Cottages");
+  expect(accommodation?.website).toBe(verified);
+  expect(accommodation?.bookingUrl).toBeUndefined();
+  expect(HOTELS.find((h) => h.name === "El Momo Cottages")?.website).toBe(verified);
 });
 
 // Hostname check for linkType consistency: parse the URL and compare the
