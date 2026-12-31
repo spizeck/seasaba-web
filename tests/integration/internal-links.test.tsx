@@ -160,11 +160,11 @@ describe("specific-purpose links carry canonical fragments", () => {
 
   it("plan-your-trip introduction routes researchers into the diving journey", () => {
     render(<PlanYourTripPage />);
-    expect(hrefOf(/diving with sea saba/i)).toBe("/diving");
+    expect(screen.getAllByRole("link", { name: /^diving$/i })[0].getAttribute("href")).toBe("/diving");
     expect(hrefOf(/saba's dive sites/i)).toBe("/dive-sites");
-    expect(hrefOf(/certification courses/i)).toBe("/courses");
+    expect(hrefOf(/certification course/i)).toBe("/courses");
     expect(
-      screen.getAllByRole("link", { name: /afternoon snorkel trip/i })[0].getAttribute("href")
+      screen.getAllByRole("link", { name: /^snorkeling$/i })[0].getAttribute("href")
     ).toBe(`#${planYourTripAnchors.snorkeling}`);
     expect(hrefOf(/check diving availability/i)).toBe("/book");
   });
