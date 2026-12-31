@@ -64,6 +64,24 @@ Emphasize:
 
 ---
 
+## Suite boundary
+
+Sea Saba is one interconnected business system with three independently deployable applications and explicit ownership:
+
+- **Sea Saba Web** (`spizeck/seasaba-web`, `www.seasaba.com`): public marketing, destination information, approved public Canon content and customer inquiry/booking handoffs. It may consume narrowly scoped public availability, pricing and customer booking interfaces. It must never expose or originate administrative commands or carry privileged application credentials.
+- **Sea Saba Booking** (`spizeck/sea-saba-booking`, `booking.seasaba.app`): commercial reservations, customers and participants, planned activities, resource commitments and sellable availability, prices, billing, payments, waivers and clearance, retail POS and inventory, partner agreements, and group contracts/rooming lists after their planned migration.
+- **Sea Saba Ops** (`spizeck/sea-saba-ops`, `seasaba.app`): workforce and HR, staff scheduling, time and attendance, Academy, knowledge base and SOPs, assets, maintenance, inspections, and internal compliance. Ops owns operational execution, including dive and taxi manifests, roll calls and actual attendance, dive sites/logs, crew and vessel assignments, pickup/driver coordination and actual equipment assignments.
+
+Booking supplies planned activities, stable booking/participant identifiers, relevant guest and pickup details, rental needs and clearance status through scoped authenticated APIs. Ops staff who only execute dives or transport do not need Booking access. Ops records actual execution without maintaining a second editable commercial reservation; absence, skipped dives and manifest changes do not themselves change charges, refunds or contractual commitments. Changes to booked commitments or sellable capacity must use authorized Booking services. Share only necessary fields, not sensitive medical documents or unrelated commercial data.
+
+Administrative actions belong on authenticated `.app` surfaces or authorized service/agent APIs, never on the public `.com` website. Domain separation is not authorization: enforce roles, scopes and permissions at every server boundary. Existing restricted customer booking, payment, portal and signing links remain valid public/customer capabilities, not administrative access.
+
+Keep repositories, databases, deployments and release pipelines independent. Prefer direct APIs and minimally necessary local operational records, linked by stable IDs; indicate stale/unavailable booking data rather than treating it as current. No shared databases, duplicated pricing/allocation engines, central gateway, message broker or speculative synchronization infrastructure. Preserve failure isolation.
+
+**Transition:** Checkfront remains authoritative for live reservations and checkout until reconciled, approved cutover. Existing Ops group contracts, rooming lists and customer portal/signing stay operational until migration and acceptance under [Booking #566](https://github.com/spizeck/sea-saba-booking/issues/566). Existing Booking operational views remain available until the Ops workflow is commissioned. This is target ownership, not a claim that integrations or migrations are already implemented.
+
+---
+
 ## Technology Stack (Fixed)
 - Next.js (App Router)
 - TypeScript
