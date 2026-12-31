@@ -48,6 +48,16 @@ test("the experience selector switches the day schedule", async ({ page }) => {
   await expect(page.getByText(/Theory and confined water session/)).toBeVisible();
 });
 
+test("the introduction snorkeling link lands below the floating navigation", async ({ page }) => {
+  await hydratedGoto(page, "/plan-your-trip");
+  await page.getByRole("link", { name: "snorkeling", exact: true }).first().click();
+
+  await expect(page).toHaveURL(/#snorkeling$/);
+  const target = page.locator("#snorkeling");
+  await expect(target).toBeVisible();
+  await expect.poll(() => target.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(140);
+});
+
 test("on-page section nav scrolls to the section and marks the pill current", async ({ page }) => {
   await hydratedGoto(page, "/plan-your-trip");
   const nav = page.getByRole("navigation", { name: "On this page" });

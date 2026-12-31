@@ -68,7 +68,7 @@ export function FeatureImage({
   return (
     <div
       id={id}
-      className={`not-prose grid gap-6 lg:items-stretch lg:gap-14 ${columns}`}
+      className={`not-prose grid gap-6 lg:items-stretch lg:gap-14 ${columns} ${id ? "scroll-mt-40" : ""}`}
     >
       {caption ? (
         <figure className={frameClass}>
