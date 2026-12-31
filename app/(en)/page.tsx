@@ -12,7 +12,7 @@ import { diveSiteAnchors, divingAnchors, planYourTripAnchors } from "@/lib/ancho
 import { diveSitePath } from "@/data/dive-site-videos";
 import { loadWeeklyDiveStats, type WeeklyDiveStats } from "@/lib/dive-stats";
 import { OPERATIONS } from "@/data/operations";
-import { formatImageCaption, HOMEPAGE_IMAGES, IMAGE_ATTRIBUTIONS, imageCaptionByUrl } from "@/data/image-attribution";
+import { HOMEPAGE_IMAGES, IMAGE_ATTRIBUTIONS } from "@/data/image-attribution";
 import { CONTENT_REVISIONS } from "@/data/content-revisions";
 import { SITE_URL } from "@/lib/constants";
 
@@ -31,7 +31,6 @@ const WHY_SABA_FEATURED = [
     heading: "World-Famous Pinnacles",
     body: "Saba's volcanic origins created underwater pinnacles that rise from the deep. These dramatic formations support vibrant marine life and memorable dives.",
     image: IMAGE_ATTRIBUTIONS["divers-above-pinnacle-saba.webp"].imageUrl,
-    caption: formatImageCaption(IMAGE_ATTRIBUTIONS["divers-above-pinnacle-saba.webp"]),
     imageAlt: "Scuba divers hovering above a coral-covered volcanic pinnacle in the Saba Marine Park.",
     bgPosition: "top",
   },
@@ -39,7 +38,6 @@ const WHY_SABA_FEATURED = [
     heading: "Uncrowded by Design",
     body: "Without large resorts or mass tourism, the island feels quieter and more personal. Small dive groups and uncrowded sites create a relaxed pace above and below the surface.",
     image: IMAGE_ATTRIBUTIONS["fin-and-tonic-boat-diamond-rock.webp"].imageUrl,
-    caption: formatImageCaption(IMAGE_ATTRIBUTIONS["fin-and-tonic-boat-diamond-rock.webp"]),
     imageAlt: "Sea Saba dive boat Fin & Tonic moored beside Diamond Rock off Saba.",
     bgPosition: "center",
   },
@@ -47,7 +45,6 @@ const WHY_SABA_FEATURED = [
     heading: "Small Island, Big Heart",
     body: "Our greatest asset isn't found underwater. It's the people: friendly villages, genuine island hospitality, and a crew that has been diving these reefs for decades.",
     image: IMAGE_ATTRIBUTIONS["windwardside-village-saba.webp"].imageUrl,
-    caption: formatImageCaption(IMAGE_ATTRIBUTIONS["windwardside-village-saba.webp"]),
     imageAlt: "Colorful red-roofed cottages of Windwardside village on the green hillside of Saba.",
     bgPosition: "center",
   },
@@ -95,7 +92,6 @@ const DIVE_EXPERIENCES = [
     subtitle: "Volcanic peaks rising from the deep.",
     plainSubtitle: true,
     image: IMAGE_ATTRIBUTIONS["diver-volcanic-pinnacle-saba.webp"].imageUrl,
-    caption: formatImageCaption(IMAGE_ATTRIBUTIONS["diver-volcanic-pinnacle-saba.webp"]),
     imageAlt: "Diver swimming in deep blue water above a faint volcanic pinnacle formation.",
     objectPosition: "center",
     body: "Towering volcanic seamounts rise from the deep blue, attracting sharks, turtles, schooling fish, and unforgettable pelagic encounters that define Saba diving.",
@@ -107,7 +103,6 @@ const DIVE_EXPERIENCES = [
     subtitle: "Something different on every dive.",
     plainSubtitle: false,
     image: IMAGE_ATTRIBUTIONS["green-turtle-tent-reef.webp"].imageUrl,
-    caption: formatImageCaption(IMAGE_ATTRIBUTIONS["green-turtle-tent-reef.webp"]),
     imageAlt: "Green turtle gliding over a coral reef with sea fans and sponges.",
     objectPosition: "center",
     body: "Coral gardens, mini walls, canyons, swim-throughs, and dramatic drop-offs sit minutes from Fort Bay Harbor.",
@@ -119,7 +114,6 @@ const DIVE_EXPERIENCES = [
     subtitle: "History meets volcanic geology.",
     plainSubtitle: false,
     image: IMAGE_ATTRIBUTIONS["nurse-shark-ladder-bay-saba.webp"].imageUrl,
-    caption: formatImageCaption(IMAGE_ATTRIBUTIONS["nurse-shark-ladder-bay-saba.webp"]),
     imageAlt: "Nurse shark resting beneath a rocky reef ledge.",
     objectPosition: "center",
     body: "Explore lava formations, underwater hot springs, coral-covered boulders, and resting turtles. The macro life is among the Caribbean's best.",
@@ -131,7 +125,6 @@ const DIVE_EXPERIENCES = [
     subtitle: "Classic Caribbean reef diving.",
     plainSubtitle: false,
     image: IMAGE_ATTRIBUTIONS["wells-bay-dive-site-saba.webp"].imageUrl,
-    caption: formatImageCaption(IMAGE_ATTRIBUTIONS["wells-bay-dive-site-saba.webp"]),
     imageAlt: "Coral- and sponge-covered reef structure underwater.",
     objectPosition: "center",
     body: "Healthy coral reefs, turtles, and reef sharks create spectacular scenery. Diamond Rock and Man O' War Shoals offer long, relaxing dives.",
@@ -143,7 +136,6 @@ const DIVE_EXPERIENCES = [
     subtitle: "A completely different side of Saba.",
     plainSubtitle: false,
     image: IMAGE_ATTRIBUTIONS["windwardside-dive-site-saba.webp"].imageUrl,
-    caption: formatImageCaption(IMAGE_ATTRIBUTIONS["windwardside-dive-site-saba.webp"]),
     imageAlt: "Elkhorn coral growing on a shallow coral reef.",
     objectPosition: "center",
     body: "White sand and thriving hard corals form the island's only true coral reefs. The result is a vibrant landscape unlike anywhere else around Saba.",
@@ -293,7 +285,6 @@ export default async function Home() {
                 heading={item.heading}
                 body={item.body}
                 objectPosition={item.bgPosition}
-                caption={item.caption}
               />
             ))}
           </div>
@@ -339,7 +330,6 @@ export default async function Home() {
                 src={exp.image}
                 alt={exp.imageAlt}
                 objectPosition={exp.objectPosition}
-                caption={exp.caption}
                 imageRight={i % 2 === 1}
                 centerText
               >
@@ -411,7 +401,6 @@ export default async function Home() {
 
             <FeatureImage
               src="/images/optimized/saba-212.webp"
-              caption={imageCaptionByUrl("/images/optimized/saba-212.webp")}
               alt="Aerial view of Saba island from approaching aircraft."
               imageRight
             >
@@ -432,7 +421,6 @@ export default async function Home() {
 
             <FeatureImage
               src="/images/optimized/saba-024.webp"
-              caption={imageCaptionByUrl("/images/optimized/saba-024.webp")}
               alt="Caribbean reef shark cruising above the reef in the Saba Marine Park."
             >
               <div>
@@ -450,7 +438,6 @@ export default async function Home() {
 
             <FeatureImage
               src="/images/optimized/green-turtle-with-diver-saba.webp"
-              caption={imageCaptionByUrl("/images/optimized/green-turtle-with-diver-saba.webp")}
               alt="Green turtle swimming above open water with a diver in the background, Saba."
               imageRight
             >
@@ -470,7 +457,6 @@ export default async function Home() {
 
             <FeatureImage
               src="/images/optimized/cove-bay-saba.webp"
-              caption={imageCaptionByUrl("/images/optimized/cove-bay-saba.webp")}
               alt="Cove Bay, Saba, framed by volcanic hills, Caribbean Netherlands."
             >
               <div>

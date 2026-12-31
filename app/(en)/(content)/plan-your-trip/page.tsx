@@ -1,10 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
-import {
-  compactImageCredit,
-  IMAGE_ATTRIBUTIONS,
-  imageCaptionByUrl,
-  PLAN_YOUR_TRIP_PAGE_IMAGES,
-} from "@/data/image-attribution";
+import { PLAN_YOUR_TRIP_PAGE_IMAGES } from "@/data/image-attribution";
 import { CONTENT_REVISIONS } from "@/data/content-revisions";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
@@ -113,7 +108,6 @@ export default function PlanYourTripPage() {
         alt="Aerial view of Saba showing the dramatic approach to Juancho Airport"
         title="Plan Your Trip to Saba"
         subtitle="Everything you need to know before you arrive"
-        caption={compactImageCredit(IMAGE_ATTRIBUTIONS["juancho-airport-approach-saba.webp"])}
       />
 
       {/* Introduction */}
@@ -589,7 +583,6 @@ export default function PlanYourTripPage() {
 
         <FeatureImage
           src="/images/optimized/windwardside-village-saba.webp"
-          caption={imageCaptionByUrl("/images/optimized/windwardside-village-saba.webp")}
           alt="Windwardside village on Saba showing traditional cottages and lush greenery"
           imageRight
           centerText
@@ -729,7 +722,6 @@ export default function PlanYourTripPage() {
         <div className="mt-8 flex flex-col gap-16 lg:gap-20">
           <FeatureImage
             src="/images/optimized/colibri-cafe-saba.webp"
-            caption={imageCaptionByUrl("/images/optimized/colibri-cafe-saba.webp")}
             alt="Colibri Café on Saba serving fresh food and drinks with island views"
             imageRight
             centerText
@@ -744,7 +736,6 @@ export default function PlanYourTripPage() {
           <FeatureImage
             id={planYourTripAnchors.recommendedPartners}
             src="/images/optimized/island-paradise-cafe-saba.webp"
-            caption={imageCaptionByUrl("/images/optimized/island-paradise-cafe-saba.webp")}
             alt="Island Paradise Cafe on Saba with Caribbean views"
             objectPosition="center 30%"
             centerText
@@ -785,7 +776,7 @@ export default function PlanYourTripPage() {
             your companion can join the{" "}
             <Link href={`#${planYourTripAnchors.snorkeling}`} className="font-medium text-primary hover:underline underline-offset-4">
               afternoon snorkel trip
-            </Link>.
+            </Link>{" "}
             It shares the boat with the afternoon dive, so you can still spend the day on
             the water together. On land, the{" "}
             <Link href={`#${planYourTripAnchors.hiking}`} className="font-medium text-primary hover:underline underline-offset-4">
@@ -803,7 +794,6 @@ export default function PlanYourTripPage() {
         <div className="mt-8 flex flex-col gap-16 lg:gap-20 object-cover brightness-110 contrast-105 saturate-110">
           <FeatureImage
             src="/images/optimized/saba-sunset-cruise.webp"
-            caption={imageCaptionByUrl("/images/optimized/saba-sunset-cruise.webp")}
             alt="Guests watching the sunset from the deck of a Sea Saba boat off Saba's coast"
             centerText
             imageRight
@@ -842,7 +832,6 @@ export default function PlanYourTripPage() {
 
           <FeatureImage
             src="/images/optimized/saba-hiking-signs.webp"
-            caption={imageCaptionByUrl("/images/optimized/saba-hiking-signs.webp")}
             alt="Trail signs marking hiking routes across Saba's rainforest and cloud forest"
             centerText
           >
@@ -865,7 +854,6 @@ export default function PlanYourTripPage() {
           <FeatureImage
             id={planYourTripAnchors.snorkeling}
             src="/images/optimized/saba-snorkeling.webp"
-            caption={imageCaptionByUrl("/images/optimized/saba-snorkeling.webp")}
             alt="Sea turtle swimming at the surface while snorkeling on Saba"
             imageRight
             centerText
@@ -902,7 +890,6 @@ export default function PlanYourTripPage() {
 
           <FeatureImage
             src="/images/optimized/saba-lace.webp"
-            caption={imageCaptionByUrl("/images/optimized/saba-lace.webp")}
             alt="Traditional Saba Lace, a delicate handcrafted island tradition"
             centerText
           >
@@ -926,7 +913,6 @@ export default function PlanYourTripPage() {
 
           <FeatureImage
             src="/images/optimized/saba-beads-jewelry.webp"
-            caption={imageCaptionByUrl("/images/optimized/saba-beads-jewelry.webp")}
             alt="Locally crafted jewelry inspired by Saba"
             imageRight
             centerText
@@ -951,7 +937,6 @@ export default function PlanYourTripPage() {
 
           <FeatureImage
             src="/images/optimized/saba-glass-art.webp"
-            caption={imageCaptionByUrl("/images/optimized/saba-glass-art.webp")}
             alt="Glass artist shaping molten glass into handmade art"
             centerText
           >
@@ -984,7 +969,6 @@ export default function PlanYourTripPage() {
         <div className="mt-8 flex flex-col gap-16 lg:gap-20">
           <FeatureImage
             src="/images/optimized/saba-ladder-bay.webp"
-            caption={imageCaptionByUrl("/images/optimized/saba-ladder-bay.webp")}
             alt="The historic stone ladder carved into Saba's cliffs at Ladder Bay"
             imageRight
             centerText
@@ -1003,7 +987,6 @@ export default function PlanYourTripPage() {
           </FeatureImage>
           <FeatureImage
             src="/images/optimized/saba-the-road.webp"
-            caption={imageCaptionByUrl("/images/optimized/saba-the-road.webp")}
             alt="The winding road through Saba's lush green hills and traditional cottages"
             centerText
           >

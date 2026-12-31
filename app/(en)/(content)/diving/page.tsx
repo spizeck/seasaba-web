@@ -1,10 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
-import {
-  compactImageCredit,
-  DIVING_PAGE_IMAGES,
-  formatImageCaption,
-  IMAGE_ATTRIBUTIONS,
-} from "@/data/image-attribution";
+import { DIVING_PAGE_IMAGES } from "@/data/image-attribution";
 import { CONTENT_REVISIONS } from "@/data/content-revisions";
 import { PageHero } from "@/components/page-hero";
 import { FeatureImage } from "@/components/feature-image";
@@ -242,7 +237,6 @@ export default function DivingPage() {
         title="Diving with Sea Saba"
         subtitle={`Professional boat diving in Saba's Marine Park since ${OPERATIONS.establishedYear}`}
         objectPosition="center bottom"
-        caption={compactImageCredit(IMAGE_ATTRIBUTIONS["diving-hero.webp"])}
       />
 
       <p className="text-base leading-relaxed text-muted-foreground">
@@ -321,7 +315,6 @@ export default function DivingPage() {
         <FeatureImage
           src="/images/optimized/guests-on-bow-saba.webp"
           alt="Guests sitting on the bow of a Sea Saba boat looking at Saba island."
-          caption={formatImageCaption(IMAGE_ATTRIBUTIONS["guests-on-bow-saba.webp"])}
           centerText
         >
           <div>
@@ -878,7 +871,6 @@ export default function DivingPage() {
         <FeatureImage
           src="/images/optimized/green-turtle-seagrass-divers.webp"
           alt="Divers observing a green sea turtle resting in seagrass at Saba's Marine Park."
-          caption={formatImageCaption(IMAGE_ATTRIBUTIONS["green-turtle-seagrass-divers.webp"])}
           imageRight
           centerText
         >

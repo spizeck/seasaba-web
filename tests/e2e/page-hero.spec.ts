@@ -81,35 +81,6 @@ test("PageHero on /about keeps title and subtitle inside the viewport at narrow 
   }
 });
 
-test("PageHero photo credit stays inside the visible clipping boundary on wide screens", async ({ page }) => {
-  await page.setViewportSize({ width: 1920, height: 900 });
-
-  for (const path of ["/diving", "/plan-your-trip"]) {
-    await hydratedGoto(page, path);
-    const geometry = await page.evaluate(() => {
-      const credit = [...document.querySelectorAll("main p")].find((element) =>
-        element.textContent?.trim().startsWith("Photo: ")
-      );
-      if (!credit) return { error: "no hero photo credit" } as const;
-      let clip: Element | null = credit.parentElement;
-      while (clip && getComputedStyle(clip).overflow === "visible") clip = clip.parentElement;
-      if (!clip) return { error: "no clipping ancestor" } as const;
-      const creditRect = credit.getBoundingClientRect();
-      const clipRect = clip.getBoundingClientRect();
-      return {
-        creditBottom: creditRect.bottom,
-        clipBottom: clipRect.bottom,
-        clipHeight: clipRect.height,
-      } as const;
-    });
-
-    expect(geometry, `${path}: ${JSON.stringify(geometry)}`).not.toHaveProperty("error");
-    if ("error" in geometry) continue;
-    expect(geometry.clipHeight).toBeLessThanOrEqual(640);
-    expect(geometry.creditBottom).toBeLessThanOrEqual(geometry.clipBottom + 0.5);
-  }
-});
-
 test("Plan Your Trip hero preload carries high fetch priority", async ({ request }) => {
   const html = await (await request.get("/plan-your-trip")).text();
   const preload = html.match(/<link[^>]+rel="preload"[^>]+juancho-airport-approach-saba[^>]*>/i)?.[0];

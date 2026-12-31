@@ -155,6 +155,16 @@ Deliberately not added: per-dive-site schema (content
 is section-level, not per-site pages), `AggregateRating`/`Review` (no on-site
 review corpus), and `WebSite` sitelinks searchbox (no site search).
 
+**Photography attribution and visual presentation.** `/photography-credits` is
+the central public attribution register. SEO work must not add visible photo
+credits, descriptive captions, text overlays, or caption gradients to hero
+images, editorial photography, or hotel modals merely to expose attribution;
+those treatments change the intended visual design and visitor experience.
+Preserve descriptive alt text, verified metadata in `data/image-attribution.ts`,
+and accurate `ImageObject` structured data instead. If a future license is
+verified to require attribution adjacent to a specific photograph, stop and flag
+that image for owner review rather than introducing an overlay by default.
+
 **Crawlability.** All canonical pages are server-rendered; factual content
 (products, courses, sites, policies, yacht guidance) is in the initial HTML.
 `/dive-log` server-renders the public Firestore dive list at ISR revalidate
