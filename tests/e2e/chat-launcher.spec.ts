@@ -129,7 +129,7 @@ test("homepage: closed launcher hides on hero, appears past it, hides again", as
 test("closed launcher is suppressed while a site modal is open, including mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await hydratedGoto(page, "/plan-your-trip");
-  await page.getByRole("button", { name: /photos and details for juliana's hotel/i }).click();
+  await page.getByRole("button", { name: "Juliana's Hotel", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "Juliana's Hotel" })).toBeVisible();
   await expect.poll(() =>
     page.evaluate(() => document.documentElement.hasAttribute("data-modal-open"))
