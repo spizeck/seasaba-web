@@ -36,12 +36,11 @@ it("creates canonical website metadata without query parameters", () => {
   expect(result.robots).toEqual({ index: false, follow: true });
   expect(result.openGraph).toMatchObject({ url: "https://www.seasaba.com/book", title: "Book", siteName: "Sea Saba" });
 });
-it("positions plan-your-trip metadata for high-intent diving travel without dropping trip-planning intent", () => {
-  expect(planYourTripMetadata.title).toBe("Plan a Saba Diving Trip: Flights, Ferries & Hotels");
-  expect(planYourTripMetadata.description).toContain("flights and ferries");
-  expect(planYourTripMetadata.description).toContain("where to stay");
-  expect(planYourTripMetadata.description).toContain("when to visit");
-  expect(planYourTripMetadata.description).toContain("diving trip");
+it("positions plan-your-trip metadata for the broad Saba travel audience while retaining diving relevance", () => {
+  expect(planYourTripMetadata.title).toBe("Plan Your Trip to Saba: Flights, Ferries & Hotels");
+  expect(planYourTripMetadata.description).toBe(
+    "Discover Saba in the Dutch Caribbean. Local advice on flights, ferries, where to stay, when to visit, scuba diving and things to do."
+  );
 });
 
 it("indexes clean pages but honors explicit noindex", () => {
