@@ -6,7 +6,7 @@ interface ContentAttributionProps {
   label: string;
   name: string;
   href: string;
-  role: string;
+  role?: string;
   qualifications?: string;
   /** ISO date of the latest genuine substantive content revision. */
   updated: string;

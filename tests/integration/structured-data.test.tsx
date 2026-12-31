@@ -226,10 +226,12 @@ describe("professional authority and training copy", () => {
       "@id": "https://www.seasaba.com/plan-your-trip#faq",
       isPartOf: { "@id": "https://www.seasaba.com/plan-your-trip#webpage" },
     });
-    expect(container.textContent).toContain("Maintained by");
-    expect(container.textContent).toContain("local dive operator at Fort Bay Harbor since 1985");
+    expect(container.textContent).toContain("Travel guide by Sea Saba");
+    expect(container.textContent).toContain("We've been welcoming divers to Saba since 1985");
     expect(container.textContent).toContain("Diving on Arrival or Departure Days?");
-    expect(container.textContent).toContain("altitude and flying guidance");
+    expect(container.textContent).toContain("Advanced 2-Tank");
+    expect(container.textContent).toContain("8:30 AM");
+    expect(container.textContent).toContain("flying-after-diving guidance");
     expect(container.textContent).toContain("Updated December 31, 2026");
   });
 
