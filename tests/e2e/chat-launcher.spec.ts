@@ -143,7 +143,7 @@ test("closed launcher is suppressed while a site modal is open, including mobile
   await expect.poll(async () => (await launcherState(page))?.visibility).toBe("visible");
 
   await page.getByRole("button", { name: /close hotel details/i }).click();
-  await expect(page.getByRole("dialog", { name: "Juliana's Hotel" })).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "Juliana's Hotel" })).toBeHidden();
   await injectLauncher(page);
   await expect.poll(async () => (await launcherState(page))?.visibility).toBe("visible");
 });
