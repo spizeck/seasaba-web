@@ -440,7 +440,7 @@ export default function PlanYourTripPage() {
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Our daily dive schedule makes it possible to plan your diving around your travel arrangements.
           </p>
-          <div className="mt-4 overflow-x-auto">
+          <div className="mt-4 overflow-x-auto focus-ring" role="region" aria-label="Daily dive schedule" tabIndex={0}>
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-border/60 text-xs uppercase tracking-wide text-muted-foreground">
