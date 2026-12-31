@@ -43,7 +43,7 @@
 | `donation_request_failed` | `/donate` "Request Support" form — the submission failed (`reason`: `validation`, `rate_limited`, or `unavailable`); the form keeps the entries and offers email/WhatsApp fallback | Page parameters, `reason`, `button_location` only — **never** request details |
 | `ferry_link_click` | Plan-your-trip and local partner ferry links | Page parameters, link parameters, `referral_type: "transportation"`, `partner_name`, `button_location`, and legacy aliases |
 | `outbound_referral_click` | Non-social outbound business/resource referrals: accommodation, transportation, insurance, partner, review-profile, training-directory, conservation and donation-organization links | Page parameters, sanitized link parameters, `referral_type`, `partner_name`, `button_location` where applicable, and legacy aliases |
-| `accommodation_view` | Plan Your Trip accommodation "Photos & details" modal opens | Page parameters, `content_type: "accommodation"`, `interaction_type: "modal_open"`, `partner_name`, `button_text`, `button_location` |
+| `accommodation_view` | Plan Your Trip hotel pill modal opens | Page parameters, `content_type: "accommodation"`, `interaction_type: "modal_open"`, `partner_name`, `button_text`, `button_location` |
 | `section_nav_click` | Sticky "On this page" section-navigation pills | Page parameters, `section_id`, `section_label`, `button_text`, `button_location: "page_section_nav"` |
 | `social_click` | Social-profile links only (currently footer social links) | Page parameters, link parameters, and legacy aliases |
 | `pdf_download` | Dive-log PDF export | Page parameters, `dive_count`, `unit_system` |
