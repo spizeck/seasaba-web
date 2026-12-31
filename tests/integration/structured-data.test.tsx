@@ -10,6 +10,7 @@ import PhotographyCreditsPage from "@/app/(en)/(content)/photography-credits/pag
 import PartnersPage from "@/app/(en)/(content)/partners/page";
 import HomePage from "@/app/(en)/page";
 import { IMAGE_ATTRIBUTIONS } from "@/data/image-attribution";
+import { CONTENT_REVISIONS } from "@/data/content-revisions";
 
 // The homepage's dive-team statistics read Firestore — substitute a fixture
 // so these tests exercise the markup, not the network.
@@ -74,6 +75,13 @@ describe("business entity", () => {
     expect(biz.telephone).toBe("+5994162246");
     expect((biz.address as Record<string, string>).addressCountry).toBe("BQ");
     expect(biz.sameAs).toContain("https://www.tdisdi.com/dive-shops/sea-saba_saba/");
+    expect(biz.knowsAbout).toEqual([
+      "Scuba diving in Saba",
+      "Diver training",
+      "Saba National Marine Park",
+      "Technical diving",
+      "Saba travel planning",
+    ]);
     const facilityCredentials = biz.hasCredential as Record<string, unknown>[];
     expect(facilityCredentials).toHaveLength(3);
     expect(facilityCredentials.map((credential) => credential.name)).toEqual([
@@ -176,19 +184,55 @@ describe("FAQPage", () => {
 });
 
 describe("professional authority and training copy", () => {
-  it("represents /diving as a page authored by the canonical Chad Person entity", () => {
+  it("represents /diving as a WebPage authored by the canonical Chad Person entity", () => {
     const { container } = render(<DivingPage />);
-    const webPage = jsonLdBlocks(container).find((block) => block["@type"] === "FAQPage");
+    const webPage = jsonLdBlocks(container).find((block) => block["@type"] === "WebPage");
+    const faq = jsonLdBlocks(container).find((block) => block["@type"] === "FAQPage");
 
     expect(webPage).toMatchObject({
       "@id": "https://www.seasaba.com/diving#webpage",
       url: "https://www.seasaba.com/diving",
+      inLanguage: "en",
+      dateModified: CONTENT_REVISIONS.diving,
       author: { "@id": "https://www.seasaba.com/about/chad-nuttall#person" },
       publisher: { "@id": BUSINESS_ID },
+      mainEntity: { "@id": "https://www.seasaba.com/diving#faq" },
     });
     expect(webPage?.["@type"]).not.toBe("Article");
-    expect(container.textContent).toContain("Written by");
-    expect(container.textContent).toContain("SDI Open Water Scuba Diver Instructor and technical diver");
+    expect(faq).toMatchObject({
+      "@id": "https://www.seasaba.com/diving#faq",
+      isPartOf: { "@id": "https://www.seasaba.com/diving#webpage" },
+    });
+    expect(container.textContent).toContain("Written by Chad Nuttall, Sea Saba Owner & SDI Instructor");
+    expect(container.textContent).toContain("We've been sharing Saba's extraordinary underwater world with divers since 1985");
+    expect(container.textContent).toContain("Updated December 31, 2026");
+  });
+
+  it("represents /plan-your-trip as organization-maintained guidance with practical dive-day timing", () => {
+    const { container } = render(<PlanYourTripPage />);
+    const webPage = jsonLdBlocks(container).find((block) => block["@type"] === "WebPage");
+    const faq = jsonLdBlocks(container).find((block) => block["@type"] === "FAQPage");
+
+    expect(webPage).toMatchObject({
+      "@id": "https://www.seasaba.com/plan-your-trip#webpage",
+      url: "https://www.seasaba.com/plan-your-trip",
+      inLanguage: "en",
+      dateModified: CONTENT_REVISIONS.planYourTrip,
+      author: { "@id": BUSINESS_ID },
+      publisher: { "@id": BUSINESS_ID },
+      mainEntity: { "@id": "https://www.seasaba.com/plan-your-trip#faq" },
+    });
+    expect(faq).toMatchObject({
+      "@id": "https://www.seasaba.com/plan-your-trip#faq",
+      isPartOf: { "@id": "https://www.seasaba.com/plan-your-trip#webpage" },
+    });
+    expect(container.textContent).toContain("Travel guide by Sea Saba");
+    expect(container.textContent).toContain("We've been welcoming divers to Saba since 1985");
+    expect(container.textContent).toContain("Diving on Arrival or Departure Days?");
+    expect(container.textContent).toContain("Advanced 2-Tank");
+    expect(container.textContent).toContain("8:30 AM");
+    expect(container.textContent).toContain("flying-after-diving guidance");
+    expect(container.textContent).toContain("Updated December 31, 2026");
   });
 
   it("communicates inclusive eLearning without purchase referral calls to action", () => {

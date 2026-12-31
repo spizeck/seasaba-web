@@ -1,25 +1,30 @@
 import { createMetadata } from "@/lib/metadata";
 import { DIVING_PAGE_IMAGES } from "@/data/image-attribution";
+import { CONTENT_REVISIONS } from "@/data/content-revisions";
 import { PageHero } from "@/components/page-hero";
 import { FeatureImage } from "@/components/feature-image";
+import { ContentAttribution } from "@/components/content-attribution";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Users, Award, Bus, Droplets, ShieldCheck, Wind, HelpCircle, Mountain, Gauge, Waves, Wrench, Anchor, Heart } from "lucide-react";
 import { InsuranceCTAs } from "@/components/insurance-ctas";
-import { BUSINESS_ID, ImageObjectsJsonLd, JsonLd, jsxToText } from "@/components/structured-data";
+import { BUSINESS_ID, ImageObjectsJsonLd, JsonLd, jsxToText, webPageJsonLd } from "@/components/structured-data";
 import { ExperienceSelector } from "@/components/experience-selector";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { TrackedContactLink } from "@/components/tracked-contact-link";
 import { PageSectionNav } from "@/components/navigation/PageSectionNav";
 import { CONTACT, SITE_URL } from "@/lib/constants";
 import { divingAnchors, coursesAnchors, planYourTripAnchors, termsAnchors } from "@/lib/anchors";
-import { DIVE_PRODUCTS, OPERATIONS, bookingHref } from "@/data/operations";
+import { DIVE_PRODUCTS, FACILITY_DIRECTORY_URL, OPERATIONS, bookingHref } from "@/data/operations";
 import { TEAM_MEMBER_BY_SLUG, teamMemberEntityId } from "@/data/team";
 
+const DIVING_PAGE_TITLE = "Diving in Saba: Boat Trips, Sites & Local Experts";
+const DIVING_PAGE_DESCRIPTION =
+  `Scuba diving in Saba with Sea Saba, the island's dive center since ${OPERATIONS.establishedYear}: small-group boat diving in the Marine Park, local guides, courses and free ${OPERATIONS.nitroxBlend} Nitrox.`;
+
 export const metadata = createMetadata({
-  title: "Diving in Saba",
-  description:
-    `The practical guide to scuba diving in Saba with Sea Saba: boat diving in the Marine Park, small guided groups, dive options for every certification level, and free ${OPERATIONS.nitroxBlend} Nitrox.`,
+  title: DIVING_PAGE_TITLE,
+  description: DIVING_PAGE_DESCRIPTION,
   path: "/diving",
 });
 
@@ -235,21 +240,32 @@ export default function DivingPage() {
       />
 
       <p className="text-base leading-relaxed text-muted-foreground">
-        Sea Saba has been introducing divers to Saba since {OPERATIONS.establishedYear}. As the island&apos;s only 
-        continuously operating dive center, we combine decades of local knowledge with 
-        small groups, comfortable boats, and personalized service.
+        We&apos;ve been sharing Saba&apos;s extraordinary underwater world with divers since{" "}
+        {OPERATIONS.establishedYear}. As the island&apos;s only continuously operating dive center,
+        we combine decades of local experience with small groups, comfortable boats and personalized
+        service.
       </p>
-
-      <p className="mt-3 text-sm text-muted-foreground">
-        Written by{" "}
+      <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+        In fact, our very first employee,{" "}
         <Link
-          href="/about/chad-nuttall"
+          href="/about/otto-de-vries"
           className="rounded-md font-medium text-primary underline-offset-4 hover:underline focus-ring"
         >
-          Chad Nuttall
+          Otto de Vries
         </Link>
-        , Owner and Managing Director of Sea Saba, SDI Open Water Scuba Diver Instructor and technical diver.
+        , became Saba&apos;s first local dive instructor in 1988 and is still part of our team
+        today.
       </p>
+
+      {CHAD_NUTTALL && (
+        <ContentAttribution
+          label="Written by"
+          name="Chad Nuttall"
+          href="/about/chad-nuttall"
+          role="Sea Saba Owner & SDI Instructor"
+          updated={CONTENT_REVISIONS.diving}
+        />
+      )}
 
       {/* Trust Signals */}
       <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -266,6 +282,19 @@ export default function DivingPage() {
           </div>
         ))}
       </div>
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+        Sea Saba is an{" "}
+        <a
+          href={FACILITY_DIRECTORY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-md font-medium text-primary underline-offset-4 hover:underline focus-ring"
+        >
+          SDI 5 Star Dive Center, TDI 5 Star Dive Center, and First Response Provider Training
+          Center
+        </a>
+        .
+      </p>
 
       {/* On This Page */}
       <PageSectionNav
@@ -1135,14 +1164,23 @@ export default function DivingPage() {
       {/* Diving FAQs */}
       <section id={divingAnchors.faq} className="mt-14 scroll-mt-40">
         <JsonLd
+          data={webPageJsonLd({
+            path: "/diving",
+            name: "Diving with Sea Saba",
+            description: DIVING_PAGE_DESCRIPTION,
+            author: CHAD_NUTTALL
+              ? { "@id": teamMemberEntityId(CHAD_NUTTALL) }
+              : { "@id": BUSINESS_ID },
+            dateModified: CONTENT_REVISIONS.diving,
+            mainEntityId: `${SITE_URL}/diving#faq`,
+          })}
+        />
+        <JsonLd
           data={{
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            "@id": `${SITE_URL}/diving#webpage`,
-            url: `${SITE_URL}/diving`,
-            name: "Diving with Sea Saba",
-            author: CHAD_NUTTALL ? { "@id": teamMemberEntityId(CHAD_NUTTALL) } : undefined,
-            publisher: { "@id": BUSINESS_ID },
+            "@id": `${SITE_URL}/diving#faq`,
+            isPartOf: { "@id": `${SITE_URL}/diving#webpage` },
             mainEntity: DIVING_FAQS.map((faq) => ({
               "@type": "Question",
               name: faq.question,

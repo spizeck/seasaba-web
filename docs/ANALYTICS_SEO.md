@@ -129,13 +129,17 @@ entity (`@id: <site>/#business`) sits in the root layout — the single Sea
 Saba entity declaration. Content pages add: `BreadcrumbList` (emitted inside
 `components/breadcrumbs.tsx` so schema mirrors the visible crumbs),
 `Course` `ItemList` on `/courses` (derived from the `COURSES` table), and
-`FAQPage` on `/plan-your-trip` (derived from the `FAQS` array) and `/diving`
-(derived from `DIVING_FAQS` via `jsxToText`, so the JSON-LD answers are the
-same copy the visitor reads — Google's FAQ rich result is now limited to
-government/health sites, but the markup is accurate machine-readable content
-for AI retrieval). The homepage emits a `WebPage` node and page-appropriate
-`ImageObject` nodes derived from `data/image-attribution.ts`; interior pages emit
-ImageObject nodes only for photographs they actually render.
+separate `WebPage` plus `FAQPage` nodes on `/plan-your-trip` and `/diving`.
+The `WebPage` node carries the canonical page identity, verified author or
+organization reference, and `dateModified` from `data/content-revisions.ts`;
+the FAQ node uses a distinct `#faq` fragment and links back with `isPartOf`.
+FAQ answers derive from the same visible copy (`jsxToText` on `/diving`), so
+the JSON-LD is machine-readable evidence rather than duplicated text. Google's
+FAQ rich result is now limited to government/health sites, but accurate FAQ
+markup remains useful for AI retrieval. The homepage emits a `WebPage` node
+and page-appropriate `ImageObject` nodes derived from
+`data/image-attribution.ts`; interior pages emit ImageObject nodes only for
+photographs they actually render.
 `acquireLicensePage` uses the anchored
 `/photography-credits#photography-usage-and-permissions` destination. Verified
 original Chad Nuttall photographs use
@@ -150,6 +154,16 @@ whose ownership is confirmed.
 Deliberately not added: per-dive-site schema (content
 is section-level, not per-site pages), `AggregateRating`/`Review` (no on-site
 review corpus), and `WebSite` sitelinks searchbox (no site search).
+
+**Photography attribution and visual presentation.** `/photography-credits` is
+the central public attribution register. SEO work must not add visible photo
+credits, descriptive captions, text overlays, or caption gradients to hero
+images, editorial photography, or hotel modals merely to expose attribution;
+those treatments change the intended visual design and visitor experience.
+Preserve descriptive alt text, verified metadata in `data/image-attribution.ts`,
+and accurate `ImageObject` structured data instead. If a future license is
+verified to require attribution adjacent to a specific photograph, stop and flag
+that image for owner review rather than introducing an overlay by default.
 
 **Crawlability.** All canonical pages are server-rendered; factual content
 (products, courses, sites, policies, yacht guidance) is in the initial HTML.

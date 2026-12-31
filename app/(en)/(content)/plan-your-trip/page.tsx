@@ -1,8 +1,10 @@
 import { createMetadata } from "@/lib/metadata";
 import { PLAN_YOUR_TRIP_PAGE_IMAGES } from "@/data/image-attribution";
+import { CONTENT_REVISIONS } from "@/data/content-revisions";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { FeatureImage } from "@/components/feature-image";
+import { ContentAttribution } from "@/components/content-attribution";
 import { Button } from "@/components/ui/button";
 import { Plane, PlaneTakeoff, Ship, Helicopter, Anchor, Check, Droplets, Eye, Sun, Thermometer, Home, HelpCircle, Fish, Calendar, AlertTriangle, Bus, Ban, DollarSign, MessageCircle, Plug, Wifi, Timer, Utensils, Compass, Clock, CloudSun, Users } from "lucide-react";
 import { HotelPills } from "@/components/hotel-pills";
@@ -11,15 +13,18 @@ import { TrackedOutboundButton } from "@/components/tracked-outbound-button";
 import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { TrackedContactLink } from "@/components/tracked-contact-link";
 import { PageSectionNav } from "@/components/navigation/PageSectionNav";
-import { ImageObjectsJsonLd, JsonLd } from "@/components/structured-data";
-import { partnersAnchors, planYourTripAnchors, termsAnchors } from "@/lib/anchors";
-import { CONTACT } from "@/lib/constants";
-import { OPERATIONS, bookingHref } from "@/data/operations";
+import { BUSINESS_ID, ImageObjectsJsonLd, JsonLd, webPageJsonLd } from "@/components/structured-data";
+import { divingAnchors, partnersAnchors, planYourTripAnchors, termsAnchors } from "@/lib/anchors";
+import { CONTACT, SITE_URL } from "@/lib/constants";
+import { DIVE_PRODUCTS, OPERATIONS, bookingHref } from "@/data/operations";
+
+const PLAN_PAGE_TITLE = "Plan Your Trip to Saba: Flights, Ferries & Hotels";
+const PLAN_PAGE_DESCRIPTION =
+  "Plan a Saba dive trip with local guidance from Sea Saba: flights and ferries, where to stay, when to visit, what to bring, and practical arrival advice.";
 
 export const metadata = createMetadata({
-  title: "Plan Your Trip to Saba: Flights, Ferries & Hotels",
-  description:
-    "Discover Saba in the Dutch Caribbean. Local advice on flights, ferries, where to stay, when to visit, scuba diving and things to do.",
+  title: PLAN_PAGE_TITLE,
+  description: PLAN_PAGE_DESCRIPTION,
   path: "/plan-your-trip",
 });
 
@@ -93,6 +98,12 @@ const FAQS = [
   },
 ] as const;
 
+const DIVE_DAY_TRAVEL_SCHEDULE = [
+  { option: "Advanced 2-Tank", schedule: DIVE_PRODUCTS.advanced.schedule },
+  { option: "Classic 2-Tank", schedule: DIVE_PRODUCTS.classic.schedule },
+  { option: "Afternoon 1-Tank", schedule: DIVE_PRODUCTS.afternoon.schedule },
+] as const;
+
 export default function PlanYourTripPage() {
   return (
     <>
@@ -111,6 +122,9 @@ export default function PlanYourTripPage() {
           Saba is a five-square-mile volcanic island in the Caribbean Netherlands. With no cruise ships and no large resorts, Saba offers a quiet and authentic Caribbean experience that divers consistently describe as one of their favorite destinations.
         </p>
         <p className="text-base leading-relaxed text-muted-foreground">
+          We&apos;ve been welcoming divers to Saba since {OPERATIONS.establishedYear}, so we know a thing or two about getting here. From choosing your flight or ferry to finding the right place to stay, we&apos;ve put together our local knowledge to help you make the most of your visit.
+        </p>
+        <p className="text-base leading-relaxed text-muted-foreground">
           Whether you&apos;re planning a week of{" "}
           <Link href="/diving" className="font-medium text-primary hover:underline underline-offset-4">diving</Link>, exploring{" "}
           <Link href="/dive-sites" className="font-medium text-primary hover:underline underline-offset-4">Saba&apos;s dive sites</Link>, taking a{" "}
@@ -118,6 +132,12 @@ export default function PlanYourTripPage() {
           <Link href={`#${planYourTripAnchors.snorkeling}`} className="font-medium text-primary hover:underline underline-offset-4">snorkeling</Link>, we&apos;re here to help. Once you have your travel dates, you can{" "}
           <Link href="/book" className="font-medium text-primary hover:underline underline-offset-4">check diving availability</Link>.
         </p>
+        <ContentAttribution
+          label="Travel guide by"
+          name="Sea Saba"
+          href="/about"
+          updated={CONTENT_REVISIONS.planYourTrip}
+        />
       </div>
 
       {/* On This Page */}
@@ -365,6 +385,13 @@ export default function PlanYourTripPage() {
           </div>
         </div>
 
+        <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+          For official visitor information about traveling to the island, see{" "}
+          <a href="https://www.sabatourism.com/getting-here/" target="_blank" rel="noopener noreferrer" className="rounded-md font-medium text-primary underline-offset-4 hover:underline focus-ring">
+            Saba Tourism&apos;s getting-here guide
+          </a>.
+        </p>
+
         {/* Travel disruptions */}
         <div className="mt-6 rounded-lg border border-border/40 bg-muted/20 p-5">
           <div className="flex items-center gap-2">
@@ -395,12 +422,59 @@ export default function PlanYourTripPage() {
             If we cancel a trip because it isn&apos;t safe to go, you can reschedule or
             receive a refund for the affected services. Changes to your own travel plans,
             including delays caused by weather, follow the cancellation terms for what you
-            booked, so travel insurance covering trip delays is strongly recommended (see
-            When to Visit). Our cancellation and rescheduling policies are on the{" "}
+            booked, so travel insurance covering trip delays is strongly recommended (see{" "}
+            <Link href={`#${planYourTripAnchors.whenToVisit}`} className="font-medium text-primary hover:underline underline-offset-4">
+              When to Visit
+            </Link>
+            ). Our cancellation and rescheduling policies are on the{" "}
             <Link href={`/terms#${termsAnchors.safetyCancellations}`} className="font-medium text-primary hover:underline underline-offset-4">
               Terms page
             </Link>
             .
+          </p>
+        </div>
+
+        {/* Dive-day travel timing */}
+        <div className="mt-8">
+          <h3 className="text-lg font-semibold text-foreground">Diving on Arrival or Departure Days?</h3>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Our daily dive schedule makes it possible to plan your diving around your travel arrangements.
+          </p>
+          <div className="mt-4 overflow-x-auto focus-ring" role="region" aria-label="Daily dive schedule" tabIndex={0}>
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-border/60 text-xs uppercase tracking-wide text-muted-foreground">
+                  <th scope="col" className="py-2 pr-4 font-medium">Dive option</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">Pickup</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">Departure</th>
+                  <th scope="col" className="py-2 font-medium">Return</th>
+                </tr>
+              </thead>
+              <tbody>
+                {DIVE_DAY_TRAVEL_SCHEDULE.map(({ option, schedule }) => (
+                  <tr key={option} className="border-b border-border/30 last:border-0">
+                    <th scope="row" className="py-2 pr-4 font-medium text-foreground">{option}</th>
+                    <td className="py-2 pr-4 text-muted-foreground whitespace-nowrap">{schedule.taxiPickup}</td>
+                    <td className="py-2 pr-4 text-muted-foreground whitespace-nowrap">{schedule.departure}</td>
+                    <td className="py-2 text-muted-foreground whitespace-nowrap">{schedule.returns}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs italic leading-relaxed text-muted-foreground">
+            Pickup times indicate the start of the taxi route. Return times are approximate.
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Arriving late or leaving early?{" "}
+            <Link href="/contact?interest=book-diving" className="font-medium text-primary hover:underline underline-offset-4">
+              Get in touch with our team
+            </Link>{" "}
+            before booking so we can help you plan your dives around your travel schedule. Please also review our{" "}
+            <Link href={`/diving#${divingAnchors.altitudeFlying}`} className="font-medium text-primary hover:underline underline-offset-4">
+              flying-after-diving guidance
+            </Link>{" "}
+            before arranging onward flights.
           </p>
         </div>
       </section>
@@ -983,9 +1057,21 @@ export default function PlanYourTripPage() {
       {/* FAQ */}
       <section id={planYourTripAnchors.faq} className="mt-12 scroll-mt-40">
         <JsonLd
+          data={webPageJsonLd({
+            path: "/plan-your-trip",
+            name: PLAN_PAGE_TITLE,
+            description: PLAN_PAGE_DESCRIPTION,
+            author: { "@id": BUSINESS_ID },
+            dateModified: CONTENT_REVISIONS.planYourTrip,
+            mainEntityId: `${SITE_URL}/plan-your-trip#faq`,
+          })}
+        />
+        <JsonLd
           data={{
             "@context": "https://schema.org",
             "@type": "FAQPage",
+            "@id": `${SITE_URL}/plan-your-trip#faq`,
+            isPartOf: { "@id": `${SITE_URL}/plan-your-trip#webpage` },
             mainEntity: FAQS.map((faq) => ({
               "@type": "Question",
               name: faq.question,

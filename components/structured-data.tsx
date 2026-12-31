@@ -80,6 +80,43 @@ export function ImageObjectsJsonLd({ images }: { images: ImageAttribution[] }) {
   );
 }
 
+interface WebPageJsonLdOptions {
+  path: `/${string}` | "/";
+  name: string;
+  description: string;
+  author: Record<string, unknown>;
+  /** Genuine substantive content revision date; do not derive from build time. */
+  dateModified?: string;
+  /** Stable fragment identifier of a separately emitted primary entity. */
+  mainEntityId?: string;
+}
+
+/** schema.org WebPage identity for a substantive informational page. */
+export function webPageJsonLd({
+  path,
+  name,
+  description,
+  author,
+  dateModified,
+  mainEntityId,
+}: WebPageJsonLdOptions): Record<string, unknown> {
+  const url = `${SITE_URL}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: "en",
+    author,
+    publisher: { "@id": BUSINESS_ID },
+    about: { "@id": BUSINESS_ID },
+    dateModified,
+    ...(mainEntityId && { mainEntity: { "@id": mainEntityId } }),
+  };
+}
+
 /** schema.org Person derived from the canonical staff record. */
 export function personJsonLd(member: ProfiledTeamMember): Record<string, unknown> {
   return {
@@ -95,6 +132,7 @@ export function personJsonLd(member: ProfiledTeamMember): Record<string, unknown
       sameAs: member.externalLinks.map((link) => link.href),
     }),
     ...(member.languages && { knowsLanguage: member.languages }),
+    ...(member.knowsAbout?.length && { knowsAbout: member.knowsAbout }),
     ...(member.credentials?.length && {
       hasCredential: member.credentials.map((credential) => ({
         "@type": "EducationalOccupationalCredential",
@@ -142,6 +180,13 @@ export function LocalBusinessJsonLd() {
       longitude: -63.24,
     },
     priceRange: "$$",
+    knowsAbout: [
+      "Scuba diving in Saba",
+      "Diver training",
+      "Saba National Marine Park",
+      "Technical diving",
+      "Saba travel planning",
+    ],
     image: `${SITE_URL}${OG_IMAGE.url}`,
     sameAs: [...SOCIAL_LINKS.map((link) => link.href), FACILITY_DIRECTORY_URL],
     hasCredential: FACILITY_ACCREDITATIONS.map((accreditation) => ({

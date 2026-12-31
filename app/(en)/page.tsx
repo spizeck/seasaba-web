@@ -13,7 +13,12 @@ import { diveSitePath } from "@/data/dive-site-videos";
 import { loadWeeklyDiveStats, type WeeklyDiveStats } from "@/lib/dive-stats";
 import { OPERATIONS } from "@/data/operations";
 import { HOMEPAGE_IMAGES, IMAGE_ATTRIBUTIONS } from "@/data/image-attribution";
-import { SITE_NAME, SITE_URL } from "@/lib/constants";
+import { CONTENT_REVISIONS } from "@/data/content-revisions";
+import { SITE_URL } from "@/lib/constants";
+
+const HOME_PAGE_TITLE = "Professional Scuba Diving in Saba";
+const HOME_PAGE_DESCRIPTION =
+  "Scuba diving in Saba with Sea Saba, the island's continuously operating dive center since 1985. Small groups, local expertise and protected volcanic reefs.";
 
 // Hourly ISR — the dive-team statistics regenerate from Firestore on this
 // cadence. The rest of the homepage is editorial and changes rarely, so an
@@ -213,9 +218,8 @@ const HOMEPAGE_FAQS = [
   },
 ] as const;
 export const metadata = createMetadata({
-  title: "Professional Scuba Diving in Saba",
-  description:
-    "Professional scuba diving in Saba, Dutch Caribbean. Expert-guided dives, certifications, and underwater experiences on one of the Caribbean's best-kept secrets.",
+  title: HOME_PAGE_TITLE,
+  description: HOME_PAGE_DESCRIPTION,
   path: "/",
 });
 
@@ -257,10 +261,14 @@ export default async function Home() {
               Saba is just different.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              The island feels different from anywhere else in the Caribbean, both above and
-              below the surface. Volcanic terrain, protected reefs, and welcoming communities
-              create a distinctive diving experience. Sea Saba has introduced divers to this
-              island since {OPERATIONS.establishedYear}.
+              From dramatic volcanic landscapes to pristine underwater pinnacles, Saba offers a
+              Caribbean experience unlike anywhere else. There are no sprawling resorts or crowded
+              dive sites, just spectacular diving, welcoming communities and a refreshingly relaxed
+              pace of island life.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              We&apos;ve been exploring these waters since 1985, and we&apos;d love to share them
+              with you.
             </p>
           </div>
 
@@ -489,7 +497,10 @@ export default async function Home() {
                 "@type": "WebPage",
                 "@id": `${SITE_URL}/#webpage`,
                 url: SITE_URL,
-                name: SITE_NAME,
+                name: HOME_PAGE_TITLE,
+                description: HOME_PAGE_DESCRIPTION,
+                inLanguage: "en",
+                dateModified: CONTENT_REVISIONS.home,
                 author: { "@id": BUSINESS_ID },
                 publisher: { "@id": BUSINESS_ID },
                 about: { "@id": BUSINESS_ID },

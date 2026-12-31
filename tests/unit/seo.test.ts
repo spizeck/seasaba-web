@@ -9,6 +9,7 @@ import { PROFILE_MEMBERS, teamMemberProfilePath } from "@/data/team";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { metadata as planYourTripMetadata } from "@/app/(en)/(content)/plan-your-trip/page";
+import { metadata as divingMetadata } from "@/app/(en)/(content)/diving/page";
 
 const CANONICAL_ROUTES = [
   "/",
@@ -39,7 +40,14 @@ it("creates canonical website metadata without query parameters", () => {
 it("positions plan-your-trip metadata for the broad Saba travel audience while retaining diving relevance", () => {
   expect(planYourTripMetadata.title).toBe("Plan Your Trip to Saba: Flights, Ferries & Hotels");
   expect(planYourTripMetadata.description).toBe(
-    "Discover Saba in the Dutch Caribbean. Local advice on flights, ferries, where to stay, when to visit, scuba diving and things to do."
+    "Plan a Saba dive trip with local guidance from Sea Saba: flights and ferries, where to stay, when to visit, what to bring, and practical arrival advice."
+  );
+});
+
+it("positions diving metadata around local expertise and core dive intent", () => {
+  expect(divingMetadata.title).toBe("Diving in Saba: Boat Trips, Sites & Local Experts");
+  expect(divingMetadata.description).toBe(
+    "Scuba diving in Saba with Sea Saba, the island's dive center since 1985: small-group boat diving in the Marine Park, local guides, courses and free 32% Nitrox."
   );
 });
 
@@ -95,8 +103,10 @@ describe("sitemap", () => {
   });
 
   it("does not emit a mechanically generated lastModified", () => {
-    // Issue #108: build/request-time `new Date()` is a fake freshness signal;
-    // the field stays absent until a real content-modification source exists.
+    // Issue #108: build/request-time `new Date()` is a fake freshness signal.
+    // A small number of editorial pages now have genuine revision dates, but
+    // most routes still do not; omit the field rather than implying sitewide
+    // freshness coverage that does not exist.
     for (const entry of sitemap()) {
       expect(entry.lastModified).toBeUndefined();
     }
