@@ -95,19 +95,25 @@ describe("plan your trip page", () => {
     );
   });
 
-  it("renders substantive accommodation comparisons without opening the modal", () => {
+  it("keeps the compact hotel pills while server-rendering substantive dialog content", () => {
     const { container } = render(<PlanYourTripPage />);
     const whereToStay = container.querySelector(`#${planYourTripAnchors.whereToStay}`);
     expect(whereToStay).not.toBeNull();
     const scoped = within(whereToStay as HTMLElement);
 
+    for (const name of ["Juliana's Hotel", "Saba Arawak Hotel", "El Momo Cottages", "Cottage Club", "Scenery Hotel"]) {
+      expect(scoped.getByRole("button", { name })).toBeTruthy();
+    }
+    const dialogs = Array.from(whereToStay?.querySelectorAll('[role="dialog"][aria-modal="true"]') ?? []);
+    expect(dialogs).toHaveLength(5);
+    expect(dialogs.every((dialog) => dialog.closest("[hidden]"))).toBe(true);
     for (const text of [
       /A Saba favorite for more than 30 years/i,
       /27 rooms/i,
       /7 private wooden cottages/i,
       /Infinity-edge pool/i,
     ]) {
-      expect(scoped.getAllByText(text).length).toBeGreaterThan(0);
+      expect(whereToStay?.textContent).toMatch(text);
     }
     expect(
       scoped.getByRole("link", { name: /broader partner directory/i }).getAttribute("href")

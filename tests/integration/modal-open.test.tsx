@@ -21,9 +21,13 @@ const HOTEL: Hotel = {
 };
 
 describe("modal open document marker", () => {
-  it("sets data-modal-open while a hotel dialog is mounted and clears it on unmount", () => {
-    const { unmount } = render(<HotelModal hotel={HOTEL} onClose={() => {}} />);
+  it("sets data-modal-open only while a hotel dialog is open", () => {
+    const { rerender, unmount } = render(<HotelModal hotel={HOTEL} open={false} onClose={() => {}} />);
+    expect(document.documentElement.hasAttribute("data-modal-open")).toBe(false);
+    rerender(<HotelModal hotel={HOTEL} open onClose={() => {}} />);
     expect(document.documentElement.hasAttribute("data-modal-open")).toBe(true);
+    rerender(<HotelModal hotel={HOTEL} open={false} onClose={() => {}} />);
+    expect(document.documentElement.hasAttribute("data-modal-open")).toBe(false);
     unmount();
     expect(document.documentElement.hasAttribute("data-modal-open")).toBe(false);
   });

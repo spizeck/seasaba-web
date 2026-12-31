@@ -528,13 +528,12 @@ export default function PlanYourTripPage() {
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Saba offers boutique hotels, charming cottages, and private villas instead of large resorts. Whether you&apos;re looking for a full-service hotel or a quiet island retreat, every accommodation is just a short drive from Fort Bay Harbor.
             </p>
+            <HotelPills />
           </div>
         </FeatureImage>
 
-        <HotelPills />
-
         <div className="mt-4 rounded-lg border border-border/40 bg-muted/20 px-5 py-4 text-sm text-muted-foreground">
-          Compare these selected accommodations below, or{" "}
+          Select a hotel above to view photos, amenities, and a quick overview, or{" "}
           <Link href={`/partners#${partnersAnchors.whereToStay}`} className="font-medium text-primary hover:underline underline-offset-4">
             browse the broader partner directory
           </Link>
