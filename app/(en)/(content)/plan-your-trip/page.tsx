@@ -130,7 +130,7 @@ export default function PlanYourTripPage() {
           label="Maintained by"
           name="Sea Saba"
           href="/about"
-          role={`Local dive operator at ${OPERATIONS.harbor} since ${OPERATIONS.establishedYear}`}
+          role={`local dive operator at ${OPERATIONS.harbor} since ${OPERATIONS.establishedYear}`}
           updated={CONTENT_REVISIONS.planYourTrip}
         />
       </div>

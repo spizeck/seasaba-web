@@ -240,16 +240,21 @@ export default function DivingPage() {
       />
 
       <p className="text-base leading-relaxed text-muted-foreground">
-        Sea Saba has been introducing divers to Saba since {OPERATIONS.establishedYear}. As the island&apos;s only
-        continuously operating dive center, we combine decades of local knowledge with
-        small groups, comfortable boats, and personalized service. That continuity is personal:{" "}
+        We&apos;ve been sharing Saba&apos;s extraordinary underwater world with divers since{" "}
+        {OPERATIONS.establishedYear}. As the island&apos;s only continuously operating dive center,
+        we combine decades of local experience with small groups, comfortable boats and personalized
+        service.
+      </p>
+      <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+        In fact, our very first employee,{" "}
         <Link
           href="/about/otto-de-vries"
           className="rounded-md font-medium text-primary underline-offset-4 hover:underline focus-ring"
         >
           Otto de Vries
         </Link>
-        , our first employee, became Saba&apos;s first local dive instructor in 1988.
+        , became Saba&apos;s first local dive instructor in 1988 and is still part of our team
+        today.
       </p>
 
       {CHAD_NUTTALL && (
@@ -257,8 +262,7 @@ export default function DivingPage() {
           label="Written by"
           name="Chad Nuttall"
           href="/about/chad-nuttall"
-          role="Owner and Managing Director of Sea Saba"
-          qualifications="SDI Open Water Scuba Diver Instructor and technical diver"
+          role="Sea Saba Owner & SDI Instructor"
           updated={CONTENT_REVISIONS.diving}
         />
       )}
@@ -279,15 +283,15 @@ export default function DivingPage() {
         ))}
       </div>
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        Sea Saba is an SDI 5 Star Dive Center, TDI 5 Star Dive Center, and First Response
-        Provider Training Center.{" "}
+        Sea Saba is an{" "}
         <a
           href={FACILITY_DIRECTORY_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="rounded-md font-medium text-primary underline-offset-4 hover:underline focus-ring"
         >
-          Verify the current SDI/TDI facility listing
+          SDI 5 Star Dive Center, TDI 5 Star Dive Center, and First Response Provider Training
+          Center
         </a>
         .
       </p>

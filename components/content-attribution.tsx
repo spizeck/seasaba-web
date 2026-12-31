@@ -23,7 +23,7 @@ function formatRevisionDate(date: string): string {
 }
 
 /**
- * Compact visible provenance for substantive informational pages. Use a
+ * Understated visible provenance for substantive informational pages. Use a
  * verified individual only where authorship is actually known; otherwise use
  * Sea Saba organization-level attribution. Never use this component to imply
  * a reviewer or publication process that has not happened.
@@ -37,15 +37,11 @@ export function ContentAttribution({
   updated,
   className,
 }: ContentAttributionProps) {
+  const attributionRole = [role, qualifications].filter(Boolean).join(" · ");
+
   return (
-    <aside
-      aria-label="Content attribution"
-      className={cn(
-        "not-prose mt-4 max-w-2xl rounded-lg border border-border/40 bg-muted/20 p-4",
-        className,
-      )}
-    >
-      <p className="text-sm text-muted-foreground">
+    <div className={cn("not-prose mt-4 text-sm text-muted-foreground", className)}>
+      <p>
         {label}{" "}
         <Link
           href={href}
@@ -53,17 +49,14 @@ export function ContentAttribution({
         >
           {name}
         </Link>
+        {attributionRole ? `, ${attributionRole}` : ""}
       </p>
-      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-        {role}
-        {qualifications ? ` · ${qualifications}` : ""}
-      </p>
-      <p className="mt-2 text-xs text-muted-foreground">
-        Content updated{" "}
+      <p className="mt-1 text-xs text-muted-foreground">
+        Updated{" "}
         <time dateTime={updated} className="font-medium text-foreground">
           {formatRevisionDate(updated)}
         </time>
       </p>
-    </aside>
+    </div>
   );
 }

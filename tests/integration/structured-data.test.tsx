@@ -203,9 +203,9 @@ describe("professional authority and training copy", () => {
       "@id": "https://www.seasaba.com/diving#faq",
       isPartOf: { "@id": "https://www.seasaba.com/diving#webpage" },
     });
-    expect(container.textContent).toContain("Written by");
-    expect(container.textContent).toContain("SDI Open Water Scuba Diver Instructor and technical diver");
-    expect(container.textContent).toContain("Content updated December 31, 2026");
+    expect(container.textContent).toContain("Written by Chad Nuttall, Sea Saba Owner & SDI Instructor");
+    expect(container.textContent).toContain("We've been sharing Saba's extraordinary underwater world with divers since 1985");
+    expect(container.textContent).toContain("Updated December 31, 2026");
   });
 
   it("represents /plan-your-trip as organization-maintained guidance with practical dive-day timing", () => {
@@ -227,10 +227,10 @@ describe("professional authority and training copy", () => {
       isPartOf: { "@id": "https://www.seasaba.com/plan-your-trip#webpage" },
     });
     expect(container.textContent).toContain("Maintained by");
-    expect(container.textContent).toContain("Local dive operator at Fort Bay Harbor since 1985");
+    expect(container.textContent).toContain("local dive operator at Fort Bay Harbor since 1985");
     expect(container.textContent).toContain("Diving on Arrival or Departure Days?");
     expect(container.textContent).toContain("altitude and flying guidance");
-    expect(container.textContent).toContain("Content updated December 31, 2026");
+    expect(container.textContent).toContain("Updated December 31, 2026");
   });
 
   it("communicates inclusive eLearning without purchase referral calls to action", () => {
