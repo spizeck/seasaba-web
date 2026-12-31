@@ -116,6 +116,18 @@ describe("controls", () => {
   });
 
 
+  it("classifies homepage review-profile referrals independently of responsive labels", () => {
+    (window as unknown as { dataLayer: unknown[] }).dataLayer = [];
+    render(<Hero />);
+    fireEvent.click(screen.getByRole("link", { name: /google & tripadvisor/i }));
+    expect((window as unknown as { dataLayer: Record<string, unknown>[] }).dataLayer.at(-1)).toMatchObject({
+      event: "outbound_referral_click",
+      referral_type: "review_profile",
+      partner_name: "Google & TripAdvisor",
+      button_location: "homepage_hero_trust",
+    });
+  });
+
   it("tracks accommodation modal interest with the selected hotel only", () => {
     (window as unknown as { dataLayer: unknown[] }).dataLayer = [];
     render(<HotelPills />);
