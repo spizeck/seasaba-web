@@ -7,29 +7,16 @@ import { buttonVariants } from "@/components/ui/button";
 import { trackLinkClick } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { useModalOpenAttribute } from "@/lib/use-modal-open";
-
-export interface HotelSpec {
-  icon: string;
-  label: string;
-}
-
-export interface Hotel {
-  name: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-  website: string;
-  specs: [HotelSpec, HotelSpec, HotelSpec, HotelSpec, HotelSpec, HotelSpec];
-  recommendation: string;
-}
+import type { Hotel } from "@/data/hotels";
 
 interface HotelModalProps {
   hotel: Hotel;
+  open?: boolean;
   onClose: () => void;
 }
 
-export function HotelModal({ hotel, onClose }: HotelModalProps) {
-  useModalOpenAttribute();
+export function HotelModal({ hotel, open = true, onClose }: HotelModalProps) {
+  useModalOpenAttribute(open);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = `hotel-modal-title-${hotel.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
@@ -37,13 +24,15 @@ export function HotelModal({ hotel, onClose }: HotelModalProps) {
   // Focus close button on open; restore focus to the trigger on close.
   const triggerRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
+    if (!open) return;
     triggerRef.current = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     return () => triggerRef.current?.focus();
-  }, []);
+  }, [open]);
 
   // ESC to close + focus trap
   useEffect(() => {
+    if (!open) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { onClose(); return; }
       if (e.key !== "Tab") return;
@@ -65,19 +54,23 @@ export function HotelModal({ hotel, onClose }: HotelModalProps) {
     };
     document.addEventListener("keydown", handleKey);
     return () => document.removeEventListener("keydown", handleKey);
-  }, [onClose]);
+  }, [onClose, open]);
 
   // Lock body scroll
   useEffect(() => {
+    if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = prev; };
-  }, []);
+  }, [open]);
 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm animate-overlay-in motion-reduce:animate-none"
+      hidden={!open}
+      className={open
+        ? "fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm animate-overlay-in motion-reduce:animate-none"
+        : "hidden"}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
@@ -141,7 +134,7 @@ export function HotelModal({ hotel, onClose }: HotelModalProps) {
               onClick={() => trackLinkClick("social_click", hotel.website, `Visit ${hotel.name}`)}
               className={cn(buttonVariants(), "flex-1 gap-1.5 font-semibold")}
             >
-              Visit Hotel Website
+              {hotel.websiteLabel ?? "Visit Hotel Website"}
               <ExternalLink className="size-3.5" />
             </a>
             <button

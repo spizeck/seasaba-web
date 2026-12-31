@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import PlanYourTripPage from "@/app/(en)/(content)/plan-your-trip/page";
-import { planYourTripAnchors, termsAnchors } from "@/lib/anchors";
+import { partnersAnchors, planYourTripAnchors, termsAnchors } from "@/lib/anchors";
 import { inquiryFor } from "@/data/operations";
 
 // Guards the Plan Your Trip → Visiting Yachts journey (issue #143): the
@@ -93,6 +93,31 @@ describe("plan your trip page", () => {
     expect(scoped.getByRole("link", { name: /terms page/i }).getAttribute("href")).toBe(
       `/terms#${termsAnchors.safetyCancellations}`
     );
+  });
+
+  it("keeps the compact hotel pills while server-rendering substantive dialog content", () => {
+    const { container } = render(<PlanYourTripPage />);
+    const whereToStay = container.querySelector(`#${planYourTripAnchors.whereToStay}`);
+    expect(whereToStay).not.toBeNull();
+    const scoped = within(whereToStay as HTMLElement);
+
+    for (const name of ["Juliana's Hotel", "Saba Arawak Hotel", "El Momo Cottages", "Cottage Club", "Scenery Hotel"]) {
+      expect(scoped.getByRole("button", { name })).toBeTruthy();
+    }
+    const dialogs = Array.from(whereToStay?.querySelectorAll('[role="dialog"][aria-modal="true"]') ?? []);
+    expect(dialogs).toHaveLength(5);
+    expect(dialogs.every((dialog) => dialog.closest("[hidden]"))).toBe(true);
+    for (const text of [
+      /A Saba favorite for more than 30 years/i,
+      /27 rooms/i,
+      /7 private wooden cottages/i,
+      /Infinity-edge pool/i,
+    ]) {
+      expect(whereToStay?.textContent).toMatch(text);
+    }
+    expect(
+      scoped.getByRole("link", { name: /broader partner directory/i }).getAttribute("href")
+    ).toBe(`/partners#${partnersAnchors.whereToStay}`);
   });
 
   it("keeps the existing transport options and page sections intact", () => {

@@ -12,7 +12,7 @@ import { TrackedInternalButton } from "@/components/tracked-internal-button";
 import { TrackedContactLink } from "@/components/tracked-contact-link";
 import { PageSectionNav } from "@/components/navigation/PageSectionNav";
 import { ImageObjectsJsonLd, JsonLd } from "@/components/structured-data";
-import { planYourTripAnchors, termsAnchors } from "@/lib/anchors";
+import { partnersAnchors, planYourTripAnchors, termsAnchors } from "@/lib/anchors";
 import { CONTACT } from "@/lib/constants";
 import { OPERATIONS, bookingHref } from "@/data/operations";
 
@@ -533,11 +533,15 @@ export default function PlanYourTripPage() {
         </FeatureImage>
 
         <div className="mt-4 rounded-lg border border-border/40 bg-muted/20 px-5 py-4 text-sm text-muted-foreground">
-          Select a hotel above to view photos, amenities, and a quick overview. Need personalized advice?{" "}
+          Select a hotel above to view photos, amenities, and a quick overview, or{" "}
+          <Link href={`/partners#${partnersAnchors.whereToStay}`} className="font-medium text-primary hover:underline underline-offset-4">
+            browse the broader partner directory
+          </Link>
+          . Need personalized advice?{" "}
           <Link href="/contact?interest=general" className="font-medium text-primary hover:underline underline-offset-4">
             Ask us
-          </Link>{" "}
-          Our team is happy to recommend the perfect place to stay based on your budget, travel style, and diving plans.
+          </Link>
+          . Our team is happy to recommend the perfect place to stay based on your budget, travel style, and diving plans.
         </div>
       </section>
 
