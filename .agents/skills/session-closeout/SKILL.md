@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 ## Overview
 
-Run this playbook when the user asks for a session closeout, final handoff, or end-of-work review (for example: "run session closeout"). Its purpose is to preserve the durable results of the session before the context is lost: decisions, documentation impacts, verification evidence, unresolved risk, and follow-up work.
+Run this playbook only when the user explicitly invokes it: `/session-closeout` in Claude Code, or a user-triggered natural-language command such as "run session closeout" in agents that support explicit natural-language skill triggers. Its purpose is to preserve the durable results of the session before the context is lost: decisions, documentation impacts, verification evidence, unresolved risk, and follow-up work.
 
 This is a review and reporting procedure, not permission to expand scope. Do not implement new features, refactor code, or commit documentation changes merely because the closeout reveals them.
 

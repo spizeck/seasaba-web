@@ -141,8 +141,8 @@
       "sourceType": "github"
     },
     "session-closeout": {
-      "commit": "fa717261e8cbe836a275cee92ba25c87945d036c",
-      "computedHash": "5847af0745299b7f188f3ea4e1de9e9388ddba9943c7411c18f86a9ac0ea84c0",
+      "commit": "2f3950ad02e99f6071befcfb7d953ef0f443da11",
+      "computedHash": "379bcf4f396d7c826fdd2ef67a457397b1a6fed34ab4836f0b78bf1d10b80650",
       "skillPath": "agent/skills/session-closeout/SKILL.md",
       "source": "spizeck/app-foundations",
       "sourceType": "github"
