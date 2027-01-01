@@ -2,6 +2,7 @@
 name: session-closeout
 description: "End-of-session review that captures durable knowledge, checks canonical documentation obligations, reports verification and loose ends, and proposes documentation updates for explicit user approval. Invoke ONLY at the user's explicit request — never auto-invoke this skill."
 triggers: ["user"]
+disable-model-invocation: true
 ---
 
 ## Overview
