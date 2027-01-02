@@ -47,7 +47,11 @@ describe("individual dive site pages", () => {
     const image = graph.find((node) => node["@type"] === "ImageObject");
 
     expect(image?.contentUrl).toBe("https://www.seasaba.com/images/optimized/divers-above-pinnacle-saba.webp");
-    expect(image?.creator).toEqual({ "@type": "Person", name: "Candice Landau" });
+    expect(image?.creator).toEqual({
+      "@type": "Person",
+      name: "Candice Landau",
+      url: "https://candicelandau.com/",
+    });
     expect(image?.license).toBeUndefined();
     expect(image?.copyrightHolder).toBeUndefined();
   });
