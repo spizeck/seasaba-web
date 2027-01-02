@@ -140,6 +140,13 @@
       "source": "spizeck/app-foundations",
       "sourceType": "github"
     },
+    "session-closeout": {
+      "commit": "2f3950ad02e99f6071befcfb7d953ef0f443da11",
+      "computedHash": "379bcf4f396d7c826fdd2ef67a457397b1a6fed34ab4836f0b78bf1d10b80650",
+      "skillPath": "agent/skills/session-closeout/SKILL.md",
+      "source": "spizeck/app-foundations",
+      "sourceType": "github"
+    },
     "slack-report": {
       "commit": "63f866478ad8de90e2856cfa50a0bf37d9f60f8f",
       "computedHash": "5486b9aca3979add4c97442658f481f43a750b0b86b09cc156749adabaa9f2e8",
