@@ -382,7 +382,7 @@ describe("page-specific photography schema", () => {
       images.find((image) => (image.contentUrl as string | undefined)?.endsWith(suffix)) as
         | {
             creditText?: string;
-            creator?: { name?: string };
+            creator?: { name?: string; url?: string };
             copyrightHolder?: { name?: string };
             copyrightNotice?: string;
             license?: string;
@@ -406,6 +406,14 @@ describe("page-specific photography schema", () => {
     expect(chadPortrait?.license).toBe(
       "https://www.seasaba.com/photography-credits#original-photography-license"
     );
+
+    const candicePinnacle = byUrl("/divers-above-pinnacle-saba.webp");
+    expect(candicePinnacle?.creator).toEqual({
+      "@type": "Person",
+      name: "Candice Landau",
+      url: "https://candicelandau.com/",
+    });
+    expect((candicePinnacle as { sameAs?: string } | undefined)?.sameAs).toBeUndefined();
 
     const rentalEquipment = byUrl("/rental-bcd-equipment.webp");
     expect(rentalEquipment?.creator?.name).toBe("Andre Knol");
@@ -531,6 +539,17 @@ describe("photography credits page", () => {
 
     const contactLink = getByRole("link", { name: "contact Sea Saba" });
     expect(contactLink).toHaveAttribute("href", "/contact");
+  });
+
+  it("links Candice Landau's professional website outside the collapsible photograph collection", () => {
+    const { container, getByRole } = render(<PhotographyCreditsPage />);
+
+    const link = getByRole("link", { name: "Visit Candice Landau's website" });
+    expect(link).toHaveAttribute("href", "https://candicelandau.com/");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link.getAttribute("rel")).toContain("noopener");
+    expect(container.querySelector("#candice-landau-photography")?.contains(link)).toBe(true);
+    expect(link.closest("details")).toBeNull();
   });
 
   it("publishes the original photography license terms at a stable anchor", () => {

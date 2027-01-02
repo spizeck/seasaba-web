@@ -3,6 +3,7 @@ import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
 import { ImageObjectsJsonLd } from "@/components/structured-data";
 import {
+  CANDICE_LANDAU_WEBSITE,
   IMAGE_ATTRIBUTIONS,
   ORIGINAL_PHOTOGRAPHY_LICENSE_ANCHOR,
   PHOTOGRAPHY_USAGE_PERMISSIONS_ANCHOR,
@@ -109,11 +110,13 @@ function PhotographyGroup({
   title,
   description,
   images,
+  photographerWebsite,
 }: {
   id: string;
   title: string;
   description: string;
   images: ImageAttribution[];
+  photographerWebsite?: { name: string; url: string };
 }) {
   if (images.length === 0) return null;
 
@@ -123,6 +126,18 @@ function PhotographyGroup({
       <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
         {description}
       </p>
+      {photographerWebsite && (
+        <p className="mt-4 max-w-3xl text-base">
+          <a
+            href={photographerWebsite.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-ring"
+          >
+            Visit {photographerWebsite.name}&apos;s website
+          </a>
+        </p>
+      )}
       <details open className="mt-6">
         <summary className="w-fit cursor-pointer rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-ring">
           Show or collapse {images.length} photographs in this group
@@ -190,6 +205,7 @@ export default function PhotographyCreditsPage() {
         title="Photography by Candice Landau"
         description="Photographs commissioned by Saba Tourism and used by Sea Saba with written tourism-partner authorization. Public licensing terms are pending Saba Tourism confirmation and are therefore not asserted here."
         images={candiceImages}
+        photographerWebsite={{ name: "Candice Landau", url: CANDICE_LANDAU_WEBSITE }}
       />
       <PhotographyGroup
         id="chris-kurzatkowski-photography"

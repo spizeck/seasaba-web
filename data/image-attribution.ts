@@ -34,6 +34,8 @@ export interface ImageAttribution {
   acquireLicensePage?: string;
   /** Public page for a verified source photograph, when one exists. */
   sourceUrl?: string;
+  /** Verified professional website for the photographer; never evidence that it is the source of an individual photograph. */
+  photographerUrl?: string;
   /** Exact public credit when it differs from the photographer, such as a courtesy credit. */
   creditText?: string;
   /** Verified source category for photographs supplied through a person or organization. */
@@ -63,6 +65,7 @@ const ORIGINAL_LICENSE_METADATA = {
   license: ORIGINAL_PHOTOGRAPHY_LICENSE_PATH,
 } as const;
 const CHRIS_PORTFOLIO = "https://www.chriskurzatkowski.com/clients/saba";
+export const CANDICE_LANDAU_WEBSITE = "https://candicelandau.com/";
 
 function chrisPortfolioImage(itemId: string): string {
   return `${CHRIS_PORTFOLIO}?itemId=${itemId}`;
@@ -74,6 +77,7 @@ interface AttributionInput {
   dateTaken?: string;
   location?: string;
   sourceUrl?: string;
+  photographerUrl?: string;
   creditText?: string;
   sourceType?: PhotographySourceType;
   sourceLabel?: string;
@@ -112,6 +116,7 @@ function candiceCommissioned(input: AttributionInput): ImageAttribution {
     photographer: "Candice Landau",
     attributionStatus: "confirmed",
     rightsStatus: "tourism-confirmation-pending",
+    photographerUrl: CANDICE_LANDAU_WEBSITE,
     ...ACQUIRE_LICENSE_METADATA,
     ...input,
     evidence: input.evidence ?? CANDICE_EXIF_EVIDENCE,

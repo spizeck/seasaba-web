@@ -49,7 +49,7 @@ export function imageObjectJsonLd(image: ImageAttribution): Record<string, unkno
     caption: formatImageCaption(image),
     creditText: imageCreditText(image),
     creator: image.photographer
-      ? { "@type": "Person", name: image.photographer }
+      ? { "@type": "Person", name: image.photographer, url: image.photographerUrl }
       : undefined,
     copyrightHolder: image.copyrightHolder
       ? { "@type": "Person", name: image.copyrightHolder }
